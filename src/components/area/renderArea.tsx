@@ -38,7 +38,7 @@ export function AreaRoute({ lang, id }: { lang: string; id: DivisionId }) {
         <ul className="mt-10 grid gap-6 md:grid-cols-2">
           {wellbeingPathways.filter((entry) => entry.slug !== "programmes").map((entry) => (
             <li key={entry.slug} className="min-w-0">
-              <a href={entry.website} target="_blank" rel="noopener noreferrer" className="group flex h-full flex-col overflow-hidden rounded-2xl bg-[#f1f0ec] text-navy">
+              <Link href={localePath(lang, `/wellbeing/${entry.slug}`)} className="group flex h-full flex-col overflow-hidden rounded-2xl bg-[#f1f0ec] text-navy">
                 <div className="relative aspect-[16/10] overflow-hidden">
                   <Image src={entry.image} alt={entry.imageAlt} fill sizes="(min-width: 768px) 50vw, 100vw" quality={90}
                     className="object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105" />
@@ -47,10 +47,10 @@ export function AreaRoute({ lang, id }: { lang: string; id: DivisionId }) {
                   <h3 className="text-2xl font-medium md:text-3xl">{entry.name}</h3>
                   <p className="mt-3 mb-6 max-w-lg leading-relaxed">{entry.description}</p>
                   <span className="mt-auto flex w-fit items-center gap-2 rounded-full bg-navy px-4 py-2 text-sm font-medium text-white group-hover:bg-navy-deep">
-                    Explore location <span aria-hidden="true">↗</span><span className="sr-only"> (opens in a new tab)</span>
+                    Explore location <Arrow className="h-4 w-4" />
                   </span>
                 </div>
-              </a>
+              </Link>
             </li>
           ))}
         </ul>

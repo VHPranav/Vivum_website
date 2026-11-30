@@ -41,8 +41,11 @@ export default async function Page({ params }: Props) {
         <Link href={localePath(lang, "/wellbeing#pathways")} className="link-u text-sm text-navy">Longevity &amp; Wellbeing</Link>
         <h1 className="display-l mt-6 max-w-4xl text-navy">{entry.name}</h1>
         <p className="mt-6 max-w-xl text-xl text-navy">{entry.description}</p>
+        <a href="#enquiry" className="mt-8 inline-flex min-h-12 items-center rounded-full bg-navy px-6 py-3 font-medium text-white hover:bg-navy-deep">
+          Send an enquiry
+        </a>
         {"website" in entry ? (
-          <a href={entry.website} className="mt-8 inline-flex min-h-12 items-center rounded-full bg-navy px-6 py-3 font-medium text-white hover:bg-navy-deep">
+          <a href={entry.website} className="link-u mt-4 block w-fit text-navy">
             Visit {entry.name}
           </a>
         ) : (
@@ -68,9 +71,9 @@ export default async function Page({ params }: Props) {
           ))}
         </section>
       )}
-      {entry.slug === "programmes" && <ContactSection c={getContent(lang)} locale={lang} kind={entry.kind}
+      <ContactSection c={getContent(lang)} locale={lang} kind={entry.kind}
         head={{ label: entry.name, title: "Send an enquiry", lede: "Share your preferences and dates. An enquiry does not confirm an appointment." }}
-      />}
+      />
     </div>
   );
 }
