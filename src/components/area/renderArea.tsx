@@ -35,25 +35,27 @@ export function AreaRoute({ lang, id }: { lang: string; id: DivisionId }) {
       <section id="pathways" aria-labelledby="pathways-title" className="container-page scroll-mt-24 py-16 md:py-24">
         <h2 id="pathways-title" className="display-m text-navy">Choose your wellbeing pathway</h2>
         <p className="mt-4 max-w-2xl text-lg leading-relaxed text-navy">Explore specialist Ayurveda care with AYUSH, or choose a structured multi-day programme from VIVUM.</p>
-        <ul className="mt-10 grid gap-6 md:grid-cols-2">
-          {wellbeingPathways.filter((entry) => entry.slug !== "programmes").map((entry) => (
-            <li key={entry.slug} className="min-w-0">
-              <Link href={localePath(lang, `/wellbeing/${entry.slug}`)} className="group flex h-full flex-col overflow-hidden rounded-2xl bg-[#f1f0ec] text-navy">
-                <div className="relative aspect-[16/10] overflow-hidden">
-                  <Image src={entry.image} alt={entry.imageAlt} fill sizes="(min-width: 768px) 50vw, 100vw" quality={90}
-                    className="object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105" />
-                </div>
-                <div className="flex flex-1 flex-col p-6 sm:p-8">
-                  <h3 className="text-2xl font-medium md:text-3xl">{entry.name}</h3>
-                  <p className="mt-3 mb-6 max-w-lg leading-relaxed">{entry.description}</p>
-                  <span className="mt-auto flex w-fit items-center gap-2 rounded-full bg-navy px-4 py-2 text-sm font-medium text-white group-hover:bg-navy-deep">
-                    Explore location <Arrow className="h-4 w-4" />
-                  </span>
-                </div>
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <div className="mt-8 rounded-2xl bg-[#f1f0ec] px-2 pt-10 pb-20 sm:px-6 sm:pt-4">
+          <div className="relative mx-auto aspect-[2400/1120] max-w-5xl">
+            <Image src="/images/europe-dots.svg" alt="" fill unoptimized className="object-contain" />
+            <ul aria-label="AYUSH locations">
+              {wellbeingPathways.filter((entry) => "mapPosition" in entry).map((entry) => (
+                <li key={entry.slug} className="absolute" style={entry.mapPosition}>
+                  <Link
+                    href={localePath(lang, `/wellbeing/${entry.slug}`)}
+                    className="group absolute -inset-5 h-10 w-10 rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-navy"
+                  >
+                    <span aria-hidden="true" className="absolute top-1/2 left-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white bg-green-deep shadow-sm" />
+                    <span className={`absolute left-1/2 flex min-h-11 -translate-x-1/2 items-center gap-2 rounded-lg border border-line bg-white px-3 py-2 text-sm font-medium whitespace-nowrap text-navy shadow-sm group-hover:border-navy group-focus-visible:outline-2 group-focus-visible:outline-offset-2 group-focus-visible:outline-navy sm:px-4 sm:text-base ${entry.slug === "ayush-london" ? "bottom-8" : "top-8"}`}>
+                      {entry.name}
+                      <Arrow className="h-4 w-4" />
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
         {wellbeingPathways.filter((entry) => entry.slug === "programmes").map((entry) => (
           <Link key={entry.slug} href={localePath(lang, `/wellbeing/${entry.slug}`)} className="group mt-6 flex flex-col gap-6 rounded-2xl bg-navy p-6 text-white transition-colors hover:bg-navy-deep sm:p-8 lg:flex-row lg:items-center lg:justify-between">
             <div>

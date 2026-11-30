@@ -1,6 +1,6 @@
 export const wellbeingPathways = [
-  { slug: "ayush-london", name: "AYUSH London", kind: "ayushLondon", description: "Explore specialist Ayurveda consultations and individual treatments in London.", website: "https://ayushuk.com/", image: "/images/ayush-london-tower-bridge.webp", imageAlt: "Illustration of Tower Bridge over the Thames in London" },
-  { slug: "ayush-montenegro", name: "AYUSH Montenegro", kind: "ayushMontenegro", description: "Explore specialist Ayurveda consultations and individual treatments in Montenegro.", website: "https://ayush-ayurveda.vercel.app/", image: "/images/ayush-montenegro-podgorica.webp", imageAlt: "Illustration of the Millennium Bridge over the Morača River in Podgorica" },
+  { slug: "ayush-london", name: "AYUSH London", kind: "ayushLondon", description: "Explore specialist Ayurveda consultations and individual treatments in London.", website: "https://ayushuk.com/", mapPosition: { left: "40.5%", top: "56.54%" } },
+  { slug: "ayush-montenegro", name: "AYUSH Montenegro", kind: "ayushMontenegro", description: "Explore specialist Ayurveda consultations and individual treatments in Montenegro.", website: "https://ayush-ayurveda.vercel.app/", mapPosition: { left: "53.90%", top: "79.70%" } },
   { slug: "programmes", name: "VIVUM Longevity & Wellbeing Programmes", kind: "wellbeing", description: "Explore structured, multi-day wellbeing programmes from VIVUM.", availability: "Tell us your preferred dates and programme interests. Programme details, inclusions and prices will be added once approved. You can arrange your own accommodation." },
 ] as const;
 
