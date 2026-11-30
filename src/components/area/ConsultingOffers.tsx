@@ -2,6 +2,7 @@ import Image from "next/image";
 import { consulting } from "@/content/en/consulting";
 import { featuredConsultingOffers } from "@/content/en/consulting-offers";
 import { reviewMode } from "@/lib/site";
+import { Arrow } from "@/components/ui/Kit";
 
 export function ConsultingOffers() {
   return (
@@ -11,49 +12,53 @@ export function ConsultingOffers() {
         <p className="mt-4 max-w-2xl text-lg">Explore what each engagement covers, what your team receives and how fees are agreed.</p>
       </div>
       <div className="divide-y divide-line border-y border-line">
-        {consulting.services.categories.map((category) => (
-          <details key={category.id} id={category.id} className="scroll-mt-24 py-5">
-            <summary className="cursor-pointer py-2 text-xl font-medium text-navy md:text-2xl">{category.name}</summary>
-            <p className="my-4 max-w-3xl text-lg">{category.summary}</p>
-            <div className="grid gap-8 pb-4 md:grid-cols-2">
-              <div>
-                <h3 className="font-medium">Who it helps</h3>
-                <p className="mt-2">{category.whoNeedsIt} {category.problem}</p>
-                <h3 className="mt-5 font-medium">Available engagements</h3>
-                <ul className="mt-2 list-disc space-y-1 pl-5">{category.offers.map((offer) => <li key={offer}>{offer}</li>)}</ul>
-                <h3 className="mt-5 font-medium">How we work</h3>
-                <ol className="mt-2 list-decimal space-y-1 pl-5">{category.approach.map((step) => <li key={step}>{step}</li>)}</ol>
-              </div>
-              <div>
-                <h3 className="font-medium">What you receive</h3>
-                <ul className="mt-2 list-disc space-y-1 pl-5">{category.deliverables.map((item) => <li key={item}>{item}</li>)}</ul>
-                <h3 className="mt-5 font-medium">Timing and fees</h3>
-                <p className="mt-2">{category.duration}</p>
-                <p className="mt-2">{category.pricingBasis}</p>
-                <a href="#enquiry" className="link-u mt-4 inline-block font-medium text-navy">Discuss this service</a>
-              </div>
-            </div>
-          </details>
-        ))}
-      </div>
-      <section aria-labelledby="consulting-engagements">
-        <h3 id="consulting-engagements" className="display-m text-navy">Explore individual engagements</h3>
-        <div className="mt-6 grid gap-5 md:grid-cols-2">
-          {featuredConsultingOffers.map((offer) => (
-            <article key={offer.category} className="flex flex-col rounded-xl border border-line bg-paper p-5 text-navy sm:p-7">
-              <h4 className="text-xl font-medium">{offer.name}</h4>
-              <p className="mt-3 leading-relaxed">{offer.audience}</p>
-              <dl className="mt-5 space-y-3 text-sm leading-relaxed">
-                <div><dt className="font-medium">How we work</dt><dd>{offer.method}</dd></div>
-                <div><dt className="font-medium">What you receive</dt><dd>{offer.deliverables}</dd></div>
-                <div><dt className="font-medium">Expected outcome</dt><dd>{offer.outcome}</dd></div>
-                <div><dt className="font-medium">Timing and fees</dt><dd>{offer.timing}. {offer.fee}.</dd></div>
-              </dl>
-              <a href="#enquiry" className="link-u mt-auto self-start pt-5 text-sm font-medium">Enquire about {offer.name}</a>
+        {consulting.services.categories.map((category) => {
+          const offer = featuredConsultingOffers.find((item) => item.category === category.id);
+          return (
+            <article key={category.id} id={category.id} className="scroll-mt-24 py-7 text-navy md:py-9">
+              <h3 className="text-lg font-medium md:text-xl">{category.name}</h3>
+              {offer && (
+                <div className="mt-4 grid gap-4 md:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] md:gap-8">
+                  <div>
+                    <h4 className="text-2xl font-medium">{offer.name}</h4>
+                    <p className="mt-2 max-w-xl leading-relaxed">{offer.audience}</p>
+                  </div>
+                  <div className="rounded-lg bg-paper p-4 text-sm leading-relaxed">
+                    <p className="font-medium">{offer.timing}</p>
+                    <p className="mt-1">{offer.fee}</p>
+                    <a href="#enquiry" className="link-u mt-3 inline-flex items-center gap-2 font-medium">
+                      Enquire about {offer.name}<Arrow className="h-4 w-4 shrink-0" />
+                    </a>
+                  </div>
+                </div>
+              )}
+              <details className="group mt-5">
+                <summary className="flex w-fit cursor-pointer list-none items-center gap-2 rounded-sm text-sm font-medium underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 [&::-webkit-details-marker]:hidden">
+                  <span aria-hidden="true" className="inline-block group-open:rotate-45">+</span>
+                  Scope, deliverables and other engagements
+                </summary>
+                <div className="mt-5 grid gap-6 border-t border-line pt-5 text-sm leading-relaxed md:grid-cols-2 md:gap-8">
+                  {offer && (
+                    <dl className="space-y-3">
+                      <div><dt className="font-medium">How we work</dt><dd>{offer.method}</dd></div>
+                      <div><dt className="font-medium">What you receive</dt><dd>{offer.deliverables}</dd></div>
+                      <div><dt className="font-medium">Expected outcome</dt><dd>{offer.outcome}</dd></div>
+                    </dl>
+                  )}
+                  <div>
+                    <h4 className="font-medium">Other engagements in this area</h4>
+                    <p className="mt-1">{category.summary}</p>
+                    <ul className="mt-3 list-disc space-y-1 pl-5">
+                      {category.offers.filter((name) => name !== offer?.listedAs).map((name) => <li key={name}>{name}</li>)}
+                    </ul>
+                    <p className="mt-3">{category.pricingBasis}</p>
+                  </div>
+                </div>
+              </details>
             </article>
-          ))}
-        </div>
-      </section>
+          );
+        })}
+      </div>
       {reviewMode && (
         <section id="digital-delivery" aria-labelledby="digital-delivery-title" className="scroll-mt-24 rounded-2xl bg-paper p-5 text-navy sm:p-8">
           <h3 id="digital-delivery-title" className="text-2xl font-medium">Digital Solutions with Outrift Media</h3>

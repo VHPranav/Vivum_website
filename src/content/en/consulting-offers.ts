@@ -2,6 +2,7 @@ export const featuredConsultingOffers = [
   {
     category: "strategy",
     name: "Performance Management System",
+    listedAs: "Performance Management System",
     audience: "Owners and leadership teams whose strategy is tracked across disconnected reports.",
     method: "Translate strategic priorities into measurable goals, define KPI owners and data sources, then trial the review process with a pilot team.",
     deliverables: "A KPI register with definitions and targets, a performance management policy, and a review schedule with named owners.",
@@ -12,6 +13,7 @@ export const featuredConsultingOffers = [
   {
     category: "process",
     name: "Business Process Scan",
+    listedAs: "Business Process Scan and Growth Recommendations",
     audience: "Operations leaders dealing with repeated errors, slow hand-offs or rising costs.",
     method: "Interview process owners, map how work moves between teams and use available operating data to identify delays, rework and bottlenecks.",
     deliverables: "Current-state process maps, an operational diagnostic report, a ranked list of inefficiencies and a prioritised improvement roadmap.",
@@ -22,6 +24,7 @@ export const featuredConsultingOffers = [
   {
     category: "organisation",
     name: "Project Management in Practice",
+    listedAs: "Project Management in Practice",
     audience: "Project and line managers whose projects slip or get stuck because decisions and dependencies are unclear.",
     method: "Use a live project in a workshop to plan the work, assign decision rights, identify risks and set up status reviews and escalation.",
     deliverables: "A project charter and plan, a roles and responsibilities matrix, a risk and dependency register, and a reporting schedule.",
@@ -32,6 +35,7 @@ export const featuredConsultingOffers = [
   {
     category: "ai",
     name: "AI Maturity Assessment",
+    listedAs: "AI maturity and readiness assessment",
     audience: "Leaders who need to decide where AI could add value and what controls are needed before investing.",
     method: "Review current AI use, data readiness and governance, then rank candidate use cases by value, feasibility and risk.",
     deliverables: "A readiness report, risk map and prioritised roadmap for pilots and controls.",
@@ -42,6 +46,7 @@ export const featuredConsultingOffers = [
   {
     category: "digital",
     name: "Workflow Automation Specification",
+    listedAs: "Workflow automation specification",
     audience: "Operations and IT teams preparing to automate repeatable work across teams or systems.",
     method: "Map the current workflow, identify rules and exceptions, then define requirements, integrations and acceptance tests for the build.",
     deliverables: "Functional requirements, an integration plan, acceptance criteria and a basis for comparing implementation proposals.",
