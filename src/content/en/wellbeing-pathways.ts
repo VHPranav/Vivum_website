@@ -37,3 +37,14 @@ export const treatmentCatalogues: Record<Exclude<Pathway, "programmes">, Treatme
   "ayush-montenegro": [],
 };
 export const programmeCatalogue: Programme[] = [];
+
+export const proposedProgrammeDurations = [7, 14, 21] as const;
+
+// Proposed signature programme prices from VIVUM's 2026 treatment portfolio.
+export const proposedProgrammes = [
+  { name: "Complete Wellness & Rejuvenation", treatments: "Abhyanga oil massage, foot massage and restorative yoga", prices: [675, 1280, 1850] },
+  { name: "Mind Balance & Stress Relief", treatments: "Head and scalp massage, guided meditation and Shirodhara where suitable", prices: [710, 1350, 1950] },
+  { name: "Healthy Body & Weight Management", treatments: "Herbal powder massage, gentle movement and nutrition education", prices: [600, 1200, 1750] },
+  { name: "Vitality & Rasayana Retreat", treatments: "Abhyanga oil massage, herbal poultice body care and guided breathing", prices: [775, 1480, 2150] },
+  { name: "Natural Beauty & Body Care", treatments: "Herbal facial, herbal body application and scalp care", prices: [610, 1150, 1650] },
+] satisfies { name: string; treatments: string; prices: [number, number, number] }[];
