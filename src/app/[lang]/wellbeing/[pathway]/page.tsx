@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { Hero } from "@/components/home/Hero";
 import { notFound } from "next/navigation";
 import { ContactSection } from "@/components/forms/ContactSection";
 import { getContent } from "@/content";
@@ -37,21 +37,25 @@ export default async function Page({ params }: Props) {
 
   return (
     <div className="service-page bg-white pb-16">
-      <section className="container-page pt-32 pb-10 md:pt-40">
-        <Link href={localePath(lang, "/wellbeing#pathways")} className="link-u text-sm text-navy">Longevity &amp; Wellbeing</Link>
-        <h1 className="display-l mt-6 max-w-4xl text-navy">{entry.name}</h1>
-        <p className="mt-6 max-w-xl text-xl text-navy">{entry.description}</p>
-        <a href="#enquiry" className="mt-8 inline-flex min-h-12 items-center rounded-full bg-navy px-6 py-3 font-medium text-white hover:bg-navy-deep">
-          Send an enquiry
-        </a>
-        {"website" in entry ? (
-          <a href={entry.website} className="link-u mt-4 block w-fit text-navy">
-            Visit {entry.name}
-          </a>
-        ) : (
-          <p className="mt-4 max-w-xl leading-relaxed text-navy">{entry.availability}</p>
-        )}
-      </section>
+      <Hero
+        locale={lang}
+        image={entry.image}
+        hero={{ h1: entry.name, lede: entry.description, primary: { label: "Send an enquiry", href: "#enquiry" } }}
+        about={{
+          label: entry.name,
+          statement: "availability" in entry ? entry.availability : "Ask about consultations, treatments and availability for your preferred dates.",
+          link: { label: "Explore all wellbeing pathways", href: "/wellbeing#pathways" },
+        }}
+        ui={getContent(lang).ui}
+        statementId="location-intro"
+        wash
+        compactIntro
+      />
+      {"website" in entry && (
+        <div className="container-page mb-8">
+          <a href={entry.website} className="link-u text-navy">Visit the {entry.name} website</a>
+        </div>
+      )}
       {entry.slug === "programmes" && catalogue.length > 0 && (
         <section className="container-page grid gap-8 py-10 md:grid-cols-2" aria-label="Catalogue">
           {catalogue.map((item) => (

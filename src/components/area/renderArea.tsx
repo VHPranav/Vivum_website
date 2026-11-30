@@ -35,35 +35,46 @@ export function AreaRoute({ lang, id }: { lang: string; id: DivisionId }) {
       <section id="pathways" aria-labelledby="pathways-title" className="container-page scroll-mt-24 py-16 md:py-24">
         <h2 id="pathways-title" className="display-m text-navy">Choose your wellbeing pathway</h2>
         <p className="mt-4 max-w-2xl text-lg leading-relaxed text-navy">Explore specialist Ayurveda care with AYUSH, or choose a structured multi-day programme from VIVUM.</p>
-        <div className="mt-8 rounded-2xl bg-[#f1f0ec] px-2 pt-10 pb-20 sm:px-6 sm:pt-4">
-          <div className="relative mx-auto aspect-[2400/1120] max-w-5xl">
-            <Image src="/images/europe-dots.svg" alt="" fill unoptimized className="object-contain" />
-            <ul aria-label="AYUSH locations">
-              {wellbeingPathways.filter((entry) => "mapPosition" in entry).map((entry) => (
+        <div className="relative mx-auto mt-8 max-w-6xl pt-32 pb-40 min-[900px]:py-0">
+          <div className="relative aspect-[2400/1120]">
+          <Image src="/images/europe-dots.svg" alt="" fill unoptimized className="pointer-events-none object-contain brightness-[.62] saturate-125" />
+          <ul aria-label="AYUSH locations">
+            {wellbeingPathways.filter((entry) => "mapPosition" in entry).map((entry) => {
+              const isLondon = entry.slug === "ayush-london";
+              return (
                 <li key={entry.slug} className="absolute" style={entry.mapPosition}>
                   <Link
                     href={localePath(lang, `/wellbeing/${entry.slug}`)}
-                    className="group absolute -inset-5 h-10 w-10 rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-navy"
+                    className="group absolute -inset-[22px] h-11 w-11 rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-navy"
                   >
-                    <span aria-hidden="true" className="absolute top-1/2 left-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white bg-green-deep shadow-sm" />
-                    <span className={`absolute left-1/2 flex min-h-11 -translate-x-1/2 items-center gap-2 rounded-lg border border-line bg-white px-3 py-2 text-sm font-medium whitespace-nowrap text-navy shadow-sm group-hover:border-navy group-focus-visible:outline-2 group-focus-visible:outline-offset-2 group-focus-visible:outline-navy sm:px-4 sm:text-base ${entry.slug === "ayush-london" ? "bottom-8" : "top-8"}`}>
-                      {entry.name}
-                      <Arrow className="h-4 w-4" />
+                    <span aria-hidden="true" className="absolute top-1/2 left-1/2 h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white bg-green-deep shadow-sm" />
+                    <span className={`absolute left-1/2 block w-[min(14rem,70vw)] -translate-x-1/2 overflow-hidden rounded-xl border border-line bg-white text-navy shadow-md transition-colors group-hover:border-navy group-focus-visible:outline-2 group-focus-visible:outline-offset-2 group-focus-visible:outline-navy min-[900px]:top-1/2 min-[900px]:bottom-auto min-[900px]:w-64 min-[900px]:translate-x-0 min-[900px]:-translate-y-1/2 ${isLondon ? "bottom-9 min-[900px]:right-12 min-[900px]:left-auto" : "top-9 min-[900px]:left-12"}`}>
+                      <span className="relative block aspect-[3/1]">
+                        <Image src={entry.image} alt="" fill sizes="256px" className="object-cover object-[65%_58%]" />
+                      </span>
+                      <span className="block p-3">
+                        <span className="flex items-center justify-between gap-2 text-base font-medium">{entry.name}<Arrow className="h-4 w-4 shrink-0" /></span>
+                        <span className="mt-1 block text-sm leading-snug">{entry.description}</span>
+                      </span>
                     </span>
                   </Link>
                 </li>
-              ))}
-            </ul>
+              );
+            })}
+          </ul>
           </div>
         </div>
         {wellbeingPathways.filter((entry) => entry.slug === "programmes").map((entry) => (
-          <Link key={entry.slug} href={localePath(lang, `/wellbeing/${entry.slug}`)} className="group mt-6 flex flex-col gap-6 rounded-2xl bg-navy p-6 text-white transition-colors hover:bg-navy-deep sm:p-8 lg:flex-row lg:items-center lg:justify-between">
-            <div>
-              <h3 className="text-2xl leading-tight font-medium">{entry.name}</h3>
-              <p className="mt-3 leading-relaxed text-white/90">{entry.description}</p>
-            </div>
-            <span className="flex shrink-0 items-center gap-2 text-sm font-medium">
-              Explore programmes <Arrow className="motion-safe:transition-transform motion-safe:group-hover:translate-x-1" />
+          <Link key={entry.slug} href={localePath(lang, `/wellbeing/${entry.slug}`)} className="mx-auto mt-6 grid max-w-2xl overflow-hidden rounded-xl border border-line bg-white text-navy shadow-sm hover:border-navy sm:grid-cols-[12rem_1fr]">
+            <span className="relative block aspect-[3/1] sm:aspect-auto">
+              <Image src={entry.image} alt="" fill sizes="(max-width: 639px) 100vw, 192px" className="object-cover" />
+            </span>
+            <span className="flex items-center justify-between gap-4 p-5">
+              <span>
+                <span className="block text-lg font-medium">{entry.name}</span>
+                <span className="mt-1 block text-sm">{entry.description}</span>
+              </span>
+              <Arrow className="h-5 w-5 shrink-0" />
             </span>
           </Link>
         ))}
