@@ -17,7 +17,7 @@ export const home = {
       { text: "expertise, people" },
       { text: "and opportunities." },
     ],
-    lede: "Wellbeing, business consulting, international workforce and education, under one name.",
+    lede: "Longevity and wellbeing, executive advisory, workforce solutions and education, brought together by VIVUM Group.",
     primary: { label: "Our services", href: "#services" },
     secondary: { label: "Get in touch", href: "/contact" },
   },
@@ -79,7 +79,7 @@ export const home = {
   network: {
     label: "Our network",
     title: ["Connecting Montenegro with ", "specialists, institutions and partners", " across four areas"],
-    body: "From our base in Montenegro, VIVUM works with specialists, universities, recruitment and technology partners and partner hotels, each with a clear role, so every client has one point of contact.",
+    body: "From our base in Montenegro, VIVUM works with specialists, universities, recruitment and technology partners, each with a clear role, so every client has one point of contact.",
     // Images are AI-generated in Google Flow (client approval required).
     items: [
       { name: "Ayurveda treatments", src: "/images/wheel-01.webp" },
@@ -97,8 +97,8 @@ export const home = {
     ],
     // Marker positions come from scripts/build-dot-map.mjs (same projection as the dot map).
     locations: [
-      { name: "Montenegro", title: "VIVUM Group", text: "Our base in Podgorica, serving clients across all four areas.", left: "54.23%", top: "79.3%" },
-      { name: "London", title: "AYUSH London", text: "Specialist Ayurveda clinic within our wellbeing network.", left: "40.5%", top: "56.54%" },
+      { name: "Montenegro", title: "VIVUM Group", text: "VIVUM’s corporate base and enquiry coordination across all four divisions.", left: "54.23%", top: "79.3%" },
+      { name: "London", title: "AYUSH London", text: "The London enquiry pathway for specialist Ayurveda consultations and treatments.", left: "40.5%", top: "56.54%" },
     ],
     approval: "network wording, office locations and the AYUSH London relationship",
   },

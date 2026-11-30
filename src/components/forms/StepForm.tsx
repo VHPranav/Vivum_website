@@ -1,5 +1,7 @@
 "use client";
 
+import { EnquiryConversion } from "@/components/Analytics";
+
 import Link from "next/link";
 import { startTransition, useActionState, useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
@@ -28,15 +30,13 @@ export function StepForm({
   areas,
   copy,
   routes,
-  reviewMode,
   defaultArea,
   fieldsByArea,
 }: {
   locale: Locale;
   areas: Area[];
   copy: Content["formCopy"];
-  routes: Record<RouteId, { team: string; email: string; verified: boolean }>;
-  reviewMode: boolean;
+  routes: Record<RouteId, { team: string }>;
   defaultArea?: string;
   fieldsByArea: Record<FormKind, FormField[]>;
 }) {
@@ -92,6 +92,7 @@ export function StepForm({
     const r = routes[state.route];
     return (
       <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease }} role="status" aria-live="polite">
+        {!state.preview && <EnquiryConversion key={state.reference} division={state.route === "ayushLondon" || state.route === "ayushMontenegro" ? "wellbeing" : state.route} />}
         <p className="text-[0.75rem] text-ink/50">{copy.routedTo}: {r.team}</p>
         <h3 className="mt-4 text-[clamp(2.25rem,1rem+3vw,4rem)] leading-[0.95] font-medium tracking-[-0.03em] text-navy">{state.preview ? "Preview complete — enquiry not sent." : copy.successTitle}</h3>
         <p className="mt-6 max-w-md text-[1.05rem] leading-snug text-ink/80">{state.preview ? "Your form has been checked. Delivery is not connected in this review build; no enquiry has been sent or stored." : copy.successBody}</p>
@@ -246,7 +247,6 @@ export function StepForm({
               Back
             </button>
             <div className="flex items-center gap-6">
-              {reviewMode && !route.verified && <span className="hidden max-w-40 text-[0.65rem] leading-relaxed text-ink/40 xl:block">Proposed inbox {route.email}</span>}
               <button type="submit" disabled={pending} className="group inline-flex min-h-12 items-center gap-5 rounded-full bg-navy px-7 text-sm font-medium text-white transition-colors hover:bg-navy-ink disabled:opacity-60">
                 {pending ? copy.sending : "Send enquiry"}
                 <Arrow className="transition-transform duration-500 group-hover:translate-x-1" />

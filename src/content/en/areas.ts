@@ -20,13 +20,13 @@ export type AreaPage = {
 
 export const areaPages = {
   wellbeing: {
-    title: ["Wellbeing &", "Longevity"],
-    lede: "Ayurveda treatments and wellbeing programmes in Montenegro, shaped around each person and always starting with a personal consultation.",
+    title: ["Longevity &", "Wellbeing"],
+    lede: "Explore AYUSH consultations and treatments in London and Montenegro, or enquire about a VIVUM wellbeing programme.",
     facts: [
-      { k: "Location", v: "Montenegro" },
+      { k: "Pathways", v: "London · Montenegro · VIVUM programmes" },
       { k: "Focus", v: "Ayurveda · Wellbeing · Longevity" },
       { k: "Format", v: "Treatments & programmes" },
-      { k: "Accommodation", v: "With partner hotels" },
+      { k: "Accommodation", v: "Arranged separately" },
       { k: "First step", v: "Personal consultation" },
       { k: "Languages", v: "English · Montenegrin" },
     ],
@@ -45,8 +45,8 @@ export const areaPages = {
         {
           name: "Programmes",
           rows: [
-            ["Wellbeing programmes", "Multi-day", "Partner hotels"],
-            ["Longevity-related programmes", "Multi-day", "Partner hotels"],
+            ["Wellbeing programmes", "Multi-day", "VIVUM"],
+            ["Longevity-related programmes", "Multi-day", "VIVUM"],
           ],
         },
       ],
@@ -56,7 +56,7 @@ export const areaPages = {
     approval: "treatment list, practitioners and partner hotels",
   },
   consulting: {
-    title: ["Business", "Consulting"],
+    title: ["Business Transformation", "& Executive Advisory"],
     lede: consulting.hero.value,
     facts: [
       { k: "Led by", v: "Dr Sandra Kordić" },
@@ -84,10 +84,10 @@ export const areaPages = {
     approval: "service descriptions and commercial basis (from Sandra’s documents)",
   },
   workforce: {
-    title: ["International", "Workforce"],
-    lede: "We help employers in Montenegro define the people they need and coordinate with recruitment partners on sourcing and selection, with each party’s responsibilities stated clearly.",
+    title: ["International", "Workforce Solutions"],
+    lede: "We help employers define the people they need and coordinate with recruitment partners on sourcing and selection, with each party’s responsibilities stated clearly.",
     facts: [
-      { k: "For", v: "Employers in Montenegro" },
+      { k: "For", v: "Employers in approved markets" },
       { k: "Talent", v: "International candidates" },
       { k: "Sourcing", v: "With recruitment partners" },
       { k: "Admin support", v: "With specialist providers" },
@@ -129,7 +129,7 @@ export const areaPages = {
     approval: "recruitment partners and open roles",
   },
   education: {
-    title: ["Education &", "Opportunities"],
+    title: ["International", "Education"],
     lede: "We present programmes from institutions we are authorised to represent and help prospective international students understand requirements and organise their application documents.",
     facts: [
       { k: "For", v: "International students" },

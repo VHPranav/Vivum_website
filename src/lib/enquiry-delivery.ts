@@ -56,5 +56,24 @@ export async function deliverEnquiry(enquiry: Enquiry, review: boolean): Promise
       console.error("Enquiry notification status could not be updated", reference);
     }
   }
+  if (token && from && !review && process.env.ENQUIRY_ACKNOWLEDGEMENTS === "on") {
+    try {
+      const acknowledgement = await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json", "Idempotency-Key": `enquiry-ack/${reference}` },
+        body: JSON.stringify({
+          from,
+          to: [enquiry.email],
+          subject: "VIVUM Group received your enquiry",
+          text: `Thank you for contacting VIVUM Group. Your enquiry reference is ${reference}. Please keep it for any follow-up.`,
+        }),
+        signal: AbortSignal.timeout(5000),
+        cache: "no-store",
+      });
+      if (!acknowledgement.ok) console.error("Enquiry acknowledgement could not be sent", reference);
+    } catch {
+      console.error("Enquiry acknowledgement could not be sent", reference);
+    }
+  }
   return { status: "received", reference };
 }

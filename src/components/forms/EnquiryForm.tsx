@@ -1,5 +1,7 @@
 "use client";
 
+import { EnquiryConversion } from "@/components/Analytics";
+
 import Link from "next/link";
 import { startTransition, useActionState, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
@@ -17,8 +19,7 @@ type Props = {
   fields: Field[];
   copy: Content["formCopy"];
   submitLabel: string;
-  routes: Record<RouteId, { team: string; email: string; verified: boolean }>;
-  reviewMode: boolean;
+  routes: Record<RouteId, { team: string }>;
   defaultService?: string;
 };
 
@@ -27,7 +28,7 @@ const initial: FormState = { status: "idle" };
 const inputBase =
   "w-full min-w-0 border-0 border-b border-ink/20 bg-transparent px-0 pt-3 pb-3 text-lg leading-snug tracking-[-0.02em] text-navy placeholder:text-ink/25 transition-colors focus:border-navy focus:outline-none md:text-xl";
 
-export function EnquiryForm({ kind, locale, fields, copy, submitLabel, routes, reviewMode, defaultService }: Props) {
+export function EnquiryForm({ kind, locale, fields, copy, submitLabel, routes, defaultService }: Props) {
   const [state, action, pending] = useActionState(submitEnquiry, initial);
   const startedAt = useRef<HTMLInputElement>(null);
   const [service, setService] = useState(defaultService ?? "");
@@ -46,6 +47,7 @@ export function EnquiryForm({ kind, locale, fields, copy, submitLabel, routes, r
     const r = routes[state.route];
     return (
       <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="py-4" role="status" aria-live="polite">
+        {!state.preview && <EnquiryConversion key={state.reference} division={state.route === "ayushLondon" || state.route === "ayushMontenegro" ? "wellbeing" : state.route} />}
         <span className="flex h-11 w-11 items-center justify-center rounded-full bg-white text-navy" aria-hidden>
           <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={1.6}>
             <path d="m5 12.5 4.5 4.5L19 7.5" />
@@ -220,7 +222,6 @@ export function EnquiryForm({ kind, locale, fields, copy, submitLabel, routes, r
       <div className="mt-10 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-xs text-muted" aria-live="polite">
           {copy.routedTo}: <span className="font-medium text-ink">{route.team}</span>
-          {reviewMode && !route.verified && <span className="block text-navy/70">Proposed inbox {route.email}, not yet confirmed</span>}
         </p>
         <button
           type="submit"

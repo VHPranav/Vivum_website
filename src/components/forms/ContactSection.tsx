@@ -1,6 +1,6 @@
 import type { Locale } from "@/i18n/config";
 import type { Content } from "@/content";
-import { contactRoutes, displayEmail, reviewMode, whatsappNumber, type RouteId } from "@/lib/site";
+import { contactRoutes, displayEmail, whatsappNumber, type RouteId } from "@/lib/site";
 import { formFields, type FormKind } from "@/lib/forms";
 import { Marquee } from "@/components/motion/Bits";
 import { SplitLines } from "@/components/motion/Text";
@@ -62,7 +62,7 @@ export function ContactSection({
                 ))}
                 <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-3">
                   <dt className="text-ink">WhatsApp</dt>
-                  <dd className="text-muted">{whatsappNumber ?? "Number to be confirmed"}</dd>
+                  <dd className="text-muted">{whatsappNumber ? <a href={`https://wa.me/${whatsappNumber.slice(1)}`}>{whatsappNumber}</a> : "Number to be confirmed"}</dd>
                 </div>
               </dl>
 
@@ -77,7 +77,6 @@ export function ContactSection({
             copy={c.formCopy}
             submitLabel={submitLabel ?? "Send enquiry"}
             routes={contactRoutes}
-            reviewMode={reviewMode}
             defaultService={defaultService}
           />
         </div>

@@ -23,3 +23,11 @@ export function localePath(locale: Locale, path: string): string {
   if (locale === defaultLocale) return clean;
   return clean === "/" ? `/${locale}` : `/${locale}${clean}`;
 }
+
+
+/** Keep the current page when switching languages, including nested service paths. */
+export function switchLocalePath(locale: Locale, pathname: string): string {
+  const firstSegment = pathname.split("/")[1];
+  const pagePath = isLocale(firstSegment) ? pathname.slice(firstSegment.length + 1) : pathname;
+  return localePath(locale, pagePath || "/");
+}

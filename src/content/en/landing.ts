@@ -46,9 +46,13 @@ export const landingContent: Record<DivisionId, LandingContent> = {
     audience: "For employers defining their staffing requirements and international candidates exploring the recruitment process.",
     process: [
       { title: "Submit your staffing requirements", body: "Tell us your company, roles, number of employees, work location and expected timing." },
-      { title: "Define the profiles", body: "Agree the experience and skills needed for each role and clarify the scope of support." },
-      { title: "Source and select", body: "Recruitment partners coordinate sourcing and pre-selection. Employers interview and make their selection." },
-      { title: "Coordinate the next steps", body: "Agree responsibilities for employment and any specialist administrative support before proceeding." },
+      { title: "Define profiles and conditions", body: "VIVUM and the employer agree the skills, experience and employment conditions required for each role." },
+      { title: "Review the proposal", body: "VIVUM sets out the proposed scope and fees based on the roles, headcount, sourcing markets and support required. The employer approves the quote before work begins." },
+      { title: "Source and shortlist", body: "The recruitment partner sources and pre-selects candidates within the agreed scope." },
+      { title: "Interview and select", body: "The employer interviews candidates and makes the hiring decision." },
+      { title: "Coordinate documentation", body: "The employer and other responsible parties complete the required documentation and employment procedures. Specialist providers can assist where agreed." },
+      { title: "Plan arrival and start", body: "The employer confirms the start arrangements. VIVUM coordinates with relevant parties where agreed." },
+      { title: "Follow up", body: "VIVUM and the recruitment partner provide any follow-up support agreed in the contract." },
     ],
     faq: [
       { q: "What should an employer include in an enquiry?", a: "Include the company name, roles, number of employees required, work location and expected start. The employer form below includes dedicated fields for each." },
@@ -69,8 +73,8 @@ export const landingContent: Record<DivisionId, LandingContent> = {
     process: [
       { title: "Share your study interests", body: "Tell us your country, intended study level, programme interests and preferred intake." },
       { title: "Discuss suitable options", body: "Review programmes from institutions VIVUM is authorised to present and clarify the entry requirements." },
-      { title: "Prepare your application", body: "Understand the required documents and organise your application with guidance on the relevant next steps." },
-      { title: "Receive the university's decision", body: "The university considers the application and makes its own admission and academic decisions." },
+      { title: "Prepare your application", body: "VIVUM can explain the requirements and help you organise the documents." },
+      { title: "Apply through the university", body: "Submit your formal application through the university’s process. The university reviews it and makes the admission decision." },
     ],
     faq: [
       { q: "Which universities and programmes can I enquire about?", a: "VIVUM presents only institutions and programmes it is authorised to represent. Ask for the confirmed programme list and relevant intake details." },

@@ -1,3 +1,4 @@
+import { workforceSectors } from "@/content/en/workforce-sectors";
 // Form definitions shared by the client form and the server-side validator, so both enforce
 // the same fields. One tailored form per area (Sandra, 12 Nov) plus a general form with an area
 // selector. No health data or identity documents are collected.
@@ -20,7 +21,7 @@ export type Field = {
   wide?: boolean;
 };
 
-export const formKinds = ["general", "wellbeing", "consulting", "workforce", "education"] as const;
+export const formKinds = ["general", "wellbeing", "consulting", "workforce", "education", "ayushLondon", "ayushMontenegro"] as const;
 export type FormKind = (typeof formKinds)[number];
 
 const opts = (list: string[]) => list.map((s) => ({ value: s, label: s }));
@@ -52,12 +53,14 @@ export function formFields(kind: FormKind, c: Content): Field[] {
         message(true),
       ];
     case "wellbeing":
+    case "ayushLondon":
+    case "ayushMontenegro":
       return [
         name,
         email,
         phone,
         country,
-        { name: "interest", label: "I am interested in", type: "select", required: true, max: 80, options: opts(["A consultation", "Treatments", "A programme", "Not sure yet"]) },
+        { name: "interest", label: "I am interested in", type: "select", required: true, max: 80, options: opts(kind === "wellbeing" ? ["A consultation", "Treatments", "A programme", "Not sure yet"] : ["A consultation", "Treatments", "Not sure yet"]) },
         { name: "dates", label: "Preferred dates", type: "text", required: false, max: 120, hint: "For example: second half of May" },
         message(false, "Please do not share medical details here; we discuss them in the consultation."),
       ];
@@ -88,10 +91,14 @@ export function formFields(kind: FormKind, c: Content): Field[] {
         name,
         email,
         phone,
+        { name: "industry", label: "Industry", type: "select", required: false, max: 120, options: opts([...workforceSectors.map(({ name }) => name), "Other"]) },
         { name: "roles", label: "Roles needed", type: "text", required: true, max: 300, hint: "For example: 4 cooks, 2 housekeeping staff" },
         { name: "headcount", label: "Number of employees required", type: "number", required: true, max: 6 },
         { name: "location", label: "Work location", type: "text", required: true, max: 120 },
         { name: "timing", label: "Expected start", type: "select", required: true, max: 80, options: opts(["Within 1 month", "1–3 months", "3–6 months", "Later / planning ahead"]) },
+        { name: "qualifications", label: "Qualifications and experience", type: "text", required: false, max: 300 },
+        { name: "duration", label: "Expected employment duration", type: "text", required: false, max: 120 },
+        { name: "conditions", label: "Indicative employment conditions", type: "textarea", required: false, max: 1000, wide: true, hint: "For example, working hours, contract type or pay range." },
         message(false),
       ];
     case "education":
@@ -99,11 +106,13 @@ export function formFields(kind: FormKind, c: Content): Field[] {
         name,
         email,
         phone,
-        { ...country, required: true },
+        { ...country, label: "Country of origin", required: true },
         { name: "level", label: "Study level", type: "select", required: true, max: 80, options: opts(["Bachelor’s", "Master’s", "Doctoral", "Not sure yet"]) },
         { name: "programme", label: "Programme of interest", type: "text", required: false, max: 160 },
         { name: "intake", label: "Preferred intake", type: "text", required: false, max: 80, hint: "For example: October 2027" },
-        message(false),
+        { name: "background", label: "Educational background", type: "text", required: false, max: 300, hint: "For example, your most recent qualification and subject." },
+        { name: "support", label: "Support needed", type: "select", required: false, max: 100, options: opts(["Choosing a programme", "Understanding entry requirements", "Preparing application documents", "Other or not sure yet"]) },
+        message(false, "Please do not include identity documents or document numbers."),
       ];
   }
 }

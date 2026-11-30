@@ -25,7 +25,7 @@ const landing = [
 
 export const pages = {
   wellbeing: {
-    label: "Wellbeing & Longevity",
+    label: "Longevity & Wellbeing",
     title: "Treatments and programmes for lasting wellbeing.",
     lede: "Ayurveda, wellbeing and longevity-related treatments and programmes in Montenegro, starting with a personal consultation.",
     stepsTitle: "What this page will explain",
@@ -80,7 +80,7 @@ export const pages = {
     note: "Responsibilities of VIVUM, recruitment partners and employers follow the signed agreements and applicable law. No placement or permit outcome is guaranteed.",
   },
   education: {
-    label: "Education & International Opportunities",
+    label: "International Education",
     title: "Study opportunities, with support from first question to application.",
     lede: "We present programmes from institutions we are authorised to represent and help prospective international students understand requirements and organise their application documents.",
     stepsTitle: "The application journey",
@@ -116,9 +116,32 @@ export const pages = {
 } satisfies Record<string, StubPage>;
 
 export const legalPages = {
-  privacy: { title: "Privacy notice", body: "The privacy notice will describe how VIVUM Group processes enquiry data for each area of activity." },
-  terms: { title: "Terms", body: "General terms of use, plus service-specific terms where needed." },
-  cookies: { title: "Cookies", body: "Cookie information matching the analytics and consent set-up chosen for launch." },
+  privacy: {
+    title: "Privacy notice",
+    body: "This notice explains how VIVUM Group uses information submitted through its website.",
+    sections: [
+      { title: "Information you send us", body: "Depending on the form, we ask for your contact details, preferred service and information needed to understand your enquiry. Please leave out medical history, identity documents and document numbers." },
+      { title: "How we handle enquiries", body: "When enquiry delivery is enabled, the site stores your submission, a reference and the time you confirmed the notice. Your enquiry is routed to the team responsible for responding. Hosting, storage and email providers help us run this process." },
+      { title: "Questions about your information", body: "Use the Contact page to ask about information you submitted, request a correction or ask for deletion. Include your enquiry reference if you have it." },
+    ],
+  },
+  terms: {
+    title: "Website terms",
+    body: "The website explains VIVUM Group’s services and lets you submit an enquiry.",
+    sections: [
+      { title: "Enquiries and service agreements", body: "An enquiry does not confirm an appointment, a price or a contract. Before committing, confirm the provider, scope, total cost and applicable payment, cancellation and refund terms in writing." },
+      { title: "Wellbeing and accommodation", body: "Discuss treatment suitability with the responsible practitioner. If you choose hotel accommodation, confirm the accommodation terms separately with the hotel." },
+      { title: "Workforce and education", body: "Employers make hiring decisions and universities make admission decisions. Submitting an enquiry does not guarantee a placement, admission, visa, permit or residence status." },
+    ],
+  },
+  cookies: {
+    title: "Cookies and analytics",
+    body: "The website can use browser storage to remember your analytics preference.",
+    sections: [
+      { title: "Optional analytics", body: "Where analytics is enabled, the website asks whether you want to allow it. If you allow it, analytics can measure page visits, completed enquiries and clicks to WhatsApp. Your enquiry details are kept separate from analytics." },
+      { title: "Changing your choice", body: "Use Analytics preferences at the bottom of the website to change your choice. You can also clear saved site preferences and cookies from your browser settings." },
+    ],
+  },
 };
 
 export const contactPage = {

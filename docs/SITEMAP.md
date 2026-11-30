@@ -1,77 +1,35 @@
-# VIVUM Group — sitemap & navigation (v1, for review)
+# VIVUM website sitemap
 
-Follows Sandra Kordić's direction of 12 Nov 2026 ("Vivum website — answer on WhatsApp proposals") for navigation, area names and calls to action, and the *Master Implementation Brief v2.0* (7 Nov 2026) for content rules (no invented prices, partners or claims). English is live at clean URLs; Montenegrin is planned under `/me/…`.
+English uses clean URLs. Montenegrin will use the same page paths under `/me` once reviewed translations are ready. This sitemap describes the local implementation.
 
-## Main navigation
-
-`Home | About | Our Services ▾ | Partners | Contact`, with an `EN | ME` language switch and a "Get in touch" button. Our Services opens a menu with all four areas and their audience paths (e.g. Workforce → For employers / For candidates). ME is a disabled placeholder until translations are approved.
-
-## Reference sites → where they are used
-
-| Reference | Used for |
-| --- | --- |
-| Tresmares Capital (main structure) | Full-text hero layout, centred statements whose letters fill in on scroll, facts row, pinned full-screen showcase of the four areas with anchor tabs, rise-in "magnet" items, underline-run links, hide-on-scroll header |
-| Prime Exits (benefits, next steps) | Masked line reveals, first-visit intro wipe, live local clock (Podgorica), pinned horizontal benefits row, process list with a filling progress line, auto-rotating tabs with wipe-revealed images, giant contact marquee |
-| Sphere Digital Recruitment (audience routing) | "Find your path" audience selector, audience paths in the services menu, For employers / For candidates split, rounded image tiles |
-
-## Pages
-
-| URL | Page | Status in v1 | Main conversion |
-| --- | --- | --- | --- |
-| `/` | Home, section for section after Tresmares: cloud hero (WebGL clouds over a landscape; they rise and dissolve into white on scroll) → About statement → figures grid → Our services statement → pinned four-area showcase → Why work with us → network wheel → people → Partners & experience → closing footer | **Built** | Area showcase click · Contact us (footer) |
-| `/consulting` | Business Consulting & Digital Solutions: client needs, five service areas, benefits, process, fees, Dr Sandra Kordić, FAQ, tailored form | **Built (sample landing page)** | Discuss your business needs |
-| `/wellbeing` | Wellbeing & Longevity landing page (treatments & programmes) | Structured stub + tailored form | Book a consultation |
-| `/wellbeing/ayush-london` | AYUSH London clinic: address, practitioners, treatments, **GBP** prices, booking, UK terms | Planned | Request appointment (until a calendar is integrated) |
-| `/wellbeing/ayush-montenegro` | AYUSH Montenegro clinic: address, practitioners, treatments, **EUR** prices, booking, ME terms | Planned | Request appointment |
-| `/wellbeing/programmes` | VIVUM programmes, separate from clinical menus (six proposed categories) | Planned | Programme enquiry |
-| `/education` | Education & International Opportunities: institutions, requirements, application journey | Structured stub + tailored form | Enquire about study programmes |
-| `/workforce` | International Workforce Solutions, with `#employers` and `#candidates` paths | Structured stub + employer form (roles, headcount, location, timing) | Submit your staffing requirements |
-| `/about` | Company, expertise, international connections, team | Structured stub | — |
-| `/partners` | Approved partners, projects and testimonials | Structured stub | — |
-| `/contact` | Service-choice contact with separate routes per division | **Built** | Routed enquiry |
-| `/privacy`, `/terms`, `/cookies` | Legal pages (`noindex` until approved text exists) | Placeholder | — |
-
-AYUSH London and AYUSH Montenegro stay separate pages with no shared price list or booking form (§19.2). India is not a top-level destination (§1).
-
-## Footer
-
-All four divisions · About · Our Roots & International Network · Contact · Privacy · Terms · Cookies · general email and WhatsApp (both still to be confirmed).
-
-## Redirects (old → new)
-
-| Old | New | Type |
+| URL | Page and conversion | Status |
 | --- | --- | --- |
-| `/en/*` | `/*` | 308 (English lives at clean URLs) |
-| `/vivum` | `/` | 307 until the domain strategy is approved |
-| `/vivum/consulting` | `/consulting` | 307 |
-| `/vivum/recruitment` | `/workforce` | 307 |
+| `/` | Hero, short introduction, four services, benefits, network and contact. Approved upcoming events can appear before contact | Implemented. Event publishing needs CMS configuration |
+| `/about` | Introduction, team, figures, values, partner section, international network and video section | Implemented. Corporate and partner details remain under review |
+| `/about#international-network` | Market context and links to the four divisions | Implemented |
+| `/wellbeing#pathways` | Longevity & Wellbeing. Choose a location or VIVUM programmes | Implemented |
+| `/wellbeing/ayush-london` | AYUSH London. Location-specific enquiry and treatment catalogue for approved GBP listings | Template and form implemented. Listings and booking pending |
+| `/wellbeing/ayush-montenegro` | AYUSH Montenegro. Location-specific enquiry and treatment catalogue for approved EUR listings | Template and form implemented. Locations, listings and booking pending |
+| `/wellbeing/programmes` | VIVUM multi-day programmes and programme enquiry | Template and form implemented. Approved offerings pending |
+| `/consulting#services` | Business Transformation & Executive Advisory. Five service categories, offer examples, consultant and enquiry | Implemented. Product-level detail, fees and partner content pending |
+| `/workforce#employers` | International Workforce Solutions. Staffing process, sectors and employer form | Implemented. Validate markets and profiles with Kinster |
+| `/workforce#candidates` | Separate candidate guidance and contact route | Implemented. Confirmed vacancies and partner application links pending |
+| `/education#programmes` | International Education. Study catalogue, application steps and student enquiry | Template and form implemented. University and programme content pending |
+| `/partners` | Approved partner profiles | Page implemented. Profiles pending approval |
+| `/contact` | Select a division and submit an enquiry | Implemented. Verify live delivery |
+| `/privacy`, `/terms`, `/cookies` | Privacy notice, website terms and cookie policy | Drafts ready for review |
 
-The `/vivum/*` routes lived on the AYUSH site. The same redirects must also go on that domain, pointing at the final VIVUM domain.
+## Navigation
 
-## Language variants
+Desktop has Home, About, Services, Partners and Contact. Services opens the four division links. Mobile shows the same links in its menu. Wellbeing pathways, workforce audiences and consulting offers are reached from their division pages. The footer links to divisions, company pages and legal notices. Language options appear in desktop and mobile navigation. The Montenegrin option is disabled pending translations.
 
-- `en`: live, clean URLs (`/consulting`).
-- `me`: planned at `/me/consulting` etc. To enable it, add `"me"` to `locales` in `src/i18n/config.ts` and `LOCALES` in `src/proxy.ts`, then add `src/content/me/` with the same shape as `src/content/en/`. Translations need human review before publishing (§12).
+## Redirects
 
-## Audience journeys
-
-| Audience | Path | Conversion |
+| Old URL | Destination | Status |
 | --- | --- | --- |
-| Wellbeing guest | Home → Wellbeing → AYUSH London / AYUSH Montenegro / VIVUM Programmes | Request appointment (clinic) or programme enquiry |
-| International student | Home → Education | Student guidance request (name, email, country, study level, programme, intake) |
-| Montenegrin employer | Home → Workforce | Employer quotation (company, industry, roles, worker count, timing) |
-| Business leader | Home → Consulting → problem matcher → service area | Book Business Consultation (organisation, size, area, challenge, timing) |
+| `/en/*` | Equivalent clean English URL | 308 implemented |
+| `/vivum` | `/` | 307 implemented locally |
+| `/vivum/consulting` | `/consulting` | 307 implemented locally |
+| `/vivum/recruitment` | `/workforce` | 307 implemented locally |
 
-## Enquiry routing (proposed aliases, not yet live)
-
-| Route | Proposed inbox |
-| --- | --- |
-| General | info@vivumgroup.com |
-| Wellbeing | wellbeing@vivumgroup.com |
-| Education | education@vivumgroup.com |
-| Workforce | workforce@vivumgroup.com |
-| Consulting | consulting@vivumgroup.com |
-| AYUSH London | contact@ayushuk.com (verify ownership) |
-| AYUSH Montenegro | ayush.montenegro@vivumgroup.com |
-
-These addresses are configured in `src/lib/site.ts`. Each one is shown only in the review build until it is marked `verified: true`. Forms validate on the server (required fields, email format, allowed options, consent, honeypot and minimum fill time). Delivery is not connected yet; see `src/lib/enquiry.ts`.
+The former AYUSH host needs its own redirects to the confirmed VIVUM domain. Confirm the complete legacy URL list before launch.

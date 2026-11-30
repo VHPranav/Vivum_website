@@ -50,13 +50,16 @@ export function PartnersPage({ p, divisions, locale }: { p: Content["partnersPag
           </h1>
         </div>
 
-        <div className="mt-[4vw] pb-6">
+        {p.items.length > 0 && <div className="mt-[4vw] pb-6">
           <p className="text-[0.675rem] text-ink/50">{p.filterLabel}</p>
           <div className="mt-2 grid grid-cols-2 gap-x-6 gap-y-3 md:w-1/2">
             <Select label={p.filters.area} value={area} onChange={setArea} all={p.all} options={divisions.map((d) => ({ v: d.id, l: d.name }))} />
             <Select label={p.filters.type} value={type} onChange={setType} all={p.all} options={types.map((t) => ({ v: t, l: t }))} />
           </div>
-        </div>
+        </div>}
+        {p.items.length === 0 && (
+          <p className="py-12 text-base text-muted">Partner profiles will be published once approved.</p>
+        )}
       </section>
 
       <section aria-label={p.title.join(" ")} className="bg-white">

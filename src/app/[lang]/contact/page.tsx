@@ -7,7 +7,6 @@ import {
   contactRoutes,
   displayEmail,
   legalName,
-  reviewMode,
   whatsappNumber,
   type RouteId,
 } from "@/lib/site";
@@ -92,7 +91,7 @@ export default async function ContactPage({
                       {displayEmail("general") ?? "Address to be confirmed"}
                     </li>
                     <li>
-                      WhatsApp: {whatsappNumber ?? "number to be confirmed"}
+                      {whatsappNumber ? <a href={`https://wa.me/${whatsappNumber.slice(1)}`}>Message us on WhatsApp</a> : "WhatsApp number to be confirmed"}
                     </li>
                   </ul>
                 </div>
@@ -164,7 +163,6 @@ export default async function ContactPage({
               areas={c.divisions.map((d) => ({ id: d.id, name: d.name, description: d.description }))}
               copy={c.formCopy}
               routes={contactRoutes}
-              reviewMode={reviewMode}
               defaultArea={area}
               fieldsByArea={Object.fromEntries(formKinds.map((kind) => [kind, formFields(kind, c)])) as Record<FormKind, Field[]>}
             />

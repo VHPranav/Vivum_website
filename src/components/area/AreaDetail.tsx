@@ -18,10 +18,11 @@ const ease = [0.22, 1, 0.36, 1] as const;
  * Area page after the Tresmares Capital solution pages:
  * symbol hero + facts row → scattered gallery with sticky text → grey table → other areas.
  */
-export function AreaDetail({ page, others, locale, otherLabel, children }: { page: AreaPage; others: Other[]; locale: Locale; otherLabel: string; children?: React.ReactNode }) {
+export function AreaDetail({ page, others, locale, otherLabel, afterHero, children }: { page: AreaPage; others: Other[]; locale: Locale; otherLabel: string; afterHero?: React.ReactNode; children?: React.ReactNode }) {
   return (
     <>
       <AreaHero page={page} image={page.gallery.images[0]} />
+      {afterHero}
       <Gallery gallery={page.gallery} />
       <Table table={page.table} cta={page.cta} locale={locale} />
       {children}

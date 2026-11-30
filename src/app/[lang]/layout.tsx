@@ -1,3 +1,4 @@
+import { Analytics } from "@/components/Analytics";
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import { DM_Sans } from "next/font/google";
@@ -6,7 +7,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { isLocale, localeLabels, locales } from "@/i18n/config";
 import { getContent } from "@/content";
-import { siteUrl } from "@/lib/site";
+import { reviewMode, siteUrl } from "@/lib/site";
 import "../globals.css";
 
 
@@ -30,9 +31,14 @@ export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
 }
 
+const googleVerification = process.env.GOOGLE_SITE_VERIFICATION;
+const containerId = process.env.GTM_CONTAINER_ID;
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: { default: "VIVUM Group", template: "%s — VIVUM Group" },
+  robots: reviewMode ? { index: false, follow: false } : undefined,
+  verification: !reviewMode && googleVerification ? { google: googleVerification } : undefined,
   icons: {
     icon: [{ url: "/brand/favicon.png", type: "image/png", sizes: "64x64" }],
     apple: [{ url: "/brand/apple-touch-icon.png", type: "image/png", sizes: "180x180" }],
@@ -62,6 +68,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
             footer={c.footer}
             carousel={c.home.network.items.map((it, k) => ({ src: it.src, caption: it.name, href: carouselArea[k] ?? "/" }))}
           />
+          {!reviewMode && containerId && /^GTM-[A-Z0-9]+$/.test(containerId) && <Analytics containerId={containerId} />}
         </SmoothScroll>
       </body>
     </html>

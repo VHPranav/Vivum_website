@@ -43,7 +43,7 @@ export async function submitEnquiry(_prev: FormState, formData: FormData): Promi
 
   // Spam protection: hidden honeypot field and a minimum fill time.
   const startedAt = Number(formData.get("_t"));
-  const tooFast = !Number.isFinite(startedAt) || Date.now() - startedAt < 2500;
+  const tooFast = !Number.isFinite(startedAt) || startedAt <= 0 || Date.now() - startedAt < 2500;
   if (String(formData.get("website") ?? "") !== "" || tooFast) {
     errors._form = "We could not accept this submission. Please wait a moment and try again.";
   }

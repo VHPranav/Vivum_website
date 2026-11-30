@@ -1,4 +1,4 @@
-// Business Consulting & Digital Solutions — source: VIVUM 1 documents by Dr Sandra Kordić
+// Business Transformation & Executive Advisory — source: VIVUM 1 documents by Dr Sandra Kordić
 // (Problems We Solve, One-page offers, Price List 2026, Service areas 01/02/04), grouped into the
 // five areas Sandra listed on 12 Nov 2026.
 
@@ -18,12 +18,12 @@ export type ConsultingCategory = {
 
 export const consulting = {
   meta: {
-    title: "Business Consulting & Digital Solutions",
+    title: "Business Transformation & Executive Advisory",
     description:
       "Strategy and performance, process improvement, organisation and change, AI readiness and governance, and digital solutions with technology partners — led by Dr Sandra Kordić.",
   },
   hero: {
-    eyebrow: "Business Consulting & Digital Solutions",
+    eyebrow: "Business Transformation & Executive Advisory",
     title: "Better performance, clearer operations, responsible digital change.",
     audience: "For owners, CEOs and management teams of growing and regulated companies in Montenegro and the region.",
     value:

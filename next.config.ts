@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { defaultLocale } from "./src/i18n/config";
 
 const nextConfig: NextConfig = {
   images: {
@@ -6,10 +7,19 @@ const nextConfig: NextConfig = {
     qualities: [90],
     formats: ["image/avif", "image/webp"],
   },
+  async rewrites() {
+    return {
+      beforeFiles: [
+        { source: "/", destination: `/${defaultLocale}` },
+        { source: "/:page(wellbeing|consulting|workforce|education|about|partners|contact|privacy|terms|cookies)/:path*", destination: `/${defaultLocale}/:page/:path*` },
+      ],
+    };
+  },
   async redirects() {
     // Old VIVUM routes that lived on the AYUSH site (see docs/SITEMAP.md → redirect matrix).
     // Temporary until the final domain strategy is approved.
     return [
+      { source: `/${defaultLocale}/:path*`, destination: "/:path*", permanent: true },
       { source: "/vivum", destination: "/", permanent: false },
       { source: "/vivum/consulting", destination: "/consulting", permanent: false },
       { source: "/vivum/recruitment", destination: "/workforce", permanent: false },

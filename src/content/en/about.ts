@@ -22,8 +22,23 @@ export const about = {
   heroImage: "/images/about-hero.webp",
   intro: {
     label: "Who we are",
-    statement: "VIVUM Group is one company with four specialist teams, connecting clients with the right people, institutions and partners.",
+    statement: "VIVUM Group brings together four specialist teams. We help people explore wellbeing and study options, and help organisations improve how they operate and define their staffing needs. Each enquiry goes to the team responsible for the next step.",
     link: { label: "Meet our people", href: "/about#team" },
+  },
+  network: {
+    title: "Our international network",
+    intro: "VIVUM brings four specialist teams together from its base in Montenegro. Each team helps clients understand the service, who provides it and how to take the next step.",
+    markets: [
+      { name: "Montenegro", description: "Our corporate base and the starting point for coordinating enquiries across all four divisions." },
+      { name: "United Kingdom", description: "The London pathway gives people a separate point of enquiry for specialist Ayurveda consultations and treatments." },
+      { name: "India", description: "India is a priority market for reaching prospective international students interested in studying in Montenegro." },
+    ],
+    pathways: [
+      { name: "Longevity & Wellbeing", href: "/wellbeing#pathways", description: "AYUSH pathways cover specialist Ayurveda care. VIVUM separately handles enquiries about its multi-day wellbeing programmes." },
+      { name: "Business Transformation & Executive Advisory", href: "/consulting#services", description: "VIVUM helps define business needs and scope the work. Technology partners can implement the agreed solution." },
+      { name: "International Workforce Solutions", href: "/workforce", description: "VIVUM helps employers define requirements. Recruitment partners source and pre-select candidates, and employers make the hiring decisions." },
+      { name: "International Education", href: "/education#programmes", description: "VIVUM helps international students understand programmes and prepare documents. Universities set requirements and decide admissions." },
+    ],
   },
   factsIntro: "One point of contact connects you with our four areas of activity. Employers and candidates have distinct enquiry paths, and business clients can explore five consulting service areas.",
   journey: {
@@ -33,15 +48,15 @@ export const about = {
       {
         n: "01",
         tab: "Wellbeing",
-        name: "Wellbeing & Longevity",
+        name: "Longevity & Wellbeing",
         image: "/images/vivum-wellbeing.webp",
         href: "/wellbeing",
-        points: ["Ayurveda treatments and wellbeing programmes in Montenegro.", "Delivered with partner hotels, with accommodation described separately."],
+        points: ["Ayurveda treatments and wellbeing programmes in Montenegro.", "Guests can arrange their own accommodation."],
       },
       {
         n: "02",
         tab: "Consulting",
-        name: "Business Consulting & Digital Solutions",
+        name: "Business Transformation & Executive Advisory",
         image: "/images/vivum-consulting.webp",
         href: "/consulting",
         points: ["Strategy, performance, processes and responsible AI for companies.", "Digital solutions delivered alongside technology partners."],
@@ -57,7 +72,7 @@ export const about = {
       {
         n: "04",
         tab: "Education",
-        name: "Education & International Opportunities",
+        name: "International Education",
         image: "/images/vivum-education.webp",
         href: "/education",
         points: ["Study programmes at authorised institutions.", "Support with requirements and application documents."],

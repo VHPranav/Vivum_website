@@ -1,5 +1,4 @@
-// Site-wide settings. Contact routes follow master brief §11: the aliases are PROPOSED and
-// must not be published as working contacts until VIVUM confirms the mailboxes exist.
+// Site-wide settings. Contact routes follow master brief §11: set public contact details only after they have been verified.
 
 /** Review build: allows explicit form previews without delivery and prevents search indexing. */
 export const reviewMode = process.env.NEXT_PUBLIC_REVIEW_MODE !== "off";
@@ -8,23 +7,23 @@ export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://vivumgroup.c
 
 export type RouteId = "general" | "wellbeing" | "education" | "workforce" | "consulting" | "ayushLondon" | "ayushMontenegro";
 
-export const contactRoutes: Record<RouteId, { team: string; email: string; verified: boolean; conversion: string }> = {
-  general: { team: "VIVUM Group", email: "info@vivumgroup.com", verified: false, conversion: "General enquiry" },
-  wellbeing: { team: "VIVUM Wellbeing", email: "wellbeing@vivumgroup.com", verified: false, conversion: "Programme enquiry" },
-  education: { team: "International Education", email: "education@vivumgroup.com", verified: false, conversion: "Student guidance request" },
-  workforce: { team: "International Workforce", email: "workforce@vivumgroup.com", verified: false, conversion: "Employer quotation" },
-  consulting: { team: "Business Consulting", email: "consulting@vivumgroup.com", verified: false, conversion: "Consultation request" },
-  ayushLondon: { team: "AYUSH London", email: "contact@ayushuk.com", verified: false, conversion: "Clinic booking / enquiry" },
-  ayushMontenegro: { team: "AYUSH Montenegro", email: "ayush.montenegro@vivumgroup.com", verified: false, conversion: "Clinic booking / enquiry" },
+export const contactRoutes: Record<RouteId, { team: string; conversion: string }> = {
+  general: { team: "VIVUM Group", conversion: "General enquiry" },
+  wellbeing: { team: "Longevity & Wellbeing", conversion: "Programme enquiry" },
+  education: { team: "International Education", conversion: "Student guidance request" },
+  workforce: { team: "International Workforce Solutions", conversion: "Employer quotation" },
+  consulting: { team: "Business Transformation & Executive Advisory", conversion: "Consultation request" },
+  ayushLondon: { team: "AYUSH London", conversion: "Clinic booking / enquiry" },
+  ayushMontenegro: { team: "AYUSH Montenegro", conversion: "Clinic booking / enquiry" },
 };
 
-/** WhatsApp business number — not yet supplied. Rendered as a placeholder while null. */
-export const whatsappNumber: string | null = null;
+/** Set only after VIVUM verifies the number, in international format. */
+const configuredWhatsApp = process.env.VERIFIED_WHATSAPP_NUMBER?.trim();
+export const whatsappNumber = configuredWhatsApp && /^\+[1-9]\d{7,14}$/.test(configuredWhatsApp) ? configuredWhatsApp : null;
 
 export const legalName = "VIVUM Group d.o.o.";
 
-/** Email to display for a route: verified addresses always; proposed ones only in the review build. */
 export function displayEmail(id: RouteId): string | null {
-  const r = contactRoutes[id];
-  return r.verified || reviewMode ? r.email : null;
+  const email = process.env[`VERIFIED_CONTACT_EMAIL_${id.toUpperCase()}`]?.trim();
+  return email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? email : null;
 }

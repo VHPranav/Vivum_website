@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { localeLabels, localePath, plannedLocales, type Locale } from "@/i18n/config";
+import { localeLabels, localePath, locales, plannedLocales, switchLocalePath, type Locale } from "@/i18n/config";
 import type { Content } from "@/content";
 import { useLenis } from "./SmoothScroll";
 import { Wordmark } from "./Wordmark";
@@ -149,7 +149,7 @@ export function Header({ locale, nav, ui, divisions }: Props) {
           </nav>
 
           <div className="flex items-stretch">
-            <LanguageSwitch locale={locale} ui={ui} />
+            <LanguageSwitch locale={locale} pathname={pathname} ui={ui} className="hidden items-center border-l border-line px-9 xl:flex" />
             <Link
               href={L("/contact")}
               className="group hidden w-[15rem] items-center justify-center gap-2.5 bg-navy text-[0.825rem] font-medium text-white transition-colors hover:bg-navy-ink sm:inline-flex"
@@ -235,7 +235,7 @@ export function Header({ locale, nav, ui, divisions }: Props) {
             <nav aria-label="Mobile" className="container-page">
               <ul>
                 {[nav.home, nav.about].map((item, i) => (
-                  <MobileItem key={item.href} i={i} href={L(item.href)} label={item.label} active={isActive(item.href)} />
+                  <MobileItem key={item.href} i={i} href={L(item.href)} label={item.label} active={isActive(item.href)} onSelect={closeMenus} />
                 ))}
               </ul>
               <p className="label mt-8">{nav.services.label}</p>
@@ -251,9 +251,10 @@ export function Header({ locale, nav, ui, divisions }: Props) {
               </ul>
               <ul className="mt-6">
                 {[nav.partners, nav.contact].map((item, i) => (
-                  <MobileItem key={item.href} i={i + 4} href={L(item.href)} label={item.label} active={isActive(item.href)} />
+                  <MobileItem key={item.href} i={i + 4} href={L(item.href)} label={item.label} active={isActive(item.href)} onSelect={closeMenus} />
                 ))}
               </ul>
+              <LanguageSwitch locale={locale} pathname={pathname} ui={ui} onSelect={closeMenus} className="mt-8 flex border-t border-line pt-5" />
             </nav>
           </motion.div>
         )}
@@ -262,10 +263,10 @@ export function Header({ locale, nav, ui, divisions }: Props) {
   );
 }
 
-function MobileItem({ i, href, label, active }: { i: number; href: string; label: string; active: boolean }) {
+function MobileItem({ i, href, label, active, onSelect }: { i: number; href: string; label: string; active: boolean; onSelect: () => void }) {
   return (
     <motion.li initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05 * i, duration: 0.5, ease }} className="border-b border-line">
-      <Link href={href} aria-current={active ? "page" : undefined} className={`flex items-center justify-between py-4 font-serif text-[2rem] font-light ${active ? "text-navy" : "text-ink"}`}>
+      <Link href={href} onClick={onSelect} aria-current={active ? "page" : undefined} className={`flex items-center justify-between py-4 font-serif text-[2rem] font-light ${active ? "text-navy" : "text-ink"}`}>
         {label}
         {active && <span className="h-1.5 w-1.5 rounded-full bg-gold" aria-hidden />}
       </Link>
@@ -273,19 +274,31 @@ function MobileItem({ i, href, label, active }: { i: number; href: string; label
   );
 }
 
-function LanguageSwitch({ locale, ui }: { locale: Locale; ui: Content["ui"] }) {
+function LanguageSwitch({ locale, pathname, ui, className, onSelect }: {
+  locale: Locale;
+  pathname: string;
+  ui: Content["ui"];
+  className: string;
+  onSelect?: () => void;
+}) {
   return (
-    <div className="hidden items-center gap-3 border-l border-line px-9 text-[0.6rem] tracking-[-0.01em] uppercase xl:flex" aria-label="Language">
-      <span aria-current="true" className="text-ink">
-        {localeLabels[locale].short}
-      </span>
-      {plannedLocales.map((l) => (
-        <span key={l} title={ui.languageSoon} aria-disabled="true" className="cursor-not-allowed text-ink/35">
-          {localeLabels[l].short}
+    <div role="group" aria-label="Language" className={`items-center gap-4 text-xs uppercase ${className}`}>
+      {locales.map((language) => {
+        const { name, short, htmlLang } = localeLabels[language];
+        return language === locale ? (
+          <span key={language} aria-current="true" aria-label={name} lang={htmlLang}>{short}</span>
+        ) : (
+          <Link key={language} href={switchLocalePath(language, pathname)} hrefLang={htmlLang} lang={htmlLang} aria-label={name} onClick={onSelect} className="link-u">
+            {short}
+          </Link>
+        );
+      })}
+      {plannedLocales.filter((language) => !locales.some((enabled) => enabled === String(language))).map((language) => (
+        <span key={language} title={ui.languageSoon} aria-disabled="true" className="text-muted">
+          {localeLabels[language].short}
           <span className="sr-only"> ({ui.languageSoon})</span>
         </span>
       ))}
     </div>
   );
 }
-
