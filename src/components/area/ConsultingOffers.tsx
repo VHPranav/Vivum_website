@@ -1,5 +1,7 @@
 import Image from "next/image";
 import { consulting } from "@/content/en/consulting";
+import { featuredConsultingOffers } from "@/content/en/consulting-offers";
+import { reviewMode } from "@/lib/site";
 
 export function ConsultingOffers() {
   return (
@@ -34,26 +36,48 @@ export function ConsultingOffers() {
           </details>
         ))}
       </div>
-      <div className="grid gap-6 md:grid-cols-2">
-        <article className="rounded-xl bg-[#f1f0ec] p-6 md:p-8">
-          <h3 className="text-2xl font-medium">Business Process Scan</h3>
-          <p className="mt-3">For teams that need to find where work stalls or gets repeated. We review how work moves between teams and rank opportunities for improvement.</p>
-          <p className="mt-3">Depending on scope, you receive a diagnostic report, current process maps and a prioritised improvement roadmap. Typical duration is 2–4 weeks, with a fixed fee for the agreed diagnostic scope.</p>
-        </article>
-        <article className="rounded-xl bg-[#f1f0ec] p-6 md:p-8">
-          <h3 className="text-2xl font-medium">AI Maturity Assessment</h3>
-          <p className="mt-3">For leaders deciding where to use AI and what controls they need. We review current use, assess readiness and identify opportunities and risks.</p>
-          <p className="mt-3">You receive a readiness report, risk map and prioritised roadmap. AI modules typically run 2–8 weeks, with a fixed fee per agreed module.</p>
-        </article>
-      </div>
-      <div className="grid gap-8 border-t border-line pt-10 sm:grid-cols-[10rem_1fr]">
-        <Image src="/images/team-sandra-studio-hq.webp" alt="" width={160} height={200} className="aspect-[4/5] w-40 object-cover" />
-        <div>
-          <h3 className="text-2xl font-medium">{consulting.people.name}</h3>
-          <p className="mt-2">{consulting.people.role}</p>
-          <p className="mt-4 max-w-xl">Focus areas include business processes, strategy and performance, governance and responsible AI.</p>
+      <section aria-labelledby="consulting-engagements">
+        <h3 id="consulting-engagements" className="display-m text-navy">Explore individual engagements</h3>
+        <div className="mt-6 grid gap-5 md:grid-cols-2">
+          {featuredConsultingOffers.map((offer) => (
+            <article key={offer.category} className="flex flex-col rounded-xl border border-line bg-paper p-5 text-navy sm:p-7">
+              <h4 className="text-xl font-medium">{offer.name}</h4>
+              <p className="mt-3 leading-relaxed">{offer.audience}</p>
+              <dl className="mt-5 space-y-3 text-sm leading-relaxed">
+                <div><dt className="font-medium">How we work</dt><dd>{offer.method}</dd></div>
+                <div><dt className="font-medium">What you receive</dt><dd>{offer.deliverables}</dd></div>
+                <div><dt className="font-medium">Expected outcome</dt><dd>{offer.outcome}</dd></div>
+                <div><dt className="font-medium">Timing and fees</dt><dd>{offer.timing}. {offer.fee}.</dd></div>
+              </dl>
+              <a href="#enquiry" className="link-u mt-auto self-start pt-5 text-sm font-medium">Enquire about {offer.name}</a>
+            </article>
+          ))}
         </div>
-      </div>
+      </section>
+      {reviewMode && (
+        <section id="digital-delivery" aria-labelledby="digital-delivery-title" className="scroll-mt-24 rounded-2xl bg-paper p-5 text-navy sm:p-8">
+          <h3 id="digital-delivery-title" className="text-2xl font-medium">Digital Solutions with Outrift Media</h3>
+          <p className="mt-3 max-w-2xl">Proposed VIVUM–Outrift delivery model for client review. The scope and fees are agreed for each engagement.</p>
+          <ol className="mt-6 grid gap-5 md:grid-cols-3">
+            <li><h4 className="font-medium">Business assessment and design</h4><p className="mt-2 text-sm">VIVUM assesses the business, sets the transformation priorities and defines process and technology requirements.</p></li>
+            <li><h4 className="font-medium">Technology delivery</h4><p className="mt-2 text-sm">Outrift Media develops and implements the agreed solution, including integrations and technical handover where scoped.</p></li>
+            <li><h4 className="font-medium">Governance and performance</h4><p className="mt-2 text-sm">Where agreed, VIVUM oversees implementation, reviews business acceptance and assesses performance against the agreed measures.</p></li>
+          </ol>
+          <a href="#enquiry" className="link-u mt-6 inline-block text-sm font-medium">Discuss a digital project</a>
+        </section>
+      )}
+      <section id="lead-consultant" aria-labelledby="lead-consultant-title" className="grid scroll-mt-24 gap-8 border-t border-line pt-10 sm:grid-cols-[10rem_1fr]">
+        <Image src="/images/team-sandra-studio-hq.webp" alt="" width={160} height={200} className="aspect-[4/5] w-40 rounded-lg object-cover" />
+        <div>
+          <p className="label">Lead consultant</p>
+          <h3 id="lead-consultant-title" className="mt-2 text-2xl font-medium">{consulting.people.name}</h3>
+          <p className="mt-2">{consulting.people.role}</p>
+          {reviewMode && <p className="mt-4 max-w-2xl">Profile for review. {consulting.people.bio}</p>}
+          <ul aria-label="Areas of expertise" className="mt-4 flex max-w-2xl flex-wrap gap-2">
+            {consulting.people.focus.map((area) => <li key={area} className="rounded-full border border-line px-3 py-1 text-sm">{area}</li>)}
+          </ul>
+        </div>
+      </section>
     </section>
   );
 }
