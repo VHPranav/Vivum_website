@@ -48,3 +48,21 @@ export const proposedProgrammes = [
   { name: "Vitality & Rasayana Retreat", treatments: "Abhyanga oil massage, herbal poultice body care and guided breathing", prices: [775, 1480, 2150] },
   { name: "Natural Beauty & Body Care", treatments: "Herbal facial, herbal body application and scalp care", prices: [610, 1150, 1650] },
 ] satisfies { name: string; treatments: string; prices: [number, number, number] }[];
+
+// Proposed individual treatment menu from VIVUM's 2026 portfolio.
+export const proposedBudvaTreatments = [
+  { name: "Abhyanga", duration: 60, price: 70 },
+  { name: "Shiro Abhyanga", duration: 30, price: 45 },
+  { name: "Pada Abhyanga", duration: 30, price: 40 },
+  { name: "Shirodhara", duration: 45, price: 85 },
+  { name: "Udvarthanam", duration: 50, price: 75 },
+  { name: "Patra Pinda Sweda", duration: 60, price: 95 },
+  { name: "Pizhichil", duration: 75, price: 125 },
+  { name: "Mukhalepam", duration: 45, price: 65 },
+  { name: "Ubtan", duration: 45, price: 60 },
+  { name: "Gentle Swedana", duration: 20, price: 40 },
+  { name: "Individual yoga", duration: 45, price: 45 },
+  { name: "Group yoga", duration: 45, price: 20, perPerson: true },
+  { name: "Individual meditation", duration: 30, price: 30 },
+  { name: "Group meditation", duration: 30, price: 15, perPerson: true },
+];

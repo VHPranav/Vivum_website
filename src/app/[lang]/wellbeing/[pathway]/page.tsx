@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { AyushLocationPreview } from "@/components/area/AyushLocationPreview";
 import { Hero } from "@/components/home/Hero";
 import { notFound } from "next/navigation";
 import { ContactSection } from "@/components/forms/ContactSection";
 import { getContent } from "@/content";
-import { programmeCatalogue, proposedProgrammeDurations, proposedProgrammes, wellbeingPathways } from "@/content/en/wellbeing-pathways";
+import { programmeCatalogue, proposedBudvaTreatments, proposedProgrammeDurations, proposedProgrammes, wellbeingPathways } from "@/content/en/wellbeing-pathways";
 import { reviewMode } from "@/lib/site";
 import { isLocale, localePath } from "@/i18n/config";
 
@@ -56,16 +57,53 @@ export default async function Page({ params }: Props) {
         compactIntro
       />
       {entry.slug !== "programmes" && <AyushLocationPreview location={entry.slug} />}
+      {entry.slug === "ayush-montenegro" && reviewMode && (
+        <section id="budva-treatment-menu" aria-labelledby="budva-menu-title" className="container-page scroll-mt-24 pb-16">
+          <div className="rounded-2xl border border-line bg-white p-5 text-navy sm:p-8 lg:p-12">
+            <p className="label">VIVUM · Planned Budva launch</p>
+            <h2 id="budva-menu-title" className="display-m mt-3">Proposed individual treatments</h2>
+            <p className="mt-4 max-w-2xl leading-relaxed">Preview of the Budva menu. Prices, opening details and availability are subject to VIVUM approval. Shirodhara and Pizhichil also require approval for specialist delivery.</p>
+            <table className="mt-6 w-full text-left text-sm sm:text-base">
+              <thead className="border-b border-line">
+                <tr>
+                  <th scope="col" className="py-3 pr-3 font-medium">Treatment</th>
+                  <th scope="col" className="py-3 pr-3 font-medium">Duration</th>
+                  <th scope="col" className="py-3 text-right font-medium">Proposed price</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-line">
+                {proposedBudvaTreatments.map((item) => (
+                  <tr key={item.name}>
+                    <th scope="row" className="py-3 pr-3 font-medium">{item.name}</th>
+                    <td className="py-3 pr-3 whitespace-nowrap">{item.duration} min</td>
+                    <td className="py-3 text-right">{euro.format(item.price)}{item.perPerson && " / person"}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )}
       {entry.slug === "programmes" && reviewMode && catalogue.length === 0 && (
         <section aria-labelledby="programme-preview-title" className="container-page pb-16">
           <div className="rounded-2xl bg-paper p-5 text-navy sm:p-8 lg:p-12">
             <h2 id="programme-preview-title" className="display-m">Signature programme preview</h2>
             <p className="mt-4 max-w-2xl leading-relaxed">VIVUM’s proposed 7-, 14- and 21-day programmes start with a wellness assessment. Treatments and activities are tailored to the guest. Prices and availability are subject to VIVUM approval.</p>
+            <div className="mt-6 grid gap-4 border-y border-line py-5 sm:grid-cols-2">
+              <div>
+                <h3 className="font-medium">What’s included in the proposed programme</h3>
+                <p className="mt-2 text-sm leading-relaxed">An initial wellness assessment, a personalised schedule, selected treatments and supporting activities, and a final review with guidance for continuing at home.</p>
+              </div>
+              <div>
+                <h3 className="font-medium">Accommodation and extras</h3>
+                <p className="mt-2 text-sm leading-relaxed">Accommodation and hotel meals are arranged separately. Ask VIVUM to confirm any optional services and their cost alongside your programme quote.</p>
+              </div>
+            </div>
             <ul className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
               {proposedProgrammes.map((item) => (
                 <li key={item.name} className="rounded-xl border border-line bg-white p-5">
                   <h3 className="text-lg font-medium">{item.name}</h3>
-                  <p className="mt-2 text-sm leading-relaxed">{item.treatments}.</p>
+                  <p className="mt-2 text-sm leading-relaxed"><span className="font-medium">Example treatments and activities</span><br />{item.treatments}.</p>
                   <dl className="mt-4 grid grid-cols-3 gap-2 border-t border-line pt-3 text-sm">
                     {proposedProgrammeDurations.map((days, index) => (
                       <div key={days}>
@@ -77,7 +115,10 @@ export default async function Page({ params }: Props) {
                 </li>
               ))}
             </ul>
-            <a href="#enquiry" className="link-u mt-6 inline-block font-medium">Enquire about a VIVUM programme</a>
+            <div className="mt-6 flex flex-wrap gap-x-6 gap-y-3 font-medium">
+              <a href="#enquiry" className="link-u">Enquire about a VIVUM programme</a>
+              <Link href={localePath(lang, "/wellbeing/ayush-montenegro#budva-treatment-menu")} className="link-u">See the proposed Budva treatment menu</Link>
+            </div>
           </div>
         </section>
       )}
