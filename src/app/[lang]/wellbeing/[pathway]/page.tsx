@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { AyushLocationPreview } from "@/components/area/AyushLocationPreview";
 import { Hero } from "@/components/home/Hero";
 import { notFound } from "next/navigation";
 import { ContactSection } from "@/components/forms/ContactSection";
@@ -51,11 +52,7 @@ export default async function Page({ params }: Props) {
         wash
         compactIntro
       />
-      {"website" in entry && (
-        <div className="container-page mb-8">
-          <a href={entry.website} className="link-u text-navy">Visit the {entry.name} website</a>
-        </div>
-      )}
+      {entry.slug !== "programmes" && <AyushLocationPreview location={entry.slug} />}
       {entry.slug === "programmes" && catalogue.length > 0 && (
         <section className="container-page grid gap-8 py-10 md:grid-cols-2" aria-label="Catalogue">
           {catalogue.map((item) => (
