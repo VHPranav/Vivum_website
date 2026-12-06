@@ -5,6 +5,8 @@ import type { DivisionId } from "./common";
 // service details before launch; approved names, qualifications and testimonials are separate.
 export type LandingContent = {
   audience: string;
+  processIntro?: string;
+  employerBenefits?: { title: string; body: string }[];
   process: { title: string; body: string }[];
   faq: { q: string; a: string }[];
   responsibilities: { title: string; body: string }[];
@@ -44,6 +46,12 @@ export const landingContent: Record<DivisionId, LandingContent> = {
   },
   workforce: {
     audience: "For employers defining their staffing requirements and international candidates exploring the recruitment process.",
+    processIntro: "VIVUM coordinates the handovers from the staffing brief through sourcing, employer selection, start arrangements and agreed follow-up. The proposal sets out who owns each step.",
+    employerBenefits: [
+      { title: "Workforce continuity", body: "Plan headcount and start dates around busy periods and coverage gaps." },
+      { title: "Employee retention", body: "Agree role expectations and working conditions early, and plan follow-up where it is part of the engagement." },
+      { title: "Recruitment efficiency", body: "Use a shared brief and clear handovers to reduce repeated screening and status chasing." },
+    ],
     process: [
       { title: "Submit your staffing requirements", body: "Tell us your company, roles, number of employees, work location and expected timing." },
       { title: "Define profiles and conditions", body: "VIVUM and the employer agree the skills, experience and employment conditions required for each role." },

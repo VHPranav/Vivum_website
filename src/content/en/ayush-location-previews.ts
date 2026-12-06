@@ -34,7 +34,7 @@ export const ayushLocationPreviews = {
       { label: "Podgorica treatment menu", href: "https://ayush-ayurveda.vercel.app/treatments" },
       { label: "Podgorica programmes", href: "https://ayush-ayurveda.vercel.app/programmes" },
       { label: "Clinic contacts and hours", href: "https://ayushuk.com/contact/" },
-      { label: "Practitioner profiles", href: "https://ayush-ayurveda.vercel.app/practitioners" },
+      { label: "AYUSH practitioner profiles", href: "https://ayushuk.com/team/" },
     ],
   },
 };

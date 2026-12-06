@@ -19,12 +19,25 @@ export function LandingSections({ content, workforce, locale }: { content: Landi
           </div>
         </section>
       )}
-      <section aria-labelledby="process-title" className="bg-white py-16 md:py-24">
+      <section id={workforce ? "recruitment-process" : undefined} aria-labelledby="process-title" className="scroll-mt-24 bg-white py-16 md:py-24">
         <div className="container-page grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <p className="label">How it works</p>
-            <h2 id="process-title" className="heading-section mt-4 text-navy">A clear next step, at every stage.</h2>
-            <p className="mt-5 leading-relaxed text-navy/70">{content.audience}</p>
+            <h2 id="process-title" className="heading-section mt-4 text-navy">{workforce ? "How we coordinate recruitment" : "A clear next step, at every stage."}</h2>
+            <p className="mt-5 leading-relaxed text-navy/70">{content.processIntro ?? content.audience}</p>
+            {content.employerBenefits && (
+              <div className="mt-7 rounded-xl bg-mist p-5 text-navy sm:p-6">
+                <h3 className="text-lg font-medium">What employers gain</h3>
+                <dl className="mt-4 space-y-4 text-sm leading-relaxed">
+                  {content.employerBenefits.map((benefit) => (
+                    <div key={benefit.title}>
+                      <dt className="font-semibold">{benefit.title}</dt>
+                      <dd className="mt-1">{benefit.body}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            )}
           </div>
           <ol className="border-t border-navy/15 lg:col-span-7 lg:col-start-6">
             {content.process.map((step, i) => (

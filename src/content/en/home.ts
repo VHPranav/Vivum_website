@@ -7,7 +7,7 @@ export const home = {
   meta: {
     title: "VIVUM Group — Connecting expertise, people and opportunities",
     description:
-      "VIVUM Group brings together wellbeing, business consulting, international workforce and education services under one name, with a clear next step for every visitor.",
+      "Based in Montenegro, VIVUM Group brings together specialist services in longevity and wellbeing, executive advisory, international workforce solutions and international education.",
   },
   hero: {
     label: "VIVUM Group",
@@ -17,7 +17,7 @@ export const home = {
       { text: "expertise, people" },
       { text: "and opportunities." },
     ],
-    lede: "Longevity and wellbeing, executive advisory, workforce solutions and education, brought together by VIVUM Group.",
+    lede: "Based in Montenegro, VIVUM Group brings together four specialist business areas: Longevity & Wellbeing, Business Transformation & Executive Advisory, International Workforce Solutions, and International Education.",
     primary: { label: "Our services", href: "#services" },
     secondary: { label: "Get in touch", href: "/contact" },
   },
@@ -41,8 +41,8 @@ export const home = {
     ],
   },
   services: {
-    label: "Our services",
-    statement: "Four areas, each with its own specialists, partners and clear next step.",
+    label: "Our four business areas",
+    statement: "Explore each area to meet the specialists and find the right next step.",
   },
   why: {
     label: "Why work with us",

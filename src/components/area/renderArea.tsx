@@ -1,3 +1,4 @@
+import { AyurvedaIntroduction } from "./AyurvedaIntroduction";
 import Image from "next/image";
 import { EducationProgrammes } from "./EducationProgrammes";
 import { workforceSectors } from "@/content/en/workforce-sectors";
@@ -9,6 +10,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { isLocale, localePath } from "@/i18n/config";
 import { getContent } from "@/content";
+import { reviewMode } from "@/lib/site";
 import type { DivisionId } from "@/content/en/common";
 import { AreaDetail } from "./AreaDetail";
 import { LandingSections } from "./LandingSections";
@@ -22,7 +24,7 @@ export function areaMetadata(lang: string, id: DivisionId): Metadata {
   return { title: d.name, description: c.areaPages[id].lede, alternates: { canonical: localePath(lang, d.href) } };
 }
 
-export function AreaRoute({ lang, id }: { lang: string; id: DivisionId }) {
+export function AreaRoute({ lang, id, enquiryCategory }: { lang: string; id: DivisionId; enquiryCategory?: string }) {
   if (!isLocale(lang)) notFound();
   const c = getContent(lang);
   const others = c.divisions
@@ -34,8 +36,9 @@ export function AreaRoute({ lang, id }: { lang: string; id: DivisionId }) {
     <AreaDetail page={page} others={others} locale={lang} otherLabel="Other areas" afterHero={id === "wellbeing" && (
       <section id="pathways" aria-labelledby="pathways-title" className="container-page scroll-mt-24 py-16 md:py-24">
         <h2 id="pathways-title" className="display-m text-navy">Choose your wellbeing pathway</h2>
-        <p className="mt-4 max-w-2xl text-lg leading-relaxed text-navy">Explore specialist Ayurveda care with AYUSH, or choose a structured multi-day programme from VIVUM.</p>
-        <div className="relative mx-auto mt-8 max-w-6xl pt-32 pb-40 min-[900px]:py-0">
+        <p className="mt-4 max-w-2xl text-lg leading-relaxed text-navy">Choose AYUSH London or AYUSH Montenegro for Ayurveda consultations and individual treatments. For a structured multi-day programme, explore VIVUM Longevity &amp; Wellbeing Programmes.</p>
+        <h3 className="mt-10 text-xl font-medium text-navy">AYUSH clinics</h3>
+        <div className="relative mx-auto mt-6 max-w-6xl pt-32 pb-40 min-[900px]:py-0">
           <div className="relative aspect-[2400/1120]">
           <Image src="/images/europe-dots.svg" alt="" fill unoptimized className="pointer-events-none object-contain brightness-[.62] saturate-125" />
           <ul aria-label="AYUSH locations">
@@ -64,6 +67,7 @@ export function AreaRoute({ lang, id }: { lang: string; id: DivisionId }) {
           </ul>
           </div>
         </div>
+        <h3 className="mt-10 text-xl font-medium text-navy">Multi-day programmes</h3>
         {wellbeingPathways.filter((entry) => entry.slug === "programmes").map((entry) => (
           <Link key={entry.slug} href={localePath(lang, `/wellbeing/${entry.slug}`)} className="mx-auto mt-6 grid max-w-2xl overflow-hidden rounded-xl border border-line bg-white text-navy shadow-sm hover:border-navy sm:grid-cols-[12rem_1fr]">
             <span className="relative block aspect-[3/1] sm:aspect-auto">
@@ -80,6 +84,7 @@ export function AreaRoute({ lang, id }: { lang: string; id: DivisionId }) {
         ))}
       </section>
     )}>
+      {id === "wellbeing" && <AyurvedaIntroduction />}
       {id === "consulting" && <ConsultingOffers />}
       {id === "education" && <EducationProgrammes />}
       <LandingSections content={landingContent[id]} workforce={id === "workforce"} locale={lang} />
@@ -87,6 +92,18 @@ export function AreaRoute({ lang, id }: { lang: string; id: DivisionId }) {
         <section id="sectors" aria-labelledby="sectors-title" className="container-page scroll-mt-24 py-16 md:py-24">
           <h2 id="sectors-title" className="display-m text-navy">Industries and roles</h2>
           <p className="mt-4 max-w-2xl text-lg">Use these examples to describe your staffing needs. Available roles and sourcing markets are confirmed for each enquiry.</p>
+          {reviewMode && (
+            <dl className="mt-6 grid max-w-4xl gap-4 rounded-xl bg-mist p-5 text-navy sm:grid-cols-2 sm:gap-6">
+              <div>
+                <dt className="font-medium">Candidate sourcing</dt>
+                <dd className="mt-1 text-sm leading-relaxed">India and the UAE are proposed sourcing markets. Availability depends on the role and recruitment partner.</dd>
+              </div>
+              <div>
+                <dt className="font-medium">Employer markets</dt>
+                <dd className="mt-1 text-sm leading-relaxed">Employers in Montenegro and the wider region can enquire. Coverage is confirmed for each hiring location.</dd>
+              </div>
+            </dl>
+          )}
           <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {workforceSectors.map(({ name, roles }) => (
               <li key={name} className="rounded-xl bg-[#f1f0ec] p-6">
@@ -102,8 +119,15 @@ export function AreaRoute({ lang, id }: { lang: string; id: DivisionId }) {
         c={c}
         locale={lang}
         kind={id}
-        head={{ label: page.cta.label, title: id === "workforce" ? "Tell us who you need." : "Let’s discuss your next step.", lede: landingContent[id].audience }}
-        submitLabel={page.cta.label}
+        head={id === "education"
+          ? {
+              label: "Student enquiries",
+              title: "Ask about studying in Montenegro",
+              lede: "Share your study interests and preferred intake so VIVUM can guide you. Submit formal applications through the university’s admissions process.",
+            }
+          : { label: page.cta.label, title: id === "workforce" ? "Tell us who you need." : "Let’s discuss your next step.", lede: landingContent[id].audience }}
+        submitLabel={id === "education" ? "Send student enquiry" : page.cta.label}
+        defaultCategory={id === "consulting" && c.consulting.services.categories.some(({ id }) => id === enquiryCategory) ? enquiryCategory : undefined}
       />
     </AreaDetail>
     </div>

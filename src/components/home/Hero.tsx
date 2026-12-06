@@ -15,7 +15,14 @@ import { Clouds } from "./Clouds";
  * About statement fills in letter by letter on that white.
  * The background stays pinned (sticky) across both sections.
  */
-type HeroCopy = { h1: React.ReactNode; lines?: readonly { text: string }[]; lede: string; primary: { label: string; href: string } };
+type HeroLink = { label: string; href: string };
+type HeroCopy = {
+  h1: React.ReactNode;
+  lines?: readonly { text: string }[];
+  lede: string;
+  primary: HeroLink;
+  website?: HeroLink;
+};
 type StatementCopy = { label: string; statement: string; link: { label: string; href: string } };
 
 export function Hero({
@@ -27,6 +34,7 @@ export function Hero({
   statementId = "about",
   wash = false,
   compactIntro = false,
+  wideLede = false,
 }: {
   locale: Locale;
   hero: HeroCopy;
@@ -39,6 +47,7 @@ export function Hero({
   wash?: boolean;
   /** Shorter introduction for pages that continue directly into the service sections. */
   compactIntro?: boolean;
+  wideLede?: boolean;
 }) {
   const wrap = useRef<HTMLDivElement>(null);
   const progress = useRef(0);
@@ -83,15 +92,31 @@ export function Hero({
               </SplitLines>
             )) : <SplitLines as="span" on="load" delay={0.15} className="block text-balance">{hero.h1}</SplitLines>}
           </h1>
-          <div className="isolate relative md:absolute md:bottom-[12svh] md:right-auto md:left-[50%] md:max-w-sm lg:left-[66.6%] lg:max-w-[20rem]">
+          <div
+            className={`isolate relative md:absolute md:bottom-[12svh] ${
+              wideLede
+                ? "md:right-10 md:left-1/2 lg:right-[7%] lg:left-[57.5%]"
+                : "md:right-auto md:left-1/2 md:max-w-sm lg:left-[66.6%] lg:max-w-[20rem]"
+            }`}
+          >
             {/* soft cloud bank behind the lede so it always reads over the ridge */}
             <div aria-hidden className="pointer-events-none absolute -inset-x-[45%] -inset-y-[70%] -z-10 rounded-[50%] bg-[radial-gradient(closest-side,rgba(251,250,246,0.95),rgba(251,250,246,0.75)_45%,rgba(251,250,246,0)_100%)] blur-2xl" />
             <SplitLines as="p" on="load" delay={0.5} stagger={0.05} className="text-[1.25rem] leading-[1.25] font-medium tracking-[-0.01em] text-navy-ink md:text-[1.5rem]">
               {hero.lede}
             </SplitLines>
-            <a href={hero.primary.href} className="link-u fade-rise mt-6 inline-block text-[0.875rem] font-medium text-navy-ink" style={{ animationDelay: "1s" }}>
-              {hero.primary.label}
-            </a>
+            <div className="fade-rise mt-6 flex flex-wrap items-center gap-x-4 gap-y-3" style={{ animationDelay: "1s" }}>
+              {hero.website && (
+                <a href={hero.website.href} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-navy px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-navy-deep focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-navy">
+                  {hero.website.label}
+                  <svg aria-hidden="true" viewBox="0 0 16 16" className="h-4 w-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.5">
+                    <path d="M4 12 12 4M5 4h7v7" />
+                  </svg>
+                </a>
+              )}
+              <a href={hero.primary.href} className="link-u inline-block text-[0.875rem] font-medium text-navy-ink">
+                {hero.primary.label}
+              </a>
+            </div>
           </div>
           <span className="label absolute bottom-[12svh] left-5 hidden items-center gap-3 md:left-10 md:flex">
             <span aria-hidden className="relative h-8 w-px overflow-hidden bg-navy/15">

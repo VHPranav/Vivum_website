@@ -21,7 +21,7 @@ export type AreaPage = {
 export const areaPages = {
   wellbeing: {
     title: ["Longevity &", "Wellbeing"],
-    lede: "Explore AYUSH consultations and treatments in London and Montenegro, or enquire about a VIVUM wellbeing programme.",
+    lede: "AYUSH specialises in traditional Ayurveda consultations and treatments in London and Montenegro. VIVUM also offers dedicated multi-day wellbeing programmes.",
     facts: [
       { k: "Pathways", v: "London · Montenegro · VIVUM programmes" },
       { k: "Focus", v: "Ayurveda · Wellbeing · Longevity" },
@@ -32,7 +32,7 @@ export const areaPages = {
     ],
     gallery: {
       heading: "Personal care rooted in Ayurveda tradition",
-      text: "Every programme begins by listening: your goals, your health history and your time with us shape the treatments we recommend.",
+      text: "At AYUSH, an individual consultation is the starting point. Your practitioner discusses your goals, explains which treatments may be suitable, and helps you decide how to proceed.",
       images: ["/images/vivum-wellbeing.webp", "/images/wheel-01.webp", "/images/wheel-02.webp", "/images/wheel-03.webp"],
     },
     table: {

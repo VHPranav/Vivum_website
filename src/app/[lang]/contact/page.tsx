@@ -27,6 +27,11 @@ export async function generateMetadata({
   };
 }
 
+function ContactEmail({ route }: { route: RouteId }) {
+  const email = displayEmail(route);
+  return email ? <a className="link-u break-words" href={`mailto:${email}`}>{email}</a> : "Email to be confirmed";
+}
+
 const areaRoutes: RouteId[] = [
   "wellbeing",
   "consulting",
@@ -88,7 +93,7 @@ export default async function ContactPage({
                     <li>{legalName}</li>
                     <li>Montenegro</li>
                     <li>
-                      {displayEmail("general") ?? "Address to be confirmed"}
+                      <ContactEmail route="general" />
                     </li>
                     <li>
                       {whatsappNumber ? <a href={`https://wa.me/${whatsappNumber.slice(1)}`}>Message us on WhatsApp</a> : "WhatsApp number to be confirmed"}
@@ -106,7 +111,7 @@ export default async function ContactPage({
                     </h2>
                     <ul className="mt-3 space-y-1.5 text-[0.75rem] text-ink/80">
                       <li>{contactRoutes[rid].team}</li>
-                      <li>{displayEmail(rid) ?? "Address to be confirmed"}</li>
+                      <li><ContactEmail route={rid} /></li>
                     </ul>
                   </div>
                 ))}
@@ -157,7 +162,7 @@ export default async function ContactPage({
               </p>
             </div>
           </div>
-          <div className="lg:col-span-7">
+          <div className="min-w-0 lg:col-span-6 lg:col-start-6">
             <StepForm
               locale={lang}
               areas={c.divisions.map((d) => ({ id: d.id, name: d.name, description: d.description }))}

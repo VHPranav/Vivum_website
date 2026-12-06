@@ -1,3 +1,4 @@
+import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
 import { Analytics } from "@/components/Analytics";
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
@@ -68,6 +69,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
             footer={c.footer}
             carousel={c.home.network.items.map((it, k) => ({ src: it.src, caption: it.name, href: carouselArea[k] ?? "/" }))}
           />
+          <FloatingWhatsApp />
           {!reviewMode && containerId && /^GTM-[A-Z0-9]+$/.test(containerId) && <Analytics containerId={containerId} />}
         </SmoothScroll>
       </body>

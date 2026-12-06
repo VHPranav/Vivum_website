@@ -5,6 +5,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/consulting
   return areaMetadata((await params).lang, "consulting");
 }
 
-export default async function Page({ params }: PageProps<"/[lang]/consulting">) {
-  return <AreaRoute lang={(await params).lang} id="consulting" />;
+export default async function Page({ params, searchParams }: PageProps<"/[lang]/consulting">) {
+  const [{ lang }, { interest }] = await Promise.all([params, searchParams]);
+  return <AreaRoute lang={lang} id="consulting" enquiryCategory={typeof interest === "string" ? interest : undefined} />;
 }

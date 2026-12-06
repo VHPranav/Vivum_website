@@ -21,6 +21,7 @@ type Props = {
   submitLabel: string;
   routes: Record<RouteId, { team: string }>;
   defaultService?: string;
+  defaultCategory?: string;
 };
 
 const initial: FormState = { status: "idle" };
@@ -28,7 +29,7 @@ const initial: FormState = { status: "idle" };
 const inputBase =
   "w-full min-w-0 border-0 border-b border-ink/20 bg-transparent px-0 pt-3 pb-3 text-lg leading-snug tracking-[-0.02em] text-navy placeholder:text-ink/25 transition-colors focus:border-navy focus:outline-none md:text-xl";
 
-export function EnquiryForm({ kind, locale, fields, copy, submitLabel, routes, defaultService }: Props) {
+export function EnquiryForm({ kind, locale, fields, copy, submitLabel, routes, defaultService, defaultCategory }: Props) {
   const [state, action, pending] = useActionState(submitEnquiry, initial);
   const startedAt = useRef<HTMLInputElement>(null);
   const [service, setService] = useState(defaultService ?? "");
@@ -167,7 +168,7 @@ export function EnquiryForm({ kind, locale, fields, copy, submitLabel, routes, d
                       className={`${inputBase} ${fieldTone} resize-y`}
                     />
                   ) : f.type === "select" ? (
-                    <SelectField id={`${kind}-${f.name}`} name={f.name} label={f.label} required={f.required} defaultValue={values[f.name] ?? ""} options={f.options ?? []} invalid={!!err} describedBy={describe(f)} />
+                    <SelectField id={`${kind}-${f.name}`} name={f.name} label={f.label} required={f.required} defaultValue={values[f.name] ?? (f.name === "category" ? defaultCategory : undefined) ?? ""} options={f.options ?? []} invalid={!!err} describedBy={describe(f)} />
                   ) : (
                     <input
                       id={`${kind}-${f.name}`}

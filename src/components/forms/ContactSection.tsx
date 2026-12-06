@@ -19,6 +19,7 @@ export function ContactSection({
   kind = "general",
   submitLabel,
   defaultService,
+  defaultCategory,
   marquee,
   as = "h2",
 }: {
@@ -28,6 +29,7 @@ export function ContactSection({
   kind?: FormKind;
   submitLabel?: string;
   defaultService?: string;
+  defaultCategory?: string;
   marquee?: string;
   as?: "h1" | "h2";
 }) {
@@ -69,7 +71,7 @@ export function ContactSection({
             </>
           )}
         </div>
-        <div className="min-w-0 lg:col-span-6 lg:col-start-7">
+        <div className="min-w-0 lg:col-span-6 lg:col-start-6">
           <EnquiryForm
             kind={kind}
             locale={locale}
@@ -78,6 +80,7 @@ export function ContactSection({
             submitLabel={submitLabel ?? "Send enquiry"}
             routes={contactRoutes}
             defaultService={defaultService}
+            defaultCategory={defaultCategory}
           />
         </div>
       </div>

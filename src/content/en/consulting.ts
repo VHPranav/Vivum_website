@@ -83,7 +83,7 @@ export const consulting = {
           "Performance Management Policy and Rulebook",
           "KPI Register: definition, formula, source, target and owner",
         ],
-        duration: "Strategy 4–8 weeks · Performance Management System 4–6 weeks · CEO support monthly",
+        duration: "Strategy 4–8 weeks · Performance Management System initial design 4–6 weeks · CEO support monthly",
         clientInputs: "Strategy documents, reports and KPI data; workshops with management; a pilot team for the test run.",
         pricingBasis: "Fixed fee for the agreed scope; ongoing CEO support as a monthly retainer.",
         offers: ["Strategy and strategic planning", "Strategy in the work of teams", "Performance Management System", "Support for owners and CEOs"],
@@ -217,7 +217,7 @@ export const consulting = {
         rows: [
           ["Business process scan & growth recommendations", "2–4 weeks", "3,500–6,000", "6,000–10,000"],
           ["Strategy and strategic planning", "4–8 weeks", "4,500–8,000", "8,000–15,000"],
-          ["Performance Management System", "4–6 weeks", "5,000–8,000", "9,000–15,000"],
+          ["Performance Management System", "4–6 weeks for initial design", "5,000–8,000", "9,000–15,000"],
           ["DMAIC and process governance", "6–10 weeks per process", "4,000–7,000", "6,000–10,000"],
           ["Continuous improvement", "First 90 days, monthly", "1,500–2,500", "2,500–4,000"],
           ["Support for owners and CEOs", "Monthly, 8–16 hours", "1,200–2,200", "2,500–3,500"],
@@ -281,7 +281,7 @@ export const consulting = {
     eyebrow: "People & independence",
     name: "Dr Sandra Kordić",
     role: "Lead, Business Transformation & Executive Advisory",
-    bio: "PhD in process management. Experience in executive leadership, banking and international business, including Société Générale in Paris, as well as leading organisations through business change.",
+    bio: "Dr Sandra Kordić holds a PhD in process management and has executive banking experience, including leadership of a bank integration and international experience at Société Générale in Paris. She draws on that background to help leadership teams turn strategy into operating priorities, improve processes across departments and oversee organisational and digital change.",
     approval: "Approved biography, verified credentials and portrait",
     focus: ["Banking leadership", "International transformation", "Business processes", "Strategy & performance", "Governance", "Responsible AI"],
     independence: {

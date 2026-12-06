@@ -1,3 +1,4 @@
+import { WhatsAppIcon } from "./FloatingWhatsApp";
 import Link from "next/link";
 import { localePath, type Locale } from "@/i18n/config";
 import type { Content } from "@/content";
@@ -73,14 +74,5 @@ export function Footer({ locale, footer, carousel }: { locale: Locale; footer: C
         </div>
       </div>
     </footer>
-  );
-}
-
-function WhatsAppIcon() {
-  return (
-    <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth={1.2} aria-hidden>
-      <path d="M2.2 13.8 3 11a6 6 0 1 1 2.2 2.1Z" />
-      <path d="M6 5.6c0 2.4 1.9 4.4 4.4 4.4l.8-1.1-1.4-.7-.6.6A3.2 3.2 0 0 1 7.3 7l.6-.6-.7-1.4Z" />
-    </svg>
   );
 }

@@ -7,7 +7,7 @@
 export const about = {
   meta: {
     title: "About VIVUM Group",
-    description: "VIVUM Group is an international group rooted in Montenegro, connecting expertise, people and opportunities across four areas of activity.",
+    description: "Based in Montenegro, VIVUM Group brings together four specialist business areas and connects clients with the teams and partners they need.",
   },
   // Same opening as the homepage (landscape + live clouds), with its own landscape and copy.
   hero: {
@@ -16,13 +16,13 @@ export const about = {
       { text: "Rooted in Montenegro." },
       { text: "Open to the world." },
     ],
-    lede: "An international group bringing specialist expertise, trusted partners and people together.",
+    lede: "VIVUM Group brings together four specialist business areas from its base in Montenegro.",
     primary: { label: "Meet our team", href: "#team" },
   },
   heroImage: "/images/about-hero.webp",
   intro: {
     label: "Who we are",
-    statement: "VIVUM Group brings together four specialist teams. We help people explore wellbeing and study options, and help organisations improve how they operate and define their staffing needs. Each enquiry goes to the team responsible for the next step.",
+    statement: "VIVUM Group is the point of contact across all four business areas. We connect each enquiry with the relevant specialist team and coordinate with the partners involved in delivering the service.",
     link: { label: "Meet our people", href: "/about#team" },
   },
   network: {

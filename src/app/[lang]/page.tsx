@@ -28,7 +28,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
 
   return (
     <>
-      <Hero locale={lang} hero={h.hero} about={h.about} ui={c.ui} compactIntro />
+      <Hero locale={lang} hero={h.hero} about={h.about} ui={c.ui} compactIntro wideLede />
       <Statement locale={lang} id="services" label={h.services.label} statement={h.services.statement} />
       <AreaShowcase locale={lang} divisions={c.divisions} />
       <BenefitsScroller label={h.why.label} title={h.why.title} items={h.why.items} />
