@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { isLocale, localePath } from "@/i18n/config";
 import { getContent } from "@/content";
+import { reviewMode } from "@/lib/site";
 import { PartnersPage } from "@/components/partners/PartnersPage";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/partners">): Promise<Metadata> {
@@ -16,5 +17,5 @@ export default async function Page({ params }: PageProps<"/[lang]/partners">) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
   const c = getContent(lang);
-  return <PartnersPage p={c.partnersPage} divisions={c.divisions} locale={lang} />;
+  return <PartnersPage p={reviewMode ? c.partnersPage : { ...c.partnersPage, items: [] }} divisions={c.divisions} locale={lang} />;
 }

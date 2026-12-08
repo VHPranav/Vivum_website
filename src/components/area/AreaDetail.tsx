@@ -6,6 +6,7 @@ import { useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { localePath, type Locale } from "@/i18n/config";
 import type { AreaPage } from "@/content/en/areas";
+import { EnquiryAnchor } from "@/components/forms/EnquiryAnchor";
 import { AreaSymbol } from "@/components/AreaSymbol";
 import { Clouds } from "@/components/home/Clouds";
 import { FillText, SplitLines } from "@/components/motion/Text";
@@ -24,7 +25,7 @@ export function AreaDetail({ page, others, locale, otherLabel, afterHero, childr
       <AreaHero page={page} image={page.gallery.images[0]} />
       {afterHero}
       <Gallery gallery={page.gallery} />
-      <Table table={page.table} cta={page.cta} locale={locale} />
+      {page.table && <Table table={page.table} cta={page.cta} locale={locale} />}
       {children}
       <OtherAreas others={others} locale={locale} label={otherLabel} />
     </>
@@ -76,7 +77,9 @@ function AreaHero({ page, image }: { page: AreaPage; image: string }) {
           {page.lede}
         </SplitLines>
         <Facts facts={page.facts} className="relative mt-[5svh]" />
-        <Link href="#enquiry" className="relative mt-6 inline-flex min-h-12 items-center self-start bg-navy px-6 py-3 text-sm font-medium text-white">{page.cta.label}</Link>
+        <EnquiryAnchor className="relative mt-6 inline-flex min-h-12 items-center self-start bg-navy px-6 py-3 text-sm font-medium text-white">
+          {page.cta.label}
+        </EnquiryAnchor>
       </div>
     </section>
   );
@@ -127,7 +130,7 @@ function Gallery({ gallery }: { gallery: AreaPage["gallery"] }) {
   );
 }
 
-function Table({ table, cta, locale }: { table: AreaPage["table"]; cta: AreaPage["cta"]; locale: Locale }) {
+function Table({ table, cta, locale }: { table: NonNullable<AreaPage["table"]>; cta: AreaPage["cta"]; locale: Locale }) {
   return (
     <section aria-label={table.columns[0]} className="service-overview px-5 py-[8vw] md:px-[2.4vw] md:py-[7vw]">
       <div className="grid gap-10 md:grid-cols-2">

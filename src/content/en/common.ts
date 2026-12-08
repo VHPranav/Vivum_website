@@ -1,3 +1,5 @@
+import { workforceCta } from "./workforce";
+import { appointmentRequest } from "./wellbeing-pathways";
 // Shared English copy: navigation, the four business areas, footer and form wording.
 // Area names, navigation and calls to action follow Sandra Kordić's direction of 12 Nov 2026
 // ("Vivum website — answer on WhatsApp proposals"), which supersedes the 7 Nov master brief on these points.
@@ -32,15 +34,15 @@ export const divisions: Division[] = [
     n: "01",
     name: "Longevity & Wellbeing",
     short: "Wellbeing",
-    description: "Ayurveda treatments and wellbeing programmes in Montenegro, shaped around each person.",
+    description: "Ayurveda consultations and treatments in Podgorica and London, and VIVUM wellbeing programmes in Podgorica.",
     cardCta: "Explore wellbeing",
-    pageCta: "Book a consultation",
+    pageCta: appointmentRequest,
     href: "/wellbeing",
     audience: "Individuals and guests looking for treatments and programmes",
     highlights: ["Ayurveda treatments", "Wellbeing & longevity programmes", "Accommodation arranged separately"],
     paths: [
       { label: "Treatments & programmes", href: "/wellbeing" },
-      { label: "Book a consultation", href: "/wellbeing#enquiry" },
+      { label: appointmentRequest, href: "/wellbeing#enquiry" },
     ],
     imageNeed: "Calm treatment or programme setting in Montenegro (genuine photography; warm tone)",
   },
@@ -68,15 +70,14 @@ export const divisions: Division[] = [
     n: "03",
     name: "International Workforce Solutions",
     short: "Workforce",
-    description: "Helping employers find suitable international talent, in cooperation with recruitment partners.",
+    description: "Introductions to Kinster for employers seeking international recruitment.",
     cardCta: "Explore workforce",
-    pageCta: "Submit your staffing requirements",
+    pageCta: workforceCta,
     href: "/workforce",
-    audience: "Employers in approved markets and international candidates",
-    highlights: ["Staffing needs & profiles", "Recruitment partner coordination", "Clear responsibilities"],
+    audience: "Employers seeking international recruitment",
+    highlights: ["Staffing requirements", "Introduction to Kinster", "Direct agreement with Kinster"],
     paths: [
-      { label: "For employers", href: "/workforce#employers" },
-      { label: "For candidates", href: "/workforce#candidates" },
+      { label: workforceCta, href: "/workforce#enquiry" },
     ],
     imageNeed: "Hospitality or construction team at work (confirmed sectors only)",
   },

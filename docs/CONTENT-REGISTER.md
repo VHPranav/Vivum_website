@@ -61,10 +61,10 @@ Status values: Missing · Draft · Submitted · Approved.
 | Item | Status |
 | --- | --- |
 | AYUSH London: address, hours, practitioners, treatments, GBP prices, booking flow, UK terms | Missing |
-| AYUSH Montenegro: address, hours, practitioners, treatments, EUR prices, booking flow, ME terms | Missing |
+| AYUSH Podgorica: address, hours, practitioners, treatments, EUR prices, booking flow, ME terms | Missing |
 | VIVUM programmes: which of the six categories are approved, durations (5/7/14/21/28 days), packages, EUR prices, clinical wording review | Missing |
 | Education: University Mediteran programme list, English-taught courses, intakes, tuition, VIVUM service fees, approved cooperation wording | Missing |
-| Workforce: Kinster responsibility matrix, confirmed sectors, process with responsible parties, employer fee model | Missing (sources in `VIVUM 2` still to be reviewed) |
+| Workforce: Kinster responsibility matrix, confirmed sectors, process with responsible parties, employer fee model | Employer process and responsibilities drafted from the Kinster pack. Publication approvals are tracked in [the launch tracker](LAUNCH-TRACKER.md). |
 
 ## Contact & operations
 
@@ -101,7 +101,7 @@ Every image slot is a soft gradient placeholder labelled with the photograph it 
 | Pathway | Publishable details to supply or confirm |
 | --- | --- |
 | AYUSH London | Legal and operating relationship, address and contact details, opening hours, practitioner profiles and verified qualifications, approved treatment descriptions and suitability guidance, durations, GBP prices and appointment policies |
-| AYUSH Montenegro | Same approval set with EUR prices, confirmation of Budva readiness and local contacts, and separate approval for Podgorica or future locations |
+| AYUSH Podgorica | Same approval set with EUR prices. See the [Wellbeing review sheet](LONGEVITY-REVIEW-SHEET.md) for the sourced Podgorica details and pending confirmations |
 | VIVUM programmes | Approved categories, audience, duration, packages, locations, schedules, inclusions and exclusions, optional extras, prices and any separate hotel terms |
 
 Programme templates can accommodate the proposed 5-, 7-, 14-, 21- and 28-day formats and Essential, Signature and Advanced packages as approved. Planned categories include Stress Management & Recovery, Longevity & Preventive Wellbeing, Respiratory Wellness, Integrative Physiotherapy & Ayurveda and Long-Stay Wellness.
@@ -123,7 +123,6 @@ The site collects location-specific enquiries and preferred dates. Apply the AYU
 | --- | --- |
 | Kinster profile | Approved corporate profile, recruitment expertise, sourcing and selection methodology, respective contractual responsibilities, employer benefits and permission to publish |
 | Sectors and markets | Confirm the example roles, supported industries, authorised sourcing and employer markets and applicable licensing |
-| Candidate opportunities | Provide verified vacancies and the responsible partner’s application link. Confirm the approved secure process for identity documentation |
 | Employer proposal | Approve the public quotation explanation and responsibilities for documentation, arrival and follow-up |
 
 ### International Education publication approvals

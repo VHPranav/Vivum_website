@@ -1,5 +1,6 @@
 export const featuredConsultingOffers = [
   {
+    id: "performance-management-system",
     category: "strategy",
     name: "Performance Management System",
     listedAs: "Performance Management System",
@@ -18,6 +19,7 @@ export const featuredConsultingOffers = [
     fee: "Fixed quote for initial design. Wider rollout scoped separately.",
   },
   {
+    id: "business-process-scan",
     category: "process",
     name: "Business Process Scan",
     listedAs: "Business Process Scan and Growth Recommendations",
@@ -30,6 +32,7 @@ export const featuredConsultingOffers = [
     fee: "Fixed quote for the agreed diagnostic scope",
   },
   {
+    id: "project-management-in-practice",
     category: "organisation",
     name: "Project Management in Practice",
     listedAs: "Project Management in Practice",
@@ -42,6 +45,7 @@ export const featuredConsultingOffers = [
     fee: "Quote per session or programme",
   },
   {
+    id: "ai-maturity-assessment",
     category: "ai",
     name: "AI Maturity Assessment",
     listedAs: "AI maturity and readiness assessment",
@@ -61,6 +65,7 @@ export const featuredConsultingOffers = [
     fee: "Fixed quote for the agreed module",
   },
   {
+    id: "workflow-automation-specification",
     category: "digital",
     name: "Workflow Automation Specification",
     listedAs: "Workflow automation specification",
@@ -75,6 +80,7 @@ export const featuredConsultingOffers = [
 ] as const;
 
 export const fractionalLeadershipOffer = {
+  id: "fractional-ai-transformation-officer",
   name: "Fractional Chief AI & Transformation Officer",
   listedAs: "Fractional CAITO for regulated industries",
   audience: "For boards and leadership teams in regulated organisations that need ongoing executive oversight of AI and transformation.",
@@ -84,6 +90,7 @@ export const fractionalLeadershipOffer = {
 } as const;
 
 export const processLedAiOffer = {
+  id: "process-led-ai-strategy-roadmap",
   name: "Process-Led AI Strategy & Roadmap",
   description: "Turn maturity findings into an investment and implementation plan tied to the processes that matter most to your business.",
   steps: [
@@ -100,3 +107,9 @@ export const processLedAiOffer = {
     "Governance responsibilities and a plan for measuring benefits",
   ],
 } as const;
+
+export const consultingOfferOptions = [
+  ...featuredConsultingOffers,
+  processLedAiOffer,
+  fractionalLeadershipOffer,
+].map(({ id, name }) => ({ value: id, label: name }));

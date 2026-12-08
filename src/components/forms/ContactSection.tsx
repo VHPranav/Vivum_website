@@ -1,6 +1,8 @@
-import type { Locale } from "@/i18n/config";
+import { localePath, type Locale } from "@/i18n/config";
+import Link from "next/link";
+import { workforceCta } from "@/content/en/workforce";
 import type { Content } from "@/content";
-import { contactRoutes, displayEmail, whatsappNumber, type RouteId } from "@/lib/site";
+import { contactRoutes, displayEmail, interimContact, whatsappNumber, type RouteId } from "@/lib/site";
 import { formFields, type FormKind } from "@/lib/forms";
 import { Marquee } from "@/components/motion/Bits";
 import { SplitLines } from "@/components/motion/Text";
@@ -48,20 +50,33 @@ export function ContactSection({
             <span className="h-1.5 w-1.5 rounded-full bg-navy" aria-hidden />
             {head.label}
           </p>
-          <SplitLines as={as} id={titleId} className={`${as === "h1" ? "display-l" : "display-m"} mt-5 text-navy`}>
+          <SplitLines as={as} id={titleId} tabIndex={-1} className={`${as === "h1" ? "display-l" : "display-m"} mt-5 scroll-mt-24 text-navy`}>
             {head.title}
           </SplitLines>
           <p className="mt-5 text-base leading-relaxed text-muted">{head.lede}</p>
 
           {kind === "general" && (
             <>
+              <div className="mt-6 flex flex-wrap gap-x-5 gap-y-3 text-sm font-medium text-navy">
+                <Link href={localePath(locale, "/workforce#enquiry")} className="link-u">{workforceCta}</Link>
+                <Link href={localePath(locale, "/education#enquiry")} className="link-u">Enquire about study programmes</Link>
+              </div>
               <dl className="mt-10 divide-y divide-line border-y border-line text-sm">
-                {directRoutes.map((rid) => (
-                  <div key={rid} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-3">
-                    <dt className="text-ink">{contactRoutes[rid].team}</dt>
-                    <dd className="text-muted">{displayEmail(rid) ?? "Address to be confirmed"}</dd>
-                  </div>
-                ))}
+                {directRoutes.map((rid) => {
+                  const email = displayEmail(rid);
+                  return (
+                    <div key={rid} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-3">
+                      <dt className="text-ink">{contactRoutes[rid].team}</dt>
+                      <dd className="text-muted">
+                        {email ? <a className="link-u wrap-anywhere" href={`mailto:${email}`}>{email}</a> : "Address to be confirmed"}
+                      </dd>
+                    </div>
+                  );
+                })}
+                <div className="flex flex-wrap items-baseline justify-between gap-x-4 py-3">
+                  <dt className="text-ink">Phone</dt>
+                  <dd><a className="link-u" href={interimContact.phoneHref}>{interimContact.phone}</a></dd>
+                </div>
                 <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-3">
                   <dt className="text-ink">WhatsApp</dt>
                   <dd className="text-muted">{whatsappNumber ? <a href={`https://wa.me/${whatsappNumber.slice(1)}`}>{whatsappNumber}</a> : "Number to be confirmed"}</dd>

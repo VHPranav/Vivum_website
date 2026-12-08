@@ -1,4 +1,4 @@
-import { workforceSectors } from "@/content/en/workforce-sectors";
+import { consultingOfferOptions } from "@/content/en/consulting-offers";
 // Form definitions shared by the client form and the server-side validator, so both enforce
 // the same fields. One tailored form per area (Sandra, 12 Nov) plus a general form with an area
 // selector. No health data or identity documents are collected.
@@ -6,7 +6,7 @@ import { workforceSectors } from "@/content/en/workforce-sectors";
 import type { Content } from "@/content";
 import type { RouteId } from "./site";
 
-export type FieldType = "text" | "email" | "tel" | "textarea" | "select" | "choice" | "number";
+export type FieldType = "text" | "email" | "tel" | "textarea" | "select" | "choice" | "number" | "date";
 
 export type Field = {
   name: string;
@@ -44,7 +44,7 @@ export function formFields(kind: FormKind, c: Content): Field[] {
           required: true,
           max: 20,
           wide: true,
-          options: [...c.divisions.map((d) => ({ value: d.id, label: d.name })), { value: "general", label: "General enquiry" }],
+          options: [...c.divisions.filter((d) => d.id !== "workforce" && d.id !== "education").map((d) => ({ value: d.id, label: d.name })), { value: "general", label: "General enquiry" }],
         },
         name,
         email,
@@ -78,7 +78,7 @@ export function formFields(kind: FormKind, c: Content): Field[] {
           type: "select",
           required: true,
           max: 120,
-          options: [...c.consulting.services.categories.map((s) => ({ value: s.id, label: s.name })), { value: "unsure", label: "Not sure yet" }],
+          options: [...consultingOfferOptions, ...c.consulting.services.categories.map((s) => ({ value: s.id, label: s.name })), { value: "unsure", label: "Not sure yet" }],
         },
         { name: "challenge", label: k.challenge, type: "textarea", required: true, max: 2000, hint: k.challengeHint, wide: true },
         { name: "timing", label: k.timing, type: "select", required: false, max: 80, options: opts(k.timings) },
@@ -91,15 +91,14 @@ export function formFields(kind: FormKind, c: Content): Field[] {
         name,
         email,
         phone,
-        { name: "industry", label: "Industry", type: "select", required: false, max: 120, options: opts([...workforceSectors.map(({ name }) => name), "Other"]) },
-        { name: "roles", label: "Roles needed", type: "text", required: true, max: 300, hint: "For example: 4 cooks, 2 housekeeping staff" },
+        { name: "industry", label: "Industry", type: "text", required: false, max: 120 },
+        { name: "roles", label: "Roles needed", type: "text", required: true, max: 300, hint: "List the job titles and how many people you need for each." },
         { name: "headcount", label: "Number of employees required", type: "number", required: true, max: 6 },
         { name: "location", label: "Work location", type: "text", required: true, max: 120 },
-        { name: "timing", label: "Expected start", type: "select", required: true, max: 80, options: opts(["Within 1 month", "1–3 months", "3–6 months", "Later / planning ahead"]) },
-        { name: "qualifications", label: "Qualifications and experience", type: "text", required: false, max: 300 },
-        { name: "duration", label: "Expected employment duration", type: "text", required: false, max: 120 },
-        { name: "conditions", label: "Indicative employment conditions", type: "textarea", required: false, max: 1000, wide: true, hint: "For example, working hours, contract type or pay range." },
-        message(false),
+        { name: "startDate", label: "Expected start date", type: "date", required: true, max: 10, hint: "Use your best estimate if the date is provisional." },
+        { name: "qualifications", label: "Required qualifications and experience", type: "text", required: false, max: 300 },
+        { name: "duration", label: "Contract duration", type: "text", required: false, max: 120 },
+        { name: "conditions", label: "Indicative employment conditions", type: "textarea", required: false, max: 1000, wide: true, hint: "Include working hours, contract type, pay range and any benefits you can offer." },
       ];
     case "education":
       return [
@@ -121,7 +120,7 @@ export function formFields(kind: FormKind, c: Content): Field[] {
 export function routeFor(kind: FormKind, values: Record<string, string>): RouteId {
   if (kind !== "general") return kind;
   const s = values.service;
-  return s === "wellbeing" || s === "education" || s === "workforce" || s === "consulting" ? s : "general";
+  return s === "wellbeing" || s === "consulting" ? s : "general";
 }
 
 export type FormState =

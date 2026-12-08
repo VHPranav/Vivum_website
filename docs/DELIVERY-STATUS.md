@@ -9,7 +9,7 @@ This is Outrift's working gap analysis against Sandra’s feedback and the brief
 | Four landing templates | Implemented locally | Outrift to demonstrate services, FAQs, forms and subpages. VIVUM to validate fees and offering details |
 | Three Wellbeing pathways | Partially complete | VIVUM and responsible practitioners to approve location details, catalogues and prices. Outrift to populate and verify |
 | Consulting offers | Partially complete | VIVUM to approve product-level detail, biography and fees. Outrift and VIVUM to confirm the Digital Solutions partner scope |
-| Workforce | Partially complete | VIVUM and Kinster to validate roles, markets, responsibility and candidate links |
+| Workforce | Partially complete | Employer journey implemented locally. VIVUM and Kinster to approve markets, sectors and roles |
 | Education | Awaiting VIVUM | Confirm University Mediteran scope and catalogue, then populate approved study programmes |
 | Corporate, partners and events | Awaiting VIVUM | Approve corporate history, credentials, partner profiles, references and real events |
 | Forms and routing | Needs technical verification | Outrift to apply database migrations, configure verified sender and inboxes, and verify all seven routes |

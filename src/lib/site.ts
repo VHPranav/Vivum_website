@@ -11,10 +11,10 @@ export const contactRoutes: Record<RouteId, { team: string; conversion: string }
   general: { team: "VIVUM Group", conversion: "General enquiry" },
   wellbeing: { team: "Longevity & Wellbeing", conversion: "Programme enquiry" },
   education: { team: "International Education", conversion: "Student guidance request" },
-  workforce: { team: "International Workforce Solutions", conversion: "Employer quotation" },
+  workforce: { team: "International Workforce Solutions", conversion: "Employer staffing request" },
   consulting: { team: "Business Transformation & Executive Advisory", conversion: "Consultation request" },
-  ayushLondon: { team: "AYUSH London", conversion: "Clinic booking / enquiry" },
-  ayushMontenegro: { team: "AYUSH Montenegro", conversion: "Clinic booking / enquiry" },
+  ayushLondon: { team: "AYUSH London", conversion: "Appointment request" },
+  ayushMontenegro: { team: "AYUSH Podgorica", conversion: "Appointment request" },
 };
 
 /** Set only after VIVUM verifies the number, in international format. */
@@ -23,7 +23,14 @@ export const whatsappNumber = configuredWhatsApp && /^\+[1-9]\d{7,14}$/.test(con
 
 export const legalName = "VIVUM Group d.o.o.";
 
+// Public interim contact from Sandra. Delivery inboxes and WhatsApp use separate settings.
+export const interimContact = {
+  phone: "+382 69 567 200",
+  phoneHref: "tel:+38269567200",
+  email: "sandrakordic8@gmail.com",
+};
+
 export function displayEmail(id: RouteId): string | null {
   const email = process.env[`VERIFIED_CONTACT_EMAIL_${id.toUpperCase()}`]?.trim();
-  return email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? email : null;
+  return email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? email : id === "general" ? interimContact.email : null;
 }

@@ -6,6 +6,7 @@ import { getContent } from "@/content";
 import {
   contactRoutes,
   displayEmail,
+  interimContact,
   legalName,
   whatsappNumber,
   type RouteId,
@@ -95,6 +96,7 @@ export default async function ContactPage({
                     <li>
                       <ContactEmail route="general" />
                     </li>
+                    <li><a className="link-u" href={interimContact.phoneHref}>{interimContact.phone}</a></li>
                     <li>
                       {whatsappNumber ? <a href={`https://wa.me/${whatsappNumber.slice(1)}`}>Message us on WhatsApp</a> : "WhatsApp number to be confirmed"}
                     </li>

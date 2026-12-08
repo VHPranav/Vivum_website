@@ -1,0 +1,2 @@
+export const workforceCta = "Submit your staffing requirements";
+export const workforceIntroduction = "VIVUM connects employers with Kinster for international recruitment. Tell us the roles you need to fill, your headcount, work location and expected start date. VIVUM facilitates the introduction and business communication. Kinster contracts directly with employers for the recruitment services agreed with them.";

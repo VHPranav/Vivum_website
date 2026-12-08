@@ -1,43 +1,14 @@
-import Link from "next/link";
 import type { LandingContent } from "@/content/en/landing";
-import { localePath, type Locale } from "@/i18n/config";
 
-export function LandingSections({ content, workforce, locale }: { content: LandingContent; workforce: boolean; locale: Locale }) {
+export function LandingSections({ content, workforce }: { content: LandingContent; workforce: boolean }) {
   return (
     <>
-      {workforce && (
-        <section aria-label="Choose your workforce path" className="container-page grid gap-6 py-16 md:grid-cols-2 md:py-24">
-          <div id="employers" className="scroll-mt-24 bg-navy p-6 text-white md:p-10">
-            <h2 className="text-2xl leading-tight">For employers</h2>
-            <p className="mt-4 leading-relaxed text-white/80">Define the roles, headcount, location and timing you need. We help clarify profiles and coordinate with recruitment partners.</p>
-            <a href="#enquiry" className="link-u mt-6 inline-block text-sm font-medium">Submit your staffing requirements</a>
-          </div>
-          <div id="candidates" className="scroll-mt-24 border border-navy/15 p-6 md:p-10">
-            <h2 className="text-2xl leading-tight text-navy">For candidates</h2>
-            <p className="mt-4 leading-relaxed text-navy/70">Ask about recruitment partners, confirmed openings and the selection process. This is an enquiry route; it is not an application for a specific job.</p>
-            <Link href={localePath(locale, "/contact?area=general")} className="link-u mt-6 inline-block text-sm font-medium text-navy">Ask about candidate opportunities</Link>
-          </div>
-        </section>
-      )}
       <section id={workforce ? "recruitment-process" : undefined} aria-labelledby="process-title" className="scroll-mt-24 bg-white py-16 md:py-24">
         <div className="container-page grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <p className="label">How it works</p>
-            <h2 id="process-title" className="heading-section mt-4 text-navy">{workforce ? "How we coordinate recruitment" : "A clear next step, at every stage."}</h2>
-            <p className="mt-5 leading-relaxed text-navy/70">{content.processIntro ?? content.audience}</p>
-            {content.employerBenefits && (
-              <div className="mt-7 rounded-xl bg-mist p-5 text-navy sm:p-6">
-                <h3 className="text-lg font-medium">What employers gain</h3>
-                <dl className="mt-4 space-y-4 text-sm leading-relaxed">
-                  {content.employerBenefits.map((benefit) => (
-                    <div key={benefit.title}>
-                      <dt className="font-semibold">{benefit.title}</dt>
-                      <dd className="mt-1">{benefit.body}</dd>
-                    </div>
-                  ))}
-                </dl>
-              </div>
-            )}
+            <h2 id="process-title" className="heading-section mt-4 text-navy">{workforce ? "How recruitment works" : "A clear next step, at every stage."}</h2>
+            <p className="mt-5 leading-relaxed text-navy/70">{content.audience}</p>
           </div>
           <ol className="border-t border-navy/15 lg:col-span-7 lg:col-start-6">
             {content.process.map((step, i) => (

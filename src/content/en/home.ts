@@ -1,3 +1,5 @@
+import { workforceCta } from "./workforce";
+import { appointmentRequest } from "./wellbeing-pathways";
 // Homepage copy. Order follows Sandra's 12 Nov direction (opening → four areas → About →
 // Why work with us → Partners & experience → Contact), staged with the reference sites' patterns:
 // Tresmares (structure, statement blocks, pinned area showcase), Prime Exits (benefits, process,
@@ -34,7 +36,6 @@ export const home = {
     link: { label: "More about VIVUM", href: "/about" },
     items: [
       { k: "1", v: "Point of contact for every enquiry" },
-      { k: "2", v: "Paths: employers and candidates" },
       { k: "3", v: "Enquiry steps: area, details and message" },
       { k: "4", v: "Areas of activity" },
       { k: "5", v: "Consulting service areas" },
@@ -69,10 +70,9 @@ export const home = {
     label: "Find your path",
     title: "Who are you?",
     items: [
-      { who: "I’m looking for wellbeing support", area: "wellbeing", body: "Treatments and programmes in Montenegro, starting with a consultation.", cta: "Book a consultation", href: "/wellbeing#enquiry" },
+      { who: "I’m looking for wellbeing support", area: "wellbeing", body: "Ayurveda in Podgorica and London, and multi-day programmes in Podgorica.", cta: appointmentRequest, href: "/wellbeing#enquiry" },
       { who: "I lead a business", area: "consulting", body: "Strategy, processes, organisation and responsible AI, with clear outcomes.", cta: "Discuss your business needs", href: "/consulting#enquiry" },
-      { who: "I’m an employer", area: "workforce", body: "Tell us the roles, numbers, location and timing you need.", cta: "Submit your staffing requirements", href: "/workforce#employers" },
-      { who: "I’m looking for work", area: "workforce", body: "How international candidates are recruited through our partners.", cta: "Information for candidates", href: "/workforce#candidates" },
+      { who: "I’m an employer", area: "workforce", body: "Tell us the roles, numbers, location and timing you need.", cta: workforceCta, href: "/workforce#enquiry" },
       { who: "I want to study", area: "education", body: "Programmes at authorised institutions and help with your application.", cta: "Enquire about study programmes", href: "/education#enquiry" },
     ],
   },

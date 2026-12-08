@@ -3,6 +3,7 @@
 import { EnquiryConversion } from "@/components/Analytics";
 
 import Link from "next/link";
+import { workforceCta } from "@/content/en/workforce";
 import { startTransition, useActionState, useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
 import { submitEnquiry } from "@/lib/enquiry";
@@ -248,7 +249,7 @@ export function StepForm({
             </button>
             <div className="flex items-center gap-6">
               <button type="submit" disabled={pending} className="group inline-flex min-h-12 items-center gap-5 rounded-full bg-navy px-7 text-sm font-medium text-white transition-colors hover:bg-navy-ink disabled:opacity-60">
-                {pending ? copy.sending : "Send enquiry"}
+                {pending ? copy.sending : kind === "workforce" ? workforceCta : "Send enquiry"}
                 <Arrow className="transition-transform duration-500 group-hover:translate-x-1" />
               </button>
             </div>

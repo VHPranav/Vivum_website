@@ -36,11 +36,11 @@ export const about = {
     pathways: [
       { name: "Longevity & Wellbeing", href: "/wellbeing#pathways", description: "AYUSH pathways cover specialist Ayurveda care. VIVUM separately handles enquiries about its multi-day wellbeing programmes." },
       { name: "Business Transformation & Executive Advisory", href: "/consulting#services", description: "VIVUM helps define business needs and scope the work. Technology partners can implement the agreed solution." },
-      { name: "International Workforce Solutions", href: "/workforce", description: "VIVUM helps employers define requirements. Recruitment partners source and pre-select candidates, and employers make the hiring decisions." },
+      { name: "International Workforce Solutions", href: "/workforce", description: "VIVUM introduces employers to Kinster and facilitates business communication. Kinster contracts directly with employers." },
       { name: "International Education", href: "/education#programmes", description: "VIVUM helps international students understand programmes and prepare documents. Universities set requirements and decide admissions." },
     ],
   },
-  factsIntro: "One point of contact connects you with our four areas of activity. Employers and candidates have distinct enquiry paths, and business clients can explore five consulting service areas.",
+  factsIntro: "One point of contact connects you with our four areas of activity. Employers can share staffing needs, students can enquire about study, and business clients can explore five consulting service areas.",
   journey: {
     label: "Our four areas",
     title: "One group, four areas",
@@ -67,7 +67,7 @@ export const about = {
         name: "International Workforce Solutions",
         image: "/images/vivum-workforce.webp",
         href: "/workforce",
-        points: ["International talent for employers in Montenegro.", "Sourcing and selection coordinated with recruitment partners."],
+        points: ["Introductions to Kinster for employers seeking international recruitment.", "Recruitment services agreed directly with Kinster."],
       },
       {
         n: "04",

@@ -17,10 +17,10 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
   const [lenis, setLenis] = useState<Lenis | null>(null);
   const pathname = usePathname();
 
-  // Every page opens at the top: stop the browser restoring the old position on reload/back.
+  // Fresh page entries open at the top, while explicit fragment links keep their target.
   useEffect(() => {
     if ("scrollRestoration" in history) history.scrollRestoration = "manual";
-    window.scrollTo(0, 0);
+    if (!window.location.hash) window.scrollTo(0, 0);
   }, []);
 
   useEffect(() => {

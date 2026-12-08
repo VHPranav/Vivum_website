@@ -1,7 +1,3 @@
-// Partners page — after the Tresmares Capital Portfolio page (title + intro + filters → logo grid
-// with photo on hover → side panel). No partner is named until VIVUM confirms it for publication:
-// each tile is a typed placeholder. Client approval required.
-
 import type { DivisionId } from "./common";
 
 export type Partner = {
@@ -9,10 +5,28 @@ export type Partner = {
   name: string;
   area: DivisionId;
   type: string;
-  location: string;
+  location?: string;
   role: string;
-  body: string;
-  photo: string;
+  summary: string;
+  vivumRole: string;
+  partnerRole: string;
+  website?: string;
+  logo?: string;
+  photo?: string;
+};
+
+export const outRiftMediaPartner: Partner = {
+  id: "outrift-media",
+  name: "OutRift Media",
+  area: "consulting",
+  type: "Technology",
+  location: "UAE",
+  role: "Technology delivery",
+  summary: "OutRift Media is VIVUM’s technology delivery partner.",
+  vivumRole: "VIVUM helps clients define business requirements and oversee implementation.",
+  partnerRole: "OutRift develops and implements the agreed digital solutions.",
+  website: "https://www.outriftmedia.com/about",
+  logo: "/images/partners/outrift-logo.png",
 };
 
 export const partnersPage = {
@@ -23,8 +37,42 @@ export const partnersPage = {
   all: "All",
   rows: { area: "Area", type: "Partner type", location: "Location", role: "Role" },
   contact: "Ask about this partnership",
+  panel: {
+    vivumRole: "VIVUM’s role",
+    partnerRole: "{partner}’s role",
+    visit: "Visit {partner} website",
+    websitePending: "Website to be confirmed",
+    factPending: "TBC – VIVUM input",
+  },
   close: "Close",
-  placeholder: "Name to be confirmed",
   approval: "partner names, logos, descriptions and permission to publish",
-  items: [] as Partner[],
+  items: [
+    {
+      id: "university-mediteran",
+      name: "University Mediteran",
+      area: "education",
+      type: "Academic",
+      location: "Podgorica, Montenegro",
+      role: "International education",
+      summary: "University Mediteran in Podgorica is VIVUM’s academic partner for international education.",
+      vivumRole: "VIVUM helps prospective students explore study options, understand entry requirements and prepare their applications.",
+      partnerRole: "The university manages formal applications and makes admission decisions.",
+      website: "https://unimediteran.net/?lang=en",
+      logo: "/images/partners/unimediteran-logo-full.png",
+    },
+    {
+      id: "kinster",
+      name: "Kinster",
+      area: "workforce",
+      type: "Recruitment",
+      location: "India and the UAE",
+      role: "International recruitment",
+      summary: "Kinster is VIVUM’s recruitment partner for employers seeking international talent.",
+      vivumRole: "VIVUM introduces employers to Kinster and facilitates business communication.",
+      partnerRole: "Kinster contracts directly with employers and delivers the recruitment services agreed with them.",
+      website: "https://kinster.ae/",
+      logo: "/images/partners/kinster-logo.svg",
+    },
+    outRiftMediaPartner,
+  ] satisfies Partner[],
 };

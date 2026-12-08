@@ -19,6 +19,7 @@ const nextConfig: NextConfig = {
     // Old VIVUM routes that lived on the AYUSH site (see docs/SITEMAP.md → redirect matrix).
     // Temporary until the final domain strategy is approved.
     return [
+      { source: "/wellbeing/ayush-montenegro", destination: "/wellbeing/ayush-podgorica", permanent: true },
       { source: `/${defaultLocale}/:path*`, destination: "/:path*", permanent: true },
       { source: "/vivum", destination: "/", permanent: false },
       { source: "/vivum/consulting", destination: "/consulting", permanent: false },

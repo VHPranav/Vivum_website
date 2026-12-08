@@ -1,3 +1,5 @@
+import { workforceIntroduction } from "./workforce";
+
 // Area pages still "in preparation". Each shows its audience, structure and real enquiry form now,
 // so the URL can already be shared (Sandra, 12 Nov: each landing page must work on its own).
 
@@ -5,7 +7,7 @@ export type StubPage = {
   label: string;
   title: string;
   lede: string;
-  /** Audience paths (Sphere-style routing), e.g. For employers / For candidates. */
+  /** Audience paths (Sphere-style routing), e.g. For employers. */
   paths?: { id: string; title: string; body: string; points: string[] }[];
   stepsTitle?: string;
   steps?: string[];
@@ -35,49 +37,16 @@ export const pages = {
       "What you can expect from the experience",
       "Practitioners and their verified qualifications",
       "Where services are delivered",
-      "How to enquire or book a consultation",
+      "How to request an appointment",
     ],
     sections: landing,
     note: "Our offer centres on treatments and programmes. Where partner hotels are involved, accommodation is arranged with the hotel and described separately. Health-related wording will be reviewed before publishing.",
   },
   workforce: {
     label: "International Workforce Solutions",
-    title: "International talent for employers in Montenegro.",
-    lede: "We help employers define the people they need and coordinate with recruitment partners on sourcing and selection, with each party’s responsibilities stated clearly.",
-    paths: [
-      {
-        id: "employers",
-        title: "For employers",
-        body: "You need reliable staff and want one partner to coordinate the process.",
-        points: [
-          "Understanding your staffing needs",
-          "Defining the required profiles",
-          "Coordination with recruitment partners on sourcing and selection",
-          "Coordination with specialist providers for administrative support",
-        ],
-      },
-      {
-        id: "candidates",
-        title: "For candidates",
-        body: "You are looking for work in Montenegro through a recruitment partner.",
-        points: [
-          "How positions are sourced through our recruitment partners",
-          "Which roles and sectors are currently open",
-          "What the selection process involves",
-          "Who to contact with questions",
-        ],
-      },
-    ],
-    stepsTitle: "Main stages for employers",
-    steps: [
-      "Tell us the roles, number of people, location and timing",
-      "We define the required profiles together",
-      "Recruitment partners source and pre-select candidates",
-      "You interview and choose",
-      "Responsible parties complete the employment steps",
-    ],
+    title: "International recruitment for employers",
+    lede: workforceIntroduction,
     sections: landing,
-    note: "Responsibilities of VIVUM, recruitment partners and employers follow the signed agreements and applicable law. No placement or permit outcome is guaranteed.",
   },
   education: {
     label: "International Education",
@@ -139,7 +108,7 @@ export const legalPages = {
     body: "The website can use browser storage to remember your analytics preference.",
     sections: [
       { title: "Optional analytics", body: "Where analytics is enabled, the website asks whether you want to allow it. If you allow it, analytics can measure page visits, completed enquiries and clicks to WhatsApp. Your enquiry details are kept separate from analytics." },
-      { title: "Changing your choice", body: "Use Analytics preferences at the bottom of the website to change your choice. You can also clear saved site preferences and cookies from your browser settings." },
+      { title: "Changing your choice", body: "When analytics is enabled, use Analytics preferences at the bottom of the website to change your choice. You can also clear saved site preferences and cookies from your browser settings." },
     ],
   },
 };
@@ -147,5 +116,5 @@ export const legalPages = {
 export const contactPage = {
   label: "Contact",
   title: "Contact VIVUM Group",
-  lede: "Choose the area you are interested in so your message reaches the right person. You can also reach us by email or WhatsApp.",
+  lede: "Choose the area you are interested in so your message reaches the right person. You can also reach us by phone or email.",
 };

@@ -6,7 +6,7 @@ import Link from "next/link";
 import { startTransition, useActionState, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { submitEnquiry } from "@/lib/enquiry";
-import type { Field, FormKind, FormState } from "@/lib/forms";
+import { routeFor, type Field, type FormKind, type FormState } from "@/lib/forms";
 import type { RouteId } from "@/lib/site";
 import { localePath, type Locale } from "@/i18n/config";
 import type { Content } from "@/content";
@@ -41,7 +41,7 @@ export function EnquiryForm({ kind, locale, fields, copy, submitLabel, routes, d
 
   const errors = state.status === "error" ? state.errors : {};
   const values = state.status === "error" ? state.values : {};
-  const routeId: RouteId = kind !== "general" ? kind : ((["wellbeing", "education", "workforce", "consulting"].includes(service) ? service : "general") as RouteId);
+  const routeId = routeFor(kind, { service });
   const route = routes[routeId];
 
   if (state.status === "success") {
@@ -168,7 +168,7 @@ export function EnquiryForm({ kind, locale, fields, copy, submitLabel, routes, d
                       className={`${inputBase} ${fieldTone} resize-y`}
                     />
                   ) : f.type === "select" ? (
-                    <SelectField id={`${kind}-${f.name}`} name={f.name} label={f.label} required={f.required} defaultValue={values[f.name] ?? (f.name === "category" ? defaultCategory : undefined) ?? ""} options={f.options ?? []} invalid={!!err} describedBy={describe(f)} />
+                    <SelectField key={f.name === "category" ? defaultCategory : undefined} id={`${kind}-${f.name}`} name={f.name} label={f.label} required={f.required} defaultValue={values[f.name] ?? (f.name === "category" ? defaultCategory : undefined) ?? ""} options={f.options ?? []} invalid={!!err} describedBy={describe(f)} />
                   ) : (
                     <input
                       id={`${kind}-${f.name}`}

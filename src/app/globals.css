@@ -275,3 +275,29 @@ html.js [data-rise] {
   );
   mask-image: linear-gradient(110deg, transparent 15%, #000 65%);
 }
+
+html:has([data-partner-panel][open]),
+body:has([data-partner-panel][open]) {
+  overflow: hidden;
+}
+
+[data-partner-panel]::backdrop {
+  background-color: color-mix(in srgb, var(--color-ink) 44%, transparent);
+  transition: opacity 340ms var(--ease-calm);
+}
+
+[data-partner-panel][data-closing]::backdrop {
+  opacity: 0;
+}
+
+@starting-style {
+  [data-partner-panel][open]::backdrop {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-partner-panel]::backdrop {
+    transition: none;
+  }
+}

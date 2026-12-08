@@ -1,9 +1,11 @@
+import { appointmentRequest, wellbeingOverview } from "./wellbeing-pathways";
 // Area pages — one structure for all four areas, after the Tresmares Capital "Financial Solutions"
 // pages: symbol hero + facts row → scattered gallery with sticky text → grey table → other areas.
 // Facts are descriptive only (no invented figures, dates, partners or prices). Consulting rows come
 // from Sandra's source documents (see consulting.ts). Client approval required before launch.
 
 import { consulting } from "./consulting";
+import { workforceCta, workforceIntroduction } from "./workforce";
 
 export type AreaFact = { k: string; v: string };
 export type AreaTableGroup = { name: string; rows: string[][] };
@@ -13,7 +15,7 @@ export type AreaPage = {
   lede: string;
   facts: AreaFact[];
   gallery: { heading: string; text: string; images: string[] };
-  table: { heading: [string, string]; intro: string; columns: string[]; groups: AreaTableGroup[]; note?: string };
+  table?: { heading: [string, string]; intro: string; columns: string[]; groups: AreaTableGroup[]; note?: string };
   cta: { label: string; href: string };
   approval: string;
 };
@@ -21,9 +23,9 @@ export type AreaPage = {
 export const areaPages = {
   wellbeing: {
     title: ["Longevity &", "Wellbeing"],
-    lede: "AYUSH specialises in traditional Ayurveda consultations and treatments in London and Montenegro. VIVUM also offers dedicated multi-day wellbeing programmes.",
+    lede: wellbeingOverview,
     facts: [
-      { k: "Pathways", v: "London · Montenegro · VIVUM programmes" },
+      { k: "Pathways", v: "Podgorica · London · VIVUM programmes" },
       { k: "Focus", v: "Ayurveda · Wellbeing · Longevity" },
       { k: "Format", v: "Treatments & programmes" },
       { k: "Accommodation", v: "Arranged separately" },
@@ -50,9 +52,8 @@ export const areaPages = {
           ],
         },
       ],
-      note: "Health-related wording will be reviewed before publishing.",
     },
-    cta: { label: "Book a consultation", href: "#enquiry" },
+    cta: { label: appointmentRequest, href: "#enquiry" },
     approval: "treatment list, practitioners and partner hotels",
   },
   consulting: {
@@ -85,48 +86,20 @@ export const areaPages = {
   },
   workforce: {
     title: ["International", "Workforce Solutions"],
-    lede: "We help employers define the people they need and coordinate with recruitment partners on sourcing and selection, with each party’s responsibilities stated clearly.",
+    lede: workforceIntroduction,
     facts: [
-      { k: "For", v: "Employers in approved markets" },
-      { k: "Talent", v: "International candidates" },
-      { k: "Sourcing", v: "With recruitment partners" },
-      { k: "Admin support", v: "With specialist providers" },
-      { k: "First step", v: "Staffing needs call" },
-      { k: "Languages", v: "English · Montenegrin" },
+      { k: "For", v: "Employers" },
+      { k: "Introduction", v: "VIVUM" },
+      { k: "Recruitment partner", v: "Kinster" },
+      { k: "Hiring decision", v: "Employer" },
     ],
     gallery: {
-      heading: "The right people for growing employers",
-      text: "One partner to coordinate the process: from understanding your staffing needs to the people who start work with you.",
+      heading: "International recruitment for employers",
+      text: "VIVUM introduces you to Kinster and helps you communicate throughout the process. You agree the recruitment services directly with Kinster.",
       images: ["/images/vivum-workforce.webp", "/images/wheel-09.webp", "/images/wheel-10.webp", "/images/wheel-06.webp"],
     },
-    table: {
-      heading: ["How it", "works"],
-      intro: "Main stages for employers, and what candidates can expect. Responsibilities follow the signed agreements and applicable law.",
-      columns: ["Path", "Stage", "", "Step"],
-      groups: [
-        {
-          name: "For employers",
-          rows: [
-            ["Tell us the roles, number of people, location and timing", "", "01"],
-            ["We define the required profiles together", "", "02"],
-            ["Recruitment partners source and pre-select candidates", "", "03"],
-            ["You interview and choose", "", "04"],
-            ["Responsible parties complete the employment steps", "", "05"],
-          ],
-        },
-        {
-          name: "For candidates",
-          rows: [
-            ["How positions are sourced through our recruitment partners", "", "01"],
-            ["Which roles and sectors are currently open", "", "02"],
-            ["What the selection process involves", "", "03"],
-          ],
-        },
-      ],
-      note: "No placement or permit outcome is guaranteed.",
-    },
-    cta: { label: "Submit your staffing requirements", href: "#enquiry" },
-    approval: "recruitment partners and open roles",
+    cta: { label: workforceCta, href: "#enquiry" },
+    approval: "employer and sourcing markets, sectors and example roles",
   },
   education: {
     title: ["International", "Education"],

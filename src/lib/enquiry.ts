@@ -36,6 +36,12 @@ export async function submitEnquiry(_prev: FormState, formData: FormData): Promi
     if (raw.length > field.max) errors[field.name] = `${field.label}: please keep it under ${field.max} characters.`;
     if (field.type === "email" && !EMAIL.test(raw)) errors[field.name] = "Please enter a valid email address.";
     if (field.type === "number" && !/^[1-9]\d{0,4}$/.test(raw)) errors[field.name] = `${field.label}: please enter a whole number between 1 and 99,999.`;
+    if (field.type === "date") {
+      const date = new Date(raw);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(raw) || !Number.isFinite(date.getTime()) || date.toISOString().slice(0, 10) !== raw) {
+        errors[field.name] = "Please enter a valid date.";
+      }
+    }
     if (field.options && !field.options.some((o) => o.value === raw)) errors[field.name] = `${field.label}: please choose an option.`;
   }
 

@@ -1,14 +1,13 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { localePath, type Locale } from "@/i18n/config";
+import type { Locale } from "@/i18n/config";
 import type { Content } from "@/content";
 import type { Partner } from "@/content/en/partners";
 import { SplitLines } from "@/components/motion/Text";
-import { useLenis } from "@/components/SmoothScroll";
+import { PartnerPanel } from "./PartnerPanel";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -16,20 +15,10 @@ const ease = [0.22, 1, 0.36, 1] as const;
 export function PartnersPage({ p, divisions, locale }: { p: Content["partnersPage"]; divisions: Content["divisions"]; locale: Locale }) {
   const [area, setArea] = useState("");
   const [type, setType] = useState("");
-  const [active, setActive] = useState<Partner | null>(null);
-  const lenis = useLenis();
+  const [active, setActive] = useState<{ partner: Partner; opener: HTMLButtonElement } | null>(null);
   const areaName = (id: string) => divisions.find((d) => d.id === id)?.name ?? id;
   const types = useMemo(() => [...new Set(p.items.map((i) => i.type))], [p.items]);
   const shown = p.items.filter((i) => (!area || i.area === area) && (!type || i.type === type));
-
-  useEffect(() => {
-    if (active) lenis?.stop();
-    else lenis?.start();
-    if (!active) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setActive(null);
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [active, lenis]);
 
   return (
     <>
@@ -75,18 +64,19 @@ export function PartnersPage({ p, divisions, locale }: { p: Content["partnersPag
                 transition={{ duration: 0.4, ease }}
                 className="border-r border-b border-ink/10"
               >
-                <button type="button" onClick={() => setActive(item)} className="group relative flex aspect-[5/4] w-full items-center justify-center overflow-hidden bg-white px-6 text-center">
-                  <Image
+                <button type="button" aria-haspopup="dialog" onClick={(event) => setActive({ partner: item, opener: event.currentTarget })} className="group relative flex aspect-[5/4] w-full items-center justify-center overflow-hidden bg-white px-6 text-center">
+                  {item.photo && <Image
                     src={item.photo}
                     alt=""
                     fill
                     sizes="(min-width: 768px) 25vw, 50vw"
                     quality={90}
                     className="scale-105 object-cover opacity-0 grayscale transition-[opacity,transform] duration-700 ease-[var(--ease-calm)] group-hover:scale-100 group-hover:opacity-100"
-                  />
-                  <span className="relative transition-opacity duration-500 group-hover:opacity-0">
+                  />}
+                  <span className={item.photo ? "relative transition-opacity duration-500 group-hover:opacity-0" : "relative"}>
+                    {item.logo && <span aria-hidden="true" className="relative mx-auto mb-4 block h-14 w-28 md:h-16 md:w-32"><Image src={item.logo} alt="" fill sizes="128px" className="object-contain" /></span>}
                     <span className="block text-[1.05rem] leading-tight font-semibold tracking-[0.04em] text-ink uppercase">{item.name}</span>
-                    <span className="mt-1.5 block text-[0.65rem] text-ink/45">{p.placeholder}</span>
+                    <span className="mt-1.5 block text-[0.65rem] text-ink/45">{item.role}</span>
                   </span>
                 </button>
               </motion.li>
@@ -98,65 +88,15 @@ export function PartnersPage({ p, divisions, locale }: { p: Content["partnersPag
 
       <AnimatePresence>
         {active && (
-          <motion.div className="fixed inset-0 z-[60]" initial={{ opacity: 1 }} exit={{ opacity: 1 }} transition={{ duration: 0.7 }} data-lenis-prevent>
-            <motion.button
-              type="button"
-              aria-label={p.close}
-              onClick={() => setActive(null)}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.5 }}
-              className="absolute inset-0 bg-black/40"
-            />
-            <motion.div
-              role="dialog"
-              aria-modal="true"
-              aria-labelledby="partner-name"
-              initial={{ x: "100%" }}
-              animate={{ x: 0 }}
-              exit={{ x: "100%" }}
-              transition={{ duration: 0.8, ease }}
-              className="absolute inset-y-0 right-0 flex w-full bg-[#f2f2f2] md:w-[80vw]"
-            >
-              <motion.div
-                initial={{ clipPath: "inset(0 0 0 100%)" }}
-                animate={{ clipPath: "inset(0 0 0 0%)" }}
-                transition={{ duration: 1, ease, delay: 0.15 }}
-                className="relative hidden w-[45%] md:block"
-              >
-                <Image src={active.photo} alt="" fill sizes="36vw" quality={90} className="object-cover" />
-              </motion.div>
-              <div className="relative flex-1 overflow-y-auto px-6 py-16 md:px-[4vw] md:py-12">
-                <button type="button" onClick={() => setActive(null)} aria-label={p.close} className="absolute top-5 right-5 flex h-6 w-6 items-center justify-center border border-ink/20 text-[0.8rem] text-ink">
-                  ×
-                </button>
-                <h2 id="partner-name" className="text-[clamp(2rem,1rem+2.4vw,3rem)] leading-none font-medium tracking-[-0.02em] text-ink">
-                  {active.name}
-                </h2>
-                <p className="mt-2 text-[0.75rem] text-ink/50">{p.placeholder}</p>
-                <dl className="mt-10 max-w-sm">
-                  {(
-                    [
-                      [p.rows.area, areaName(active.area)],
-                      [p.rows.type, active.type],
-                      [p.rows.location, active.location],
-                      [p.rows.role, active.role],
-                    ] as const
-                  ).map(([k, v]) => (
-                    <div key={k} className="flex items-baseline justify-between gap-6 border-b border-ink/15 py-2.5">
-                      <dt className="text-[0.625rem] font-bold tracking-[0.02em] text-ink uppercase">{k}</dt>
-                      <dd className="text-right text-[0.7rem] text-ink/80">{v}</dd>
-                    </div>
-                  ))}
-                </dl>
-                <p className="mt-10 max-w-sm text-[0.95rem] leading-snug text-ink">{active.body}</p>
-                <Link href={localePath(locale, `/contact?area=${active.area}`)} className="link-u mt-6 inline-block text-[0.8rem] font-medium text-ink">
-                  {p.contact}
-                </Link>
-              </div>
-            </motion.div>
-          </motion.div>
+          <PartnerPanel
+            key={active.partner.id}
+            partner={active.partner}
+            opener={active.opener}
+            areaName={areaName(active.partner.area)}
+            copy={p}
+            locale={locale}
+            onDismiss={() => setActive(null)}
+          />
         )}
       </AnimatePresence>
     </>

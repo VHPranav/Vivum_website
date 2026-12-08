@@ -7,7 +7,7 @@
 - A tailored form on each of the four landing pages.
 - Contact-page fields change with the selected business area.
 - Process steps, FAQs, and a description of responsibilities on all four landing pages.
-- Distinct employer and candidate paths. Candidate enquiries use the general route; no unsupported job listings or application upload.
+- Employer staffing requests use the Workforce route. Student enquiries use International Education and have a separate form and inbox. The general form has no employment application journey.
 - Server-side validation, required consent and explicit preview-only confirmation when delivery is unconfigured.
 - Supabase enquiry-storage and Resend notification adapters; a private enquiry-table migration.
 

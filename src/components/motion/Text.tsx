@@ -8,13 +8,14 @@ type Props = {
   children: React.ReactNode;
   className?: string;
   id?: string;
+  tabIndex?: number;
 };
 
 /**
  * Lines rise out of a mask (Prime Exits hero / Tresmares titles).
  * `on="load"` plays on first paint (after the intro, if it runs); `on="scroll"` when it enters view.
  */
-export function SplitLines({ as: Tag = "div", children, className, id, on = "scroll", delay = 0, stagger = 0.08 }: Props & { on?: "load" | "scroll"; delay?: number; stagger?: number }) {
+export function SplitLines({ as: Tag = "div", children, className, id, tabIndex, on = "scroll", delay = 0, stagger = 0.08 }: Props & { on?: "load" | "scroll"; delay?: number; stagger?: number }) {
   const ref = useRef<HTMLElement>(null);
 
   useGSAP(
@@ -50,7 +51,7 @@ export function SplitLines({ as: Tag = "div", children, className, id, on = "scr
   );
 
   return (
-    <Tag ref={ref} id={id} data-split="" className={className}>
+    <Tag ref={ref} id={id} tabIndex={tabIndex} data-split="" className={className}>
       {children}
     </Tag>
   );

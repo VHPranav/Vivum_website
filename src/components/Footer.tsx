@@ -2,7 +2,7 @@ import { WhatsAppIcon } from "./FloatingWhatsApp";
 import Link from "next/link";
 import { localePath, type Locale } from "@/i18n/config";
 import type { Content } from "@/content";
-import { displayEmail, legalName, whatsappNumber } from "@/lib/site";
+import { displayEmail, interimContact, legalName, whatsappNumber } from "@/lib/site";
 import { FillText } from "./motion/Text";
 import { FooterCarousel, type CarouselItem } from "./FooterCarousel";
 import { Wordmark } from "./Wordmark";
@@ -39,12 +39,13 @@ export function Footer({ locale, footer, carousel }: { locale: Locale; footer: C
 
       <div className="container-page">
         <div className="mt-16 flex justify-center gap-4 md:mt-24">
-          <Link href={L("/contact")} aria-label={`Email${email ? ` ${email}` : ""}`} className="flex h-10 w-10 items-center justify-center border border-ink/15 text-ink transition-colors hover:border-navy hover:text-navy">
+          <a href={email ? `mailto:${email}` : L("/contact")} aria-label={`Email${email ? ` ${email}` : ""}`} className="flex h-10 w-10 items-center justify-center border border-ink/15 text-ink transition-colors hover:border-navy hover:text-navy">
             <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth={1.2} aria-hidden>
               <rect x="1.5" y="3" width="13" height="10" />
               <path d="m2 3.5 6 5 6-5" />
             </svg>
-          </Link>
+          </a>
+          <a href={interimContact.phoneHref} className="link-u self-center text-sm">{interimContact.phone}</a>
           {whatsappNumber ? (
             <a href={`https://wa.me/${whatsappNumber.replace(/\D/g, "")}`} aria-label="WhatsApp" className="flex h-10 w-10 items-center justify-center border border-ink/15 text-ink hover:border-navy hover:text-navy">
               <WhatsAppIcon />
