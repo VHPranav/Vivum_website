@@ -1,6 +1,6 @@
 # Longevity & Wellbeing review sheet
 
-Internal review material for VIVUM and OutRift, prepared 8 December 2026. Clinic details, practitioner information, treatment descriptions and prices below are source notes pending VIVUM approval. The site uses enquiries while booking and payment decisions are open.
+Internal review material for VIVUM and Outrift, prepared 8 December 2026. Clinic details, practitioner information, treatment descriptions and prices below are source notes pending VIVUM approval. The site uses enquiries while booking and payment decisions are open.
 
 ## VIVUM launch in Podgorica
 
@@ -70,7 +70,7 @@ Draft inclusions are an initial assessment, personalised schedule, selected trea
 
 ## Booking and payments
 
-| Decision | What OutRift needs |
+| Decision | What Outrift needs |
 | --- | --- |
 | Enquiries only or live booking at launch | VIVUM decision and a named team to confirm availability. Current flow collects preferred dates using “Request an appointment”. Verify routing, stored enquiries and team receipt for both clinics and programmes |
 | Live booking, if selected | Approved provider and access, bookable services per location, durations, practitioners, calendars and time zones, booking lead times, confirmation and reminder wording, and rules for changes, cancellations and manual overrides. Agree scope before configuring and testing availability and confirmations |

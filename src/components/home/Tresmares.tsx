@@ -43,6 +43,46 @@ export function FactsGrid({ locale, facts }: { locale: Locale; facts: Content["h
 }
 
 /**
+ * Why work with us (Tresmares "grid numbers — vertical"): sticky label and heading on the left,
+ * two staggered columns of outlined cards on the right, each with a large serif numeral, the
+ * benefit title and a short line of detail. Cards rise in as they arrive; on phones they stack.
+ */
+export function WhyGrid({ label, title, items }: { label: string; title: string; items: { title: string; body: string }[] }) {
+  const cards = items.map((it, i) => ({ ...it, n: String(i + 1).padStart(2, "0") }));
+  const card = (c: (typeof cards)[number]) => (
+    <li key={c.title} data-rise className="-mt-px flex min-h-[13rem] flex-col justify-between gap-8 border border-line bg-paper p-5 md:aspect-[4/5] md:min-h-0 md:p-6">
+      <span aria-hidden="true" className="font-serif text-[clamp(2.4rem,1.2rem+3vw,4.5rem)] leading-none font-light tracking-[-0.02em] text-green-deep">{c.n}</span>
+      <div>
+        <h3 className="text-base leading-snug font-semibold text-ink md:text-lg">{c.title}</h3>
+        <p className="mt-2 text-sm leading-relaxed text-muted">{c.body}</p>
+      </div>
+    </li>
+  );
+  return (
+    <section aria-labelledby="why-title" className="py-24 md:py-40">
+      <div className="container-page grid gap-14 lg:grid-cols-12">
+        <div className="lg:col-span-5 lg:col-start-1">
+          <div className="lg:sticky lg:top-[34svh]">
+            <p className="label flex items-center gap-2">
+              <span className="h-1.5 w-1.5 rounded-full bg-green" aria-hidden />
+              {label}
+            </p>
+            <h2 id="why-title" className="display-m mt-5 text-balance text-navy">{title}</h2>
+          </div>
+        </div>
+        <Rise className="lg:col-span-6 lg:col-start-7">
+          <ul className="grid grid-cols-1 md:hidden">{cards.map(card)}</ul>
+          <div className="hidden grid-cols-2 md:grid">
+            <ul className="flex flex-col">{cards.filter((_, i) => i % 2 === 0).map(card)}</ul>
+            <ul className="-ml-px flex flex-col pt-[62.5%]">{cards.filter((_, i) => i % 2 === 1).map(card)}</ul>
+          </div>
+        </Rise>
+      </div>
+    </section>
+  );
+}
+
+/**
  * Network (Tresmares "map"): centred heading with accent words, a large ring of square photo
  * cards that turns once as the section scrolls past (only the top card's caption shows, sliding
  * in from the right), a centred paragraph inside the ring, and a halftone dot map with pulsing

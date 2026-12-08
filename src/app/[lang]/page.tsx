@@ -6,9 +6,8 @@ import { isLocale, localePath } from "@/i18n/config";
 import { getContent } from "@/content";
 import { Hero } from "@/components/home/Hero";
 import { Statement } from "@/components/home/Statement";
-import { NetworkWheel } from "@/components/home/Tresmares";
+import { NetworkWheel, WhyGrid } from "@/components/home/Tresmares";
 import { AreaShowcase } from "@/components/home/AreaShowcase";
-import { BenefitsScroller } from "@/components/home/Scroll";
 import { ContactSection } from "@/components/forms/ContactSection";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]">): Promise<Metadata> {
@@ -31,7 +30,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
       <Hero locale={lang} hero={h.hero} about={h.about} ui={c.ui} compactIntro wideLede />
       <Statement locale={lang} id="services" label={h.services.label} statement={h.services.statement} />
       <AreaShowcase locale={lang} divisions={c.divisions} />
-      <BenefitsScroller label={h.why.label} title={h.why.title} items={h.why.items} />
+      <WhyGrid label={h.why.label} title={h.why.title} items={h.why.items} />
       <NetworkWheel network={h.network} />
       <UpcomingEvents events={events} />
       <ContactSection c={c} locale={lang} head={{ label: "Contact VIVUM", title: "What’s your next step?", lede: "Choose an area and tell us what you need." }} />

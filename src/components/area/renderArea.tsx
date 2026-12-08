@@ -14,6 +14,7 @@ import { reviewMode } from "@/lib/site";
 import type { DivisionId } from "@/content/en/common";
 import { AreaDetail } from "./AreaDetail";
 import { LandingSections } from "./LandingSections";
+import { PartnerFeature } from "./PartnerFeature";
 import { landingContent } from "@/content/en/landing";
 import { ContactSection } from "@/components/forms/ContactSection";
 
@@ -90,13 +91,7 @@ export function AreaRoute({ lang, id, enquiryCategory }: { lang: string; id: Div
     )}>
       {id === "wellbeing" && <AyurvedaIntroduction />}
       {id === "education" && <EducationProgrammes />}
-      {partner && (
-        <section id={id === "education" ? "academic-partner" : undefined} aria-labelledby={partner.id} className="container-page scroll-mt-24 py-12 text-navy md:py-16">
-          <h2 id={partner.id} className="display-m">{partner.name}</h2>
-          <p className="mt-4 max-w-2xl leading-relaxed">{partner.summary} {partner.vivumRole} {partner.partnerRole}</p>
-          {partner.website && <a href={partner.website} className="link-u mt-5 inline-block font-medium">Visit {partner.name} website</a>}
-        </section>
-      )}
+      {partner && <PartnerFeature partner={partner} id={id === "education" ? "academic-partner" : undefined} />}
       <LandingSections content={landingContent[id]} workforce={id === "workforce"} />
       <ContactSection
         c={c}

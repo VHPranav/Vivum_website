@@ -13,20 +13,44 @@ export type Partner = {
   website?: string;
   logo?: string;
   photo?: string;
+  /** Optional detail for the featured section on the division page. Sourced from the partner pack; indicative only. */
+  profile?: {
+    eyebrow: string;
+    facts: { k: string; v: string; sub?: string }[];
+    stepsLabel: string;
+    steps: { name: string; time?: string }[];
+    note: string;
+  };
 };
 
 export const outRiftMediaPartner: Partner = {
   id: "outrift-media",
-  name: "OutRift Media",
+  name: "Outrift Media",
   area: "consulting",
   type: "Technology",
   location: "UAE",
   role: "Technology delivery",
-  summary: "OutRift Media is VIVUM’s technology delivery partner.",
+  summary: "Outrift Media is VIVUM’s technology delivery partner.",
   vivumRole: "VIVUM helps clients define business requirements and oversee implementation.",
-  partnerRole: "OutRift develops and implements the agreed digital solutions.",
+  partnerRole: "Outrift develops and implements the agreed digital solutions.",
   website: "https://www.outriftmedia.com/about",
   logo: "/images/partners/outrift-logo.png",
+  profile: {
+    eyebrow: "Technology delivery partner",
+    facts: [
+      { k: "Role", v: "Builds and implements the agreed solution" },
+      { k: "Based in", v: "UAE" },
+      { k: "VIVUM’s part", v: "Assessment, requirements and oversight" },
+      { k: "Scope", v: "Agreed per project", sub: "Integrations and technical handover where scoped" },
+    ],
+    stepsLabel: "How a digital project runs",
+    steps: [
+      { name: "Business assessment and design", time: "VIVUM" },
+      { name: "Technology delivery", time: "Outrift Media" },
+      { name: "Governance and performance", time: "VIVUM" },
+    ],
+    note: "VIVUM assesses the business and sets priorities, Outrift Media builds and implements the agreed solution, and where agreed VIVUM oversees implementation and reviews performance against agreed measures.",
+  },
 };
 
 export const partnersPage = {
@@ -59,6 +83,24 @@ export const partnersPage = {
       partnerRole: "The university manages formal applications and makes admission decisions.",
       website: "https://unimediteran.net/?lang=en",
       logo: "/images/partners/unimediteran-logo-full.png",
+      profile: {
+        eyebrow: "Academic partner",
+        facts: [
+          { k: "Programme", v: "Tourism and Hospitality Management", sub: "Undergraduate, three years, 180 ECTS" },
+          { k: "Based in", v: "Podgorica, Montenegro" },
+          { k: "Tuition", v: "€1,500–1,650 a year", sub: "Depends on the payment plan. From the university’s website, pending approval" },
+          { k: "Admission", v: "Decided by the university" },
+        ],
+        stepsLabel: "How an application runs",
+        steps: [
+          { name: "Share your study interests", time: "You" },
+          { name: "Discuss suitable options", time: "VIVUM and you" },
+          { name: "Prepare your documents", time: "VIVUM and you" },
+          { name: "Apply through the university", time: "You" },
+          { name: "Review and admission decision", time: "University" },
+        ],
+        note: "Admission and academic decisions remain with the university. VIVUM does not guarantee admission, visas or residence permits.",
+      },
     },
     {
       id: "kinster",
@@ -72,6 +114,27 @@ export const partnersPage = {
       partnerRole: "Kinster contracts directly with employers and delivers the recruitment services agreed with them.",
       website: "https://kinster.ae/",
       logo: "/images/partners/kinster-logo.svg",
+      profile: {
+        eyebrow: "Recruitment partner",
+        facts: [
+          { k: "Licensed recruiter", v: "Ministry of External Affairs, Government of India", sub: "RA No. B-1928/KER/PER/100/5/10371/2023" },
+          { k: "Contract", v: "Directly with the employer, for the services agreed" },
+          { k: "Indicative timeline", v: "About 90–120 days from signed agreement to arrival" },
+          { k: "VIVUM’s part", v: "Introduction and business communication" },
+        ],
+        stepsLabel: "From agreement to arrival",
+        steps: [
+          { name: "Service agreement", time: "About 1 day" },
+          { name: "Job order", time: "About 1 day" },
+          { name: "Sourcing", time: "14–21 days" },
+          { name: "Screening", time: "7–10 days" },
+          { name: "Shortlist", time: "About 7 days" },
+          { name: "Employer interviews and offer", time: "Varies" },
+          { name: "Permits", time: "About 30 days" },
+          { name: "Travel and arrival", time: "14–20 days" },
+        ],
+        note: "Timings are indicative and depend on the employer, the authorities and the role. Fees are agreed in Kinster’s service agreement. Visas and permit outcomes are not guaranteed.",
+      },
     },
     outRiftMediaPartner,
   ] satisfies Partner[],

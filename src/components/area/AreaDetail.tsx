@@ -32,13 +32,13 @@ export function AreaDetail({ page, others, locale, otherLabel, afterHero, childr
   );
 }
 
-function Facts({ facts, className = "" }: { facts: AreaPage["facts"]; className?: string }) {
+function Facts({ facts, className = "", spread = false }: { facts: AreaPage["facts"]; className?: string; spread?: boolean }) {
   return (
-    <dl className={`grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-3 lg:grid-cols-6 ${className}`}>
+    <dl className={spread ? `grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-3 md:flex md:justify-between md:gap-x-8 ${className}` : `grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-3 lg:grid-cols-6 ${className}`}>
       {facts.map((f) => (
         <div key={f.k} data-fact>
-          <dt className="text-[0.675rem] font-bold tracking-[0.02em] text-navy uppercase">{f.k}</dt>
-          <dd className="mt-1 text-[0.675rem] font-medium text-navy/70">{f.v}</dd>
+          <dt className="text-[0.675rem] font-medium tracking-[0.02em] text-navy uppercase">{f.k}</dt>
+          <dd className="mt-1 text-[0.675rem] font-bold text-navy">{f.v}</dd>
         </div>
       ))}
     </dl>
@@ -61,25 +61,46 @@ function AreaHero({ page, image }: { page: AreaPage; image: string }) {
         <Image src={image} alt="" fill preload sizes="100vw" quality={90} className="object-cover" />
         <Clouds progressRef={progress} className="absolute inset-0 [&[data-fallback]]:hidden" />
       </div>
-      <div className="relative flex min-h-[calc(100svh-4.5rem)] flex-col justify-end px-5 pb-[8svh] md:px-6">
+      <div className="relative flex min-h-[calc(100svh-4.5rem)] flex-col justify-end gap-12 px-5 pt-8 pb-6 md:px-6 md:pt-6">
         {/* soft cloud bank behind the copy so it reads over any photo */}
         <div aria-hidden className="pointer-events-none absolute bottom-[-10%] left-[-15%] h-[85%] w-[80%] rounded-[50%] bg-[radial-gradient(closest-side,rgba(255,255,255,0.97),rgba(255,255,255,0.85)_50%,rgba(255,255,255,0)_100%)] blur-2xl" />
         <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[22%] bg-gradient-to-t from-white/95 to-white/0" />
-        <h1 id="area-title" className="relative max-w-full text-[clamp(2.25rem,1rem+5vw,6.5rem)] leading-[1.05] font-medium tracking-[-0.02em] text-navy md:max-w-[60vw] md:leading-[0.95]">
-          <SplitLines as="span" on="load" delay={0.1} className="block">
-            {page.title[0]}
-          </SplitLines>
-          <SplitLines as="span" on="load" delay={0.2} className="block">
-            {page.title[1]}
-          </SplitLines>
-        </h1>
-        <SplitLines as="p" on="load" delay={0.4} stagger={0.04} className="relative mt-[6svh] max-w-[28rem] text-[1.125rem] leading-[1.25] font-medium text-navy">
-          {page.lede}
-        </SplitLines>
-        <Facts facts={page.facts} className="relative mt-[5svh]" />
-        <EnquiryAnchor className="relative mt-6 inline-flex min-h-12 items-center self-start bg-navy px-6 py-3 text-sm font-medium text-white">
-          {page.cta.label}
-        </EnquiryAnchor>
+        {/* Oversized two-line title centred on the viewport (horizontally and vertically), set tight like the Tresmares solution pages.
+            The size fits the longest line so nothing overflows. */}
+        <div className="relative flex min-h-[9rem] flex-1 items-center justify-center md:pointer-events-none md:absolute md:inset-x-6 md:-top-[4.5rem] md:bottom-0 md:z-[1] md:grid md:min-h-0 md:place-items-center">
+          {/* Soft cloud banks behind the title so it stays readable over any photo. */}
+          <div aria-hidden className="pointer-events-none absolute top-1/2 left-1/2 h-[150%] w-[115%] max-w-none -translate-x-1/2 -translate-y-1/2">
+            <div className="absolute top-[18%] left-[12%] h-[62%] w-[52%] rounded-[50%] bg-[radial-gradient(closest-side,rgba(255,255,255,0.9),rgba(255,255,255,0.55)_55%,rgba(255,255,255,0)_100%)] blur-2xl" />
+            <div className="absolute top-[8%] right-[10%] h-[58%] w-[48%] rounded-[50%] bg-[radial-gradient(closest-side,rgba(255,255,255,0.85),rgba(255,255,255,0.5)_55%,rgba(255,255,255,0)_100%)] blur-2xl" />
+            <div className="absolute bottom-[6%] left-[28%] h-[56%] w-[56%] rounded-[50%] bg-[radial-gradient(closest-side,rgba(255,255,255,0.9),rgba(255,255,255,0.55)_55%,rgba(255,255,255,0)_100%)] blur-2xl" />
+            <div className="absolute top-[30%] left-[30%] h-[44%] w-[42%] rounded-[50%] bg-[radial-gradient(closest-side,rgba(255,255,255,0.8),rgba(255,255,255,0)_100%)] blur-xl" />
+          </div>
+          <h1
+            id="area-title"
+            style={{ "--title-size": `${Math.min(8.5, 70 / (0.52 * Math.max(page.title[0].length, page.title[1].length))).toFixed(2)}vw` } as React.CSSProperties}
+            className="relative z-[1] mx-auto max-w-full text-center text-[clamp(2.75rem,1rem+8vw,4.5rem)] leading-[1.02] font-normal tracking-[-0.04em] text-navy md:text-[length:var(--title-size)] md:leading-[0.76]"
+          >
+            <SplitLines as="span" on="load" delay={0.1} className="block">
+              {page.title[0]}
+            </SplitLines>
+            <SplitLines as="span" on="load" delay={0.2} className="block">
+              {page.title[1]}
+            </SplitLines>
+          </h1>
+        </div>
+        <div className="relative">
+          {/* Narrow lede column bottom-left with the enquiry button opposite, then the facts spread
+              across the full width. Keeping the button out of the left stack leaves the centred title clear. */}
+          <div className="flex flex-col items-start gap-6 md:flex-row md:items-end md:justify-between">
+            <SplitLines as="p" on="load" delay={0.4} stagger={0.04} className={`${page.lede.length > 140 ? "max-w-[22rem]" : "max-w-[17rem]"} text-[1.125rem] leading-[1.25] font-medium tracking-[-0.02em] text-navy`}>
+              {page.lede}
+            </SplitLines>
+            <EnquiryAnchor className="inline-flex min-h-12 items-center bg-navy px-6 py-3 text-sm font-medium text-white md:mr-16">
+              {page.cta.label}
+            </EnquiryAnchor>
+          </div>
+          <Facts facts={page.facts} spread className="mt-9 md:pr-16" />
+        </div>
       </div>
     </section>
   );

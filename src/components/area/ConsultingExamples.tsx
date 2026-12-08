@@ -1,56 +1,53 @@
-"use client";
-
-import { useState } from "react";
 import { consultingExamples } from "@/content/en/consulting-examples";
 import { Arrow } from "@/components/ui/Kit";
 
+const cap = "text-[0.675rem] font-medium tracking-[0.02em] uppercase";
+
 export function ConsultingExamples() {
-  const [expanded, setExpanded] = useState<boolean[]>([]);
-
-  function toggleExample(index: number) {
-    const paired = window.matchMedia("(min-width: 48rem)").matches;
-    const companion = index % 2 === 0 ? index + 1 : index - 1;
-    setExpanded((previous) => consultingExamples.map((_, position) => (
-      position === index || (paired && position === companion)
-        ? !previous[index]
-        : Boolean(previous[position])
-    )));
-  }
-
   return (
     <section id="in-practice" aria-labelledby="in-practice-title" className="scroll-mt-24">
-      <h3 id="in-practice-title" className="text-2xl font-medium tracking-tight sm:text-3xl">In practice</h3>
-      <p className="mt-2 text-sm leading-relaxed">Illustrative examples of what a VIVUM engagement could deliver and how to measure the result.</p>
-      <div className="mt-6 grid gap-3 md:grid-cols-2 lg:grid-cols-3 lg:gap-4">
-        {consultingExamples.map((example, index) => {
-          const featured = index === 0 || index === 3 || index === 4;
-          return (
-            <details key={example.title} open={Boolean(expanded[index])} className={`group min-w-0 rounded-2xl border border-navy/15 transition-colors hover:border-navy/40 ${featured ? "bg-mist lg:col-span-2" : "bg-cream/55"}`}>
-              <summary onClick={(event) => {
-                event.preventDefault();
-                toggleExample(index);
-              }} className="flex min-h-28 cursor-pointer list-none items-start justify-between gap-4 rounded-2xl p-5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy sm:p-6 lg:min-h-36 [&::-webkit-details-marker]:hidden">
-                <span className="flex min-h-full flex-col justify-between gap-3">
-                  <span className="block text-xs font-medium">{example.context}</span>
-                  <span className={`block max-w-[30ch] font-medium leading-tight tracking-tight ${featured ? "text-xl lg:text-2xl" : "text-lg lg:text-xl"}`}>{example.title}</span>
-                </span>
-                <span aria-hidden="true" className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-navy/20 bg-white/65 text-lg leading-none motion-safe:transition-transform group-open:rotate-45">+</span>
+      <div className="grid gap-6 lg:grid-cols-12 lg:gap-x-10">
+        <div className="lg:col-span-6">
+          <p className="label flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full bg-green" aria-hidden />Examples</p>
+          <h3 id="in-practice-title" className="mt-6 text-[clamp(2.5rem,1rem+5vw,5.5rem)] leading-[0.95] font-normal tracking-[-0.045em]">In practice</h3>
+        </div>
+        <p className="max-w-[26rem] self-end text-[1.0625rem] leading-relaxed text-navy/80 lg:col-span-4 lg:col-start-9">Illustrative examples of what a VIVUM engagement could deliver and how to measure the result.</p>
+      </div>
+      <ol className="mt-12 border-t border-navy md:mt-16">
+        {consultingExamples.map((example, index) => (
+          <li key={example.title} className="border-b border-line">
+            <details className="group">
+              <summary className="grid min-h-20 cursor-pointer list-none grid-cols-[2rem_minmax(0,1fr)_auto] items-baseline gap-x-4 py-6 transition-colors hover:text-azure focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy md:grid-cols-[3rem_14rem_minmax(0,1fr)_auto] md:gap-x-10 [&::-webkit-details-marker]:hidden">
+                <span className="text-[0.675rem] font-medium text-navy/50 tabular-nums">{String(index + 1).padStart(2, "0")}</span>
+                <span className={`${cap} col-start-2 row-start-1 md:col-start-2`}>{example.context}</span>
+                <span className="col-span-2 col-start-2 row-start-2 mt-3 text-[1.375rem] leading-tight font-normal tracking-[-0.02em] md:col-span-1 md:col-start-3 md:row-start-1 md:mt-0 md:text-[1.75rem]">{example.title}</span>
+                <span aria-hidden="true" className="col-start-3 row-start-1 flex size-6 items-center justify-center self-center border border-navy/30 text-base leading-none motion-safe:transition-transform group-open:rotate-45 md:col-start-4">+</span>
               </summary>
-              <div className="border-t border-navy/15 p-5 text-sm leading-relaxed sm:p-6">
-                <dl className="grid gap-3">
-                  <div><dt className="font-semibold">Business problem</dt><dd>{example.problem}</dd></div>
-                  <div><dt className="font-semibold">Proposed improvement</dt><dd>{example.improvement}</dd></div>
-                  <div><dt className="font-semibold">VIVUM and technology partner roles</dt><dd>{example.delivery}</dd></div>
-                  <div><dt className="font-semibold">What to measure</dt><dd>{example.measures}</dd></div>
-                </dl>
-                <a href={`?interest=${example.category}#enquiry`} className="link-u mt-4 inline-flex min-h-11 items-center gap-2 font-medium">
-                  Discuss your business needs <Arrow className="h-4 w-4 shrink-0" />
-                </a>
+              <div className="grid gap-8 pb-10 md:grid-cols-[3rem_14rem_minmax(0,1fr)] md:gap-x-10">
+                <div className="hidden md:col-span-2 md:block" aria-hidden />
+                <div>
+                  <dl className="border-t border-navy">
+                    {[
+                      ["Business problem", example.problem],
+                      ["Proposed improvement", example.improvement],
+                      ["VIVUM and partner roles", example.delivery],
+                      ["What to measure", example.measures],
+                    ].map(([k, v]) => (
+                      <div key={k} className="grid gap-1.5 border-b border-line py-4 md:grid-cols-[10rem_minmax(0,1fr)] md:gap-6">
+                        <dt className={cap}>{k}</dt>
+                        <dd className="text-[0.9375rem] leading-relaxed text-navy/85">{v}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                  <a href={`?interest=${example.category}#enquiry`} className="link-u group mt-6 inline-flex min-h-11 items-center gap-3 text-sm font-medium">
+                    Discuss your business needs <Arrow className="h-4 w-4 shrink-0" />
+                  </a>
+                </div>
               </div>
             </details>
-          );
-        })}
-      </div>
+          </li>
+        ))}
+      </ol>
     </section>
   );
 }

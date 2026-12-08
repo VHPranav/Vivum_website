@@ -72,15 +72,6 @@ export const areaPages = {
       text: "We start with how your company really works today, then agree outcome, duration and fee before any work begins.",
       images: ["/images/vivum-consulting.webp", "/images/wheel-04.webp", "/images/wheel-05.webp", "/images/wheel-07.webp"],
     },
-    table: {
-      heading: ["Service", "Overview"],
-      intro: "Five service areas, one consistent way of working. Each can be contracted on its own; most clients start with a short, well-defined engagement.",
-      columns: ["Service area", "Typical duration", "", "Commercial basis"],
-      groups: consulting.services.categories.map((c) => ({
-        name: c.name,
-        rows: c.duration.split(" · ").map((d, i) => [d, "", i === 0 ? c.pricingBasis : ""]),
-      })),
-    },
     cta: { label: "Discuss your business needs", href: "#enquiry" },
     approval: "service descriptions and commercial basis (from Sandra’s documents)",
   },

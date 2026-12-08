@@ -8,86 +8,99 @@ export function EducationProgrammes() {
   const programmes = reviewMode ? studyProgrammes : [];
 
   return (
-    <section id="programmes" aria-labelledby="programmes-title" className="scroll-mt-24 text-navy">
-      <div className="relative lg:motion-safe:grid">
-        <div aria-hidden className="relative h-[clamp(15rem,52vw,28rem)] bg-navy-deep lg:motion-safe:sticky lg:motion-safe:top-0 lg:motion-safe:col-start-1 lg:motion-safe:row-start-1 lg:motion-safe:h-svh lg:motion-safe:self-start">
-          <Image src="/images/education-courtyard.webp" alt="" fill sizes="100vw" className="object-cover object-[45%_center]" />
-          <div className="absolute inset-0 hidden bg-gradient-to-l from-navy-ink/65 via-navy-ink/10 to-transparent lg:motion-safe:block" />
-        </div>
-
-        <div className="relative lg:motion-safe:col-start-1 lg:motion-safe:row-start-1">
-          <div className="container-page -mt-8 pb-8 lg:motion-safe:mt-0 lg:motion-safe:pb-0">
-            <div className="space-y-4 lg:motion-safe:ml-auto lg:motion-safe:max-w-[34rem] lg:motion-safe:space-y-0">
-              <div className="lg:motion-safe:flex lg:motion-safe:min-h-svh lg:motion-safe:items-center lg:motion-safe:py-20">
-                <header className="w-full rounded-2xl bg-navy-deep p-6 text-white shadow-xl shadow-navy-ink/15 sm:p-9 lg:p-10">
-                  <h2 id="programmes-title" className="display-m max-w-[13ch]">Study programmes</h2>
-                  <p className="mt-4 max-w-sm leading-relaxed text-white/90">Get guidance on study options in Montenegro and preparing your application.</p>
-                  <a href="#enquiry" className="mt-6 inline-flex min-h-11 max-w-full items-center gap-3 rounded-full bg-white px-4 py-2 text-sm font-medium text-navy transition-colors hover:bg-cream focus-visible:outline-white sm:px-5">
-                    Enquire about study programmes <Arrow className="h-4 w-4 shrink-0" />
-                  </a>
-                  {programmes.length === 0 && (
-                    <p className="mt-6 border-t border-white/25 pt-4 text-sm leading-relaxed text-white/85">Programme listings are pending confirmation. You can already share your study interests and preferred intake.</p>
-                  )}
-                </header>
-              </div>
-
-              {reviewMode && (
-                <>
-                  <div className="lg:motion-safe:flex lg:motion-safe:min-h-[65svh] lg:motion-safe:items-center lg:motion-safe:py-12">
-                    <section id="india-partner" aria-labelledby="india-partner-title" className="w-full scroll-mt-24 overflow-hidden rounded-2xl border border-navy/10 bg-cream shadow-xl shadow-navy-ink/15">
-                      <div className="p-6 sm:p-9 lg:p-10">
-                        <p className="label">Education partner for India</p>
-                        <h3 id="india-partner-title" className="mt-3 text-2xl leading-tight font-medium tracking-tight sm:text-3xl">ZT Group International</h3>
-                        <p className="mt-4 max-w-sm text-sm leading-relaxed sm:text-base">Prospective students in India can ask about studying in Montenegro and the application support available.</p>
-                      </div>
-                      <a href="#enquiry" className="flex min-h-12 items-center justify-between gap-3 border-t border-navy/15 px-6 py-4 text-sm font-medium transition-colors hover:bg-white/65 sm:px-9 lg:px-10">
-                        Ask about studying in Montenegro <Arrow className="h-4 w-4 shrink-0" />
-                      </a>
-                    </section>
-                  </div>
-                </>
-              )}
-            </div>
-          </div>
-        </div>
+    <section id="programmes" aria-labelledby="programmes-title" className="scroll-mt-24 bg-white text-navy">
+      <div aria-hidden className="relative h-[clamp(16rem,52svh,34rem)] w-full overflow-hidden bg-navy-deep">
+        <Image src="/images/education-courtyard.webp" alt="" fill sizes="100vw" quality={90} className="object-cover object-[45%_55%]" />
       </div>
 
-      <div className="container-page pb-12 md:pb-16 lg:pt-8">
-        {programmes.length > 0 && (
-          <ul className="mt-8 grid gap-6 lg:grid-cols-2">
-            {programmes.map((programme) => (
-              <li key={`${programme.institution}:${programme.name}:${programme.level}`} className="rounded-xl bg-[#f1f0ec] p-6 md:p-8">
-                <p className="label">{[programme.institution, programme.location, programme.faculty].filter(Boolean).join(" · ")}</p>
-                <h3 className="mt-3 text-2xl font-medium">{programme.name}</h3>
-                <p className="mt-3 max-w-prose leading-relaxed">{programme.overview}</p>
-                <dl className="mt-6 grid gap-4 sm:grid-cols-2">
-                  {Object.entries({
-                    Qualification: programme.qualification,
-                    Level: programme.level,
-                    Duration: programme.duration,
-                    ECTS: programme.ects,
-                    "Language of instruction": programme.language,
-                    Tuition: programme.tuition,
-                    Intake: programme.intake,
-                    "Application deadline": programme.deadline,
-                    "Admission requirements": programme.admissionRequirements,
-                    "Required documents": programme.documents,
-                    "Application process": programme.applicationProcess,
-                  }).filter(([, value]) => value !== undefined).map(([label, value]) => (
-                    <div key={label}>
-                      <dt className="font-medium">{label}</dt>
-                      <dd className="mt-1">{value}</dd>
-                    </div>
-                  ))}
-                </dl>
-                <EnquiryAnchor className="mt-6 inline-flex min-h-11 max-w-full items-center gap-3 rounded-full bg-navy px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-navy-deep sm:px-5">
-                  {programme.enquiryLabel} <Arrow className="h-4 w-4 shrink-0" />
-                </EnquiryAnchor>
-                {programme.universityContact && <a href={programme.universityContact.href} className="link-u mt-6 inline-block">{programme.universityContact.label}</a>}
-              </li>
-            ))}
-          </ul>
+      <div className="container-page py-16 md:py-24">
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-x-10">
+          <div className="lg:col-span-7">
+            <p className="label flex items-center gap-2">
+              <span className="h-1.5 w-1.5 rounded-full bg-green" aria-hidden />
+              Study programmes
+            </p>
+            <h2 id="programmes-title" className="mt-6 text-[clamp(2.75rem,1rem+6vw,7rem)] leading-[0.92] font-normal tracking-[-0.045em]">
+              Study in<br />Montenegro
+            </h2>
+          </div>
+          <div className="flex flex-col justify-end gap-6 lg:col-span-4 lg:col-start-9">
+            <p className="max-w-[24rem] text-[1.375rem] leading-[1.25] font-medium tracking-[-0.015em]">Get guidance on study options in Montenegro and preparing your application.</p>
+          </div>
+        </div>
+
+        {programmes.length === 0 && (
+          <p className="mt-14 border-t border-navy pt-6 text-sm leading-relaxed text-navy/75">Programme listings are pending confirmation. You can already share your study interests and preferred intake.</p>
         )}
+
+        {programmes.length > 0 && (
+          <ol className="mt-16 border-t border-navy md:mt-24">
+            {programmes.map((programme, i) => {
+              const facts = Object.entries({
+                Level: programme.level,
+                Duration: programme.duration,
+                ECTS: programme.ects,
+                "Language of instruction": programme.language,
+                Intake: programme.intake,
+                "Application deadline": programme.deadline,
+              }).filter(([, value]) => value !== undefined);
+              const details = Object.entries({
+                Tuition: programme.tuition,
+                "Admission requirements": programme.admissionRequirements,
+                "Required documents": programme.documents,
+                "Application process": programme.applicationProcess,
+              }).filter(([, value]) => value !== undefined);
+              return (
+                <li key={`${programme.institution}:${programme.name}:${programme.level}`} className="grid gap-10 border-b border-line py-12 lg:grid-cols-12 lg:gap-x-10 lg:py-16">
+                  <div className="lg:col-span-5">
+                    <p className="text-[0.675rem] font-medium tracking-[0.02em] uppercase"><span className="text-navy/50 tabular-nums">{String(i + 1).padStart(2, "0")}</span><span className="mx-3 text-navy/30">/</span>{[programme.institution, programme.location, programme.faculty].filter(Boolean).join(" · ")}</p>
+                    <h3 className="mt-6 text-[clamp(2rem,1rem+2.6vw,3.75rem)] leading-[0.98] font-normal tracking-[-0.04em]">{programme.name}</h3>
+                    <p className="mt-6 max-w-[30rem] text-[1.0625rem] leading-relaxed text-navy/80">{programme.overview}</p>
+                    <div className="mt-8 flex flex-col items-start gap-3 text-sm font-medium">
+                      <EnquiryAnchor className="link-u group inline-flex items-center gap-3">
+                        {programme.enquiryLabel}
+                        <Arrow />
+                      </EnquiryAnchor>
+                      {programme.universityContact && <a href={programme.universityContact.href} className="link-u text-navy/75">{programme.universityContact.label}</a>}
+                    </div>
+                  </div>
+                  <div className="lg:col-span-6 lg:col-start-7">
+                    <dl className="grid grid-cols-2 border-t border-navy">
+                      {facts.map(([label, value], k) => (
+                        <div key={label} className={`border-b border-line py-5 ${k % 2 === 1 ? "border-l pl-6" : "pr-6"}`}>
+                          <dt className="text-[0.675rem] font-medium tracking-[0.02em] uppercase">{label}</dt>
+                          <dd className="mt-2 text-[0.9375rem] leading-snug font-bold">{value}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                    <dl>
+                      {details.map(([label, value]) => (
+                        <div key={label} className="grid gap-2 border-b border-line py-5 md:grid-cols-[9.5rem_minmax(0,1fr)] md:gap-6">
+                          <dt className="text-[0.675rem] font-medium tracking-[0.02em] uppercase">{label}</dt>
+                          <dd className="text-[0.875rem] leading-relaxed text-navy/80">{value}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </div>
+                </li>
+              );
+            })}
+            {reviewMode && (
+              <li id="india-partner" className="grid scroll-mt-24 gap-6 py-12 lg:grid-cols-12 lg:gap-x-10 lg:py-14">
+                <div className="lg:col-span-5">
+                  <p className="text-[0.675rem] font-medium tracking-[0.02em] uppercase"><span className="text-navy/50 tabular-nums">{String(programmes.length + 1).padStart(2, "0")}</span><span className="mx-3 text-navy/30">/</span>Education partner for India</p>
+                  <h3 id="india-partner-title" className="mt-6 text-[clamp(1.75rem,1rem+1.8vw,2.75rem)] leading-[1] font-normal tracking-[-0.035em]">ZT Group International</h3>
+                </div>
+                <div className="flex flex-col gap-6 lg:col-span-6 lg:col-start-7">
+                  <p className="max-w-[30rem] text-[1.0625rem] leading-relaxed text-navy/80">Prospective students in India can ask about studying in Montenegro and the application support available.</p>
+                </div>
+              </li>
+            )}
+          </ol>
+        )}
+      </div>
+
+      <div className="container-page pb-12 md:pb-16">
         <section id="student-life" aria-labelledby="student-life-title" className="mt-5 scroll-mt-24 rounded-2xl bg-mist p-6 sm:p-8 lg:p-10">
           <h3 id="student-life-title" className="text-2xl font-medium tracking-tight sm:text-3xl">Studying and living in Montenegro</h3>
           <dl className="mt-6 grid gap-5 md:grid-cols-3">

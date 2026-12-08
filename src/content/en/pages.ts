@@ -87,11 +87,17 @@ export const pages = {
 export const legalPages = {
   privacy: {
     title: "Privacy notice",
-    body: "This notice explains how VIVUM Group uses information submitted through its website.",
+    body: "This notice explains how VIVUM Group uses information submitted through its website. It is a draft for legal review and approval before launch.",
     sections: [
-      { title: "Information you send us", body: "Depending on the form, we ask for your contact details, preferred service and information needed to understand your enquiry. Please leave out medical history, identity documents and document numbers." },
-      { title: "How we handle enquiries", body: "When enquiry delivery is enabled, the site stores your submission, a reference and the time you confirmed the notice. Your enquiry is routed to the team responsible for responding. Hosting, storage and email providers help us run this process." },
-      { title: "Questions about your information", body: "Use the Contact page to ask about information you submitted, request a correction or ask for deletion. Include your enquiry reference if you have it." },
+      { title: "Who we are", body: "VIVUM Group d.o.o., Podgorica, Montenegro, is responsible for the information you send through this website. Questions about this notice can be sent through the Contact page." },
+      { title: "Information you send us", body: "Depending on the form, we ask for your name, email address, phone number, country, preferred service and the details needed to understand your enquiry. Please leave out medical history, identity documents and document numbers." },
+      { title: "Why we use it", body: "We use your details to reply to your enquiry, route it to the right team, discuss the service you asked about and keep a record of the conversation. We rely on your consent, which you give by ticking the box on the form, and on our legitimate interest in running the service." },
+      { title: "How we handle enquiries", body: "When enquiry delivery is enabled, the site stores your submission, a reference and the time you confirmed this notice. Your enquiry goes to the team responsible for responding. Hosting, storage and email providers process it on our behalf." },
+      { title: "Partners", body: "If you ask about studying or hiring, we may share your enquiry with the relevant partner, such as University Mediteran or Kinster, only so that they can respond to you. They handle it under their own notices." },
+      { title: "How long we keep it", body: "Retention periods are to be confirmed by VIVUM before launch. Enquiries are kept only as long as needed to respond and follow up, unless the law requires longer." },
+      { title: "Your rights", body: "You can ask to see the information we hold about you, correct it, delete it, restrict its use, object to it or withdraw your consent at any time. You can also complain to the data protection authority in Montenegro or in your own country." },
+      { title: "International transfers", body: "Our providers may process information outside Montenegro. Where they do, we ask for appropriate safeguards." },
+      { title: "Contact", body: "Use the Contact page to ask about information you submitted, request a correction or ask for deletion. Include your enquiry reference if you have it." },
     ],
   },
   terms: {
@@ -105,10 +111,14 @@ export const legalPages = {
   },
   cookies: {
     title: "Cookies and analytics",
-    body: "The website can use browser storage to remember your analytics preference.",
+    body: "This notice explains what the website stores in your browser. It is a draft for legal review and approval before launch.",
     sections: [
-      { title: "Optional analytics", body: "Where analytics is enabled, the website asks whether you want to allow it. If you allow it, analytics can measure page visits, completed enquiries and clicks to WhatsApp. Your enquiry details are kept separate from analytics." },
-      { title: "Changing your choice", body: "When analytics is enabled, use Analytics preferences at the bottom of the website to change your choice. You can also clear saved site preferences and cookies from your browser settings." },
+      { title: "What are cookies", body: "Cookies and similar browser storage are small files a website saves on your device so it can remember choices or measure how it is used." },
+      { title: "Essential storage", body: "The website keeps only what it needs to work, such as remembering your language and your cookie choice. This does not need your consent and is not used for advertising." },
+      { title: "Optional analytics", body: "Analytics stays off until you allow it. If you allow it, the website can measure page visits, completed enquiries and clicks to WhatsApp so we can improve the site. Your enquiry details are kept separate from analytics." },
+      { title: "No advertising cookies", body: "The website does not use cookies to show you advertising or to follow you across other websites." },
+      { title: "Changing your choice", body: "Use Analytics preferences at the bottom of the website to change your choice at any time. You can also clear saved site preferences and cookies from your browser settings." },
+      { title: "Contact", body: "Questions about cookies can be sent through the Contact page." },
     ],
   },
 };

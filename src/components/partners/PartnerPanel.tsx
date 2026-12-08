@@ -19,10 +19,6 @@ type Props = {
   onDismiss: () => void;
 };
 
-const action = "group inline-flex min-h-12 min-w-0 items-center justify-between gap-3 rounded-full px-5 py-2.5 text-left text-sm leading-snug font-medium transition-colors duration-300 focus-visible:rounded-full focus-visible:outline-ink motion-reduce:transition-none";
-const primary = "bg-ink text-white hover:bg-navy-ink active:bg-navy-deep";
-const secondary = "border border-ink/25 text-ink hover:border-ink hover:bg-paper active:bg-ink/10";
-
 export function PartnerPanel({ partner, opener, areaName, copy, locale, onDismiss }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
   const close = useRef<HTMLButtonElement>(null);
@@ -30,7 +26,6 @@ export function PartnerPanel({ partner, opener, areaName, copy, locale, onDismis
   const lenis = useLenis();
   const reducedMotion = useReducedMotion();
   const isPresent = useIsPresent();
-  const initials = partner.name.split(/\s+/).slice(0, 2).map((word) => word[0]).join("");
 
   useLayoutEffect(() => {
     const element = dialog.current!;
@@ -79,79 +74,80 @@ export function PartnerPanel({ partner, opener, areaName, copy, locale, onDismis
           close.current?.focus();
         }
       }}
-      className="fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-none w-full max-w-none overflow-hidden bg-white text-ink shadow-2xl shadow-ink/20 md:inset-y-5 md:my-auto md:h-fit md:max-h-[calc(100dvh-2.5rem)] md:w-[min(51rem,calc(100%-3rem))] md:rounded-l-2xl"
+      className="fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-none w-full max-w-none overflow-hidden bg-white p-0 text-ink md:w-[80vw]"
     >
-      <div className="grid h-full min-h-0 grid-rows-[auto_minmax(0,1fr)_auto] md:max-h-[calc(100dvh-2.5rem)]">
-        <header className="flex items-center justify-between gap-4 border-b border-line bg-white px-5 pt-[max(0.625rem,env(safe-area-inset-top))] pb-2.5 sm:px-8 md:px-10">
-          <span className="label">{copy.title[1]}</span>
-          <button
-            ref={close}
-            type="button"
-            onClick={onDismiss}
-            className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-navy/30 px-4 text-sm font-medium text-navy transition-colors hover:border-navy hover:bg-navy hover:text-white active:bg-navy-deep motion-reduce:transition-none"
-          >
-            {copy.close}
-            <svg aria-hidden="true" viewBox="0 0 16 16" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.5">
-              <path d="m4 4 8 8m0-8-8 8" />
-            </svg>
-          </button>
-        </header>
+      <button
+        ref={close}
+        type="button"
+        aria-label={copy.close}
+        onClick={onDismiss}
+        className="fixed top-6 right-6 z-10 grid size-[30px] cursor-pointer place-items-center border border-[#e5e5e5] bg-white text-ink transition-colors duration-[400ms] ease-[var(--ease-calm)] hover:bg-ink hover:text-white motion-reduce:transition-none"
+      >
+        <svg aria-hidden="true" viewBox="0 0 10 10" className="size-[10px]" fill="none" stroke="currentColor" strokeWidth="1.2">
+          <path d="m1 1 8 8m0-8-8 8" />
+        </svg>
+      </button>
 
-        <div role="region" aria-labelledby="partner-name" tabIndex={0} className="min-h-0 overflow-y-auto overscroll-contain focus-visible:outline-ink focus-visible:-outline-offset-2">
-          <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-3 border-b border-line px-5 py-6 sm:gap-x-7 sm:px-8 sm:py-9 md:px-10 md:py-10">
-            <div className="min-w-0">
-              <h2 id="partner-name" className="display-m wrap-anywhere">{partner.name}</h2>
-            </div>
-            <div aria-hidden="true" className="relative row-span-2 grid size-16 place-items-center overflow-hidden rounded-xl border border-line bg-paper text-2xl font-light tracking-tight text-ink sm:size-24 sm:text-4xl">
-              {partner.logo ? <Image src={partner.logo} alt="" fill sizes="96px" className="object-contain p-2" /> : initials}
-            </div>
-            <p id="partner-summary" className="col-span-2 max-w-[42rem] text-base leading-snug text-muted sm:col-span-1 sm:text-lg">
-              {partner.summary}
-            </p>
-          </div>
-
-          <div className="grid gap-6 px-5 py-6 sm:px-8 sm:py-8 md:grid-cols-[minmax(0,1fr)_minmax(0,0.66fr)] md:gap-8 md:px-10 md:py-9">
-            <div className="divide-y divide-line">
-              <section className="pb-4">
-                <h3 className="text-base font-semibold text-ink">{copy.panel.vivumRole}</h3>
-                <p className="mt-1.5 leading-relaxed">{partner.vivumRole}</p>
-              </section>
-              <section className="pt-4">
-                <h3 className="text-base font-semibold text-ink">{copy.panel.partnerRole.replace("{partner}", partner.name)}</h3>
-                <p className="mt-1.5 leading-relaxed">{partner.partnerRole}</p>
-              </section>
-            </div>
-            <dl className="grid grid-cols-2 content-start gap-x-4 gap-y-3 self-start border-t border-line pt-4 md:border-t-0 md:border-l md:pt-0 md:pl-6">
-              <div className="col-span-2 border-b border-line pb-3">
-                <dt className="label">{copy.rows.area}</dt>
-                <dd className="mt-1 leading-snug font-medium">{areaName}</dd>
-              </div>
-              <div>
-                <dt className="label">{copy.rows.type}</dt>
-                <dd className="mt-1 text-sm leading-snug font-medium">{partner.type}</dd>
-              </div>
-              <div>
-                <dt className="label">{copy.rows.location}</dt>
-                <dd className="mt-1 text-sm leading-snug font-medium">{partner.location || copy.panel.factPending}</dd>
-              </div>
-            </dl>
-          </div>
+      <div role="region" aria-labelledby="partner-name" tabIndex={0} className="h-full overflow-y-auto overscroll-contain focus-visible:outline-ink focus-visible:-outline-offset-2">
+        <div className="px-5 pt-20 pb-24 sm:px-9 md:pt-9 md:pb-36">
+          <h2 id="partner-name" className="max-w-[16ch] text-[clamp(2.5rem,1rem+4.4vw,4.5rem)] leading-[0.95] font-medium tracking-[-0.04em] wrap-anywhere md:max-w-[70%]">
+            {partner.name}
+          </h2>
         </div>
 
-        <footer className="grid gap-2.5 border-t border-line bg-white px-5 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:flex sm:flex-wrap sm:px-8 sm:py-5 md:px-10">
-          {partner.website ? (
-            <a href={partner.website} className={`${action} ${primary}`}>
-              {copy.panel.visit.replace("{partner}", partner.name)}
-              <Arrow className="motion-reduce:transition-none motion-reduce:group-hover:translate-x-0" />
-            </a>
-          ) : (
-            <p className="self-center text-sm text-muted">{copy.panel.websitePending}</p>
-          )}
-          <Link ref={lastAction} href={localePath(locale, `/contact?area=${partner.area}`)} className={`${action} ${partner.website ? secondary : primary}`}>
-            {copy.contact}
-            <Arrow className="motion-reduce:transition-none motion-reduce:group-hover:translate-x-0" />
-          </Link>
-        </footer>
+        <div className="grid gap-12 px-5 pb-16 sm:px-9 md:grid-cols-[30%_minmax(0,1fr)] md:pb-24">
+          <div>
+            {partner.logo && (
+              <div aria-hidden="true" className="relative mb-8 h-14 w-36 md:h-16 md:w-40">
+                <Image src={partner.logo} alt="" fill sizes="160px" className="object-contain object-left" />
+              </div>
+            )}
+            <dl className="space-y-5">
+              {[
+                [copy.rows.area, areaName],
+                [copy.rows.type, partner.type],
+                [copy.rows.location, partner.location || copy.panel.factPending],
+              ].map(([label, value]) => (
+                <div key={label}>
+                  <dt className="text-[0.675rem] leading-tight font-bold tracking-[0.02em] uppercase">{label}</dt>
+                  <dd className="mt-1 text-[0.8125rem] leading-snug text-muted">{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+
+          <div>
+            <p id="partner-summary" className="max-w-[24ch] text-[clamp(1.5rem,1rem+1.4vw,2.25rem)] leading-[1.05] font-medium tracking-[-0.03em]">{partner.summary}</p>
+            <div className="mt-9 border-t border-ink/35">
+              {[
+                [copy.panel.vivumRole, partner.vivumRole],
+                [copy.panel.partnerRole.replace("{partner}", partner.name), partner.partnerRole],
+              ].map(([label, text]) => (
+                <div key={label} className="grid gap-3 border-b border-line py-6 md:grid-cols-[13.5rem_minmax(0,1fr)] md:gap-6">
+                  <h3 className="text-[0.9rem] leading-tight font-bold tracking-[0.02em] uppercase">{label}</h3>
+                  <p className="max-w-[34ch] text-[1.5rem] leading-[1.15] font-medium tracking-[-0.02em]">{text}</p>
+                </div>
+              ))}
+              <div className="grid gap-3 py-6 md:grid-cols-[13.5rem_minmax(0,1fr)] md:gap-6">
+                <span aria-hidden="true" className="hidden md:block" />
+                <div className="flex flex-col items-start gap-3 text-sm">
+                  {partner.website ? (
+                    <a href={partner.website} className="link-u inline-flex items-center gap-2">
+                      {copy.panel.visit.replace("{partner}", partner.name)}
+                      <Arrow />
+                    </a>
+                  ) : (
+                    <p className="text-muted">{copy.panel.websitePending}</p>
+                  )}
+                  <Link ref={lastAction} href={localePath(locale, `/contact?area=${partner.area}`)} className="link-u inline-flex items-center gap-2">
+                    {copy.contact}
+                    <Arrow />
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </motion.dialog>
   );

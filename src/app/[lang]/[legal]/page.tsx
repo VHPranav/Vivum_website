@@ -25,20 +25,29 @@ export default async function LegalPage({ params }: PageProps<"/[lang]/[legal]">
   if (!isLocale(lang) || !isSlug(legal)) notFound();
   const page = getContent(lang).legalPages[legal];
   return (
-    <section className="container-page pt-36 pb-24 md:pt-48 md:pb-32">
-      {reviewMode && <p className="label mb-4">Draft for review</p>}
-      <h1 className="heading-display text-navy">{page.title}</h1>
-      <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">{page.body}</p>
-
-      <div className="mt-10 max-w-2xl space-y-8">
-        {page.sections.map(({ title, body }) => (
-          <section key={title}>
-            <h2 className="text-xl font-medium text-navy">{title}</h2>
-            <p className="mt-3 leading-relaxed text-muted">{body}</p>
-          </section>
-        ))}
+    <section className="container-page pt-36 pb-24 text-navy md:pt-48 md:pb-32">
+      <div className="grid gap-10 lg:grid-cols-12 lg:gap-x-10">
+        <div className="lg:col-span-5">
+          <p className="label flex items-center gap-2">
+            <span className="h-1.5 w-1.5 rounded-full bg-green" aria-hidden />
+            {reviewMode ? "Draft for review" : "Legal"}
+          </p>
+          <h1 className="mt-6 text-[clamp(2.75rem,1rem+6vw,6.5rem)] leading-[0.92] font-normal tracking-[-0.045em] text-balance">{page.title}</h1>
+          <p className="mt-8 max-w-[28rem] text-[1.0625rem] leading-relaxed text-navy/80">{page.body}</p>
+          <Link href={localePath(lang, "/contact")} className="link-u mt-8 inline-block text-sm font-medium">Contact VIVUM Group</Link>
+        </div>
+        <ol className="border-t border-navy lg:col-span-6 lg:col-start-7">
+          {page.sections.map(({ title, body }, i) => (
+            <li key={title} className="grid gap-2 border-b border-line py-6 md:grid-cols-[3rem_minmax(0,1fr)] md:gap-x-4">
+              <span className="text-[0.675rem] font-medium text-navy/50 tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+              <section>
+                <h2 className="text-[1.125rem] leading-tight font-medium tracking-[-0.01em]">{title}</h2>
+                <p className="mt-3 text-[0.9375rem] leading-relaxed text-navy/80">{body}</p>
+              </section>
+            </li>
+          ))}
+        </ol>
       </div>
-      <Link href={localePath(lang, "/contact")} className="link-u mt-10 inline-block text-navy">Contact VIVUM Group</Link>
     </section>
   );
 }

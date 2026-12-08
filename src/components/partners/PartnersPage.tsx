@@ -22,7 +22,7 @@ export function PartnersPage({ p, divisions, locale }: { p: Content["partnersPag
 
   return (
     <>
-      <section aria-labelledby="partners-title" className="bg-white px-5 pt-[calc(4.5rem+10vw)] md:px-6 md:pt-[calc(4.5rem+7vw)]">
+      <section aria-labelledby="partners-title" className="bg-[#f1f1f1] px-5 pt-[calc(4.5rem+10vw)] md:px-6 md:pt-[calc(4.5rem+7vw)]">
         <div className="grid gap-10 md:grid-cols-2">
           <div className="order-2 flex flex-col justify-end md:order-1">
             <SplitLines as="p" on="load" delay={0.3} className="max-w-[17rem] text-[1.125rem] leading-[1.25] font-medium text-ink">
@@ -51,39 +51,34 @@ export function PartnersPage({ p, divisions, locale }: { p: Content["partnersPag
         )}
       </section>
 
-      <section aria-label={p.title.join(" ")} className="bg-white">
-        <ul className="grid grid-cols-2 border-t border-l border-ink/10 md:grid-cols-4">
+      <section aria-label={p.title.join(" ")} className="bg-[#f1f1f1] px-3 pb-3 md:pt-6">
+        <ul className="grid grid-cols-1 gap-[5.7px] sm:grid-cols-2 lg:grid-cols-3">
           <AnimatePresence mode="popLayout">
             {shown.map((item) => (
-              <motion.li
-                key={item.id}
-                layout
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.4, ease }}
-                className="border-r border-b border-ink/10"
-              >
-                <button type="button" aria-haspopup="dialog" onClick={(event) => setActive({ partner: item, opener: event.currentTarget })} className="group relative flex aspect-[5/4] w-full items-center justify-center overflow-hidden bg-white px-6 text-center">
-                  {item.photo && <Image
-                    src={item.photo}
-                    alt=""
-                    fill
-                    sizes="(min-width: 768px) 25vw, 50vw"
-                    quality={90}
-                    className="scale-105 object-cover opacity-0 grayscale transition-[opacity,transform] duration-700 ease-[var(--ease-calm)] group-hover:scale-100 group-hover:opacity-100"
-                  />}
-                  <span className={item.photo ? "relative transition-opacity duration-500 group-hover:opacity-0" : "relative"}>
-                    {item.logo && <span aria-hidden="true" className="relative mx-auto mb-4 block h-14 w-28 md:h-16 md:w-32"><Image src={item.logo} alt="" fill sizes="128px" className="object-contain" /></span>}
-                    <span className="block text-[1.05rem] leading-tight font-semibold tracking-[0.04em] text-ink uppercase">{item.name}</span>
-                    <span className="mt-1.5 block text-[0.65rem] text-ink/45">{item.role}</span>
+              <motion.li key={item.id} layout initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.4, ease }}>
+                <button
+                  type="button"
+                  aria-haspopup="dialog"
+                  onClick={(event) => setActive({ partner: item, opener: event.currentTarget })}
+                  className="group relative flex h-60 w-full cursor-pointer flex-col items-start justify-start rounded-[6px] bg-[#f7f7f7] p-9 text-left text-[#2b2b2b] transition-colors duration-[400ms] ease-[var(--ease-calm)] hover:bg-white motion-reduce:transition-none md:h-72"
+                >
+                  <span className="block max-w-[14ch] text-2xl leading-[1.2] font-medium tracking-[-0.02em]">{item.name}</span>
+                  {item.logo && (
+                    <span aria-hidden="true" className="absolute bottom-9 left-9 block h-10 w-24 md:h-12 md:w-28">
+                      <Image src={item.logo} alt="" fill sizes="112px" className="object-contain object-left" />
+                    </span>
+                  )}
+                  <span aria-hidden="true" className="absolute right-[18px] bottom-[18px] grid size-9 place-items-center border border-[#d5d5d5] transition-colors duration-[400ms] ease-[var(--ease-calm)] group-hover:border-[#2b2b2b] group-hover:bg-[#2b2b2b] group-hover:text-white">
+                    <svg viewBox="0 0 14 14" className="size-[13px]" fill="none" stroke="currentColor" strokeWidth="1.2">
+                      <path d="M1 7h12m-4.5-4.5L13 7l-4.5 4.5" />
+                    </svg>
                   </span>
+                  <span className="sr-only">{item.role}</span>
                 </button>
               </motion.li>
             ))}
           </AnimatePresence>
         </ul>
-
       </section>
 
       <AnimatePresence>
