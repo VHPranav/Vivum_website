@@ -1,0 +1,55 @@
+// Source: 01_Strategy_and_Performance_Management.docx and 02_Process_and_Operational_Excellence.docx. Pending VIVUM approval.
+export const consultingDetail = {
+  strategy: {
+    label: "Core service · 4–6 weeks",
+    title: "Performance Management System",
+    intro: "One system that links the performance of the company, its units, processes and employees, delivered as three aligned documents ready for adoption.",
+    documents: [
+      ["Performance Management Policy", "Purpose, principles, levels of tracking and the roles of management, line managers, HR and finance."],
+      ["Performance Management Rulebook", "The full cycle: goals, tracking, reviews, appraisal, corrective actions and templates."],
+      ["KPI Register", "For every indicator: definition, formula, source, target, thresholds and owner."],
+    ],
+    stepsLabel: "How we work",
+    steps: [
+      ["Diagnostics and scope", "Strategy, structure, reports and conversations with management."],
+      ["Goals and indicators", "Workshops, a limited set of KPIs, baselines, targets and thresholds."],
+      ["Documents and plan", "Aligned documents, reporting calendar and appraisal method."],
+      ["Test run and handover", "Pilot use with a selected team and handover to the internal team."],
+    ],
+    indicatorsLabel: "Example indicators",
+    indicators: [
+      ["Finance and sales", "Operating margin, sales plan delivery, collection time"],
+      ["Customers and quality", "Customer satisfaction, complaints, response time"],
+      ["Processes", "Lead time, cost per case, error rate"],
+      ["People and risk", "Development plans, staff turnover, closure of corrective actions"],
+    ],
+    addOnsLabel: "Optional add-ons",
+    addOns: ["Training managers in goal setting and performance conversations", "Dashboards and links to business systems", "Reward model", "Support during the first quarter of use"],
+    note: "Before we start, we agree what needs to change and how we will verify it. Results are compared against the baseline.",
+    interest: "performance-management-system",
+  },
+  process: {
+    label: "Four-phase programme",
+    title: "Process and operational excellence",
+    intro: "Contract the whole programme or phase by phase. The first phase sets the priorities and lets the next ones be scoped precisely.",
+    phases: [
+      ["Process scan and T1 priorities", "2–4 weeks", "We follow the real flow from request to result. T1 processes are ranked by strategic impact (40%), financial potential, customers and risk (20% each).", "Process map, ranked list of T1 priorities, project portfolio"],
+      ["DMAIC and process governance", "6–10 weeks", "For 1–3 selected processes: Define, Measure, Analyze, Improve, Control. Problem and goal, baseline, root causes, TO BE flow with a pilot, control plan.", "Process passport, TO BE map, RACI, procedures, KPIs, SLAs, risk and control matrix, control plan"],
+      ["Digitalisation, automation and AI agents", "Per specification", "Digitalisation records and tracks the flow; automation takes repetitive, rule-based steps; AI support or agents handle content and multi-source steps.", "Functional requirements, integration plan, acceptance criteria"],
+      ["A culture of continuous improvement", "First 90 days", "An improvement register, PDCA for smaller issues and DMAIC for complex ones. Teams review weekly, process owners monthly, management quarterly.", "An internal team that runs the improvement cycle on its own"],
+    ],
+    principles: "Every project has a baseline, a target, an owner and a verification plan. Time savings, freed-up capacity and financial savings are reported separately.",
+    measuresLabel: "How we measure progress",
+    measures: ["Lead time", "Errors and returned cases", "Cost per request", "Workload per employee", "Customer satisfaction"],
+    measuresNote: "Compared with the baseline; financial benefits are confirmed by finance.",
+    contracting: "Scan for a fixed fee · DMAIC and governance per process or wave · continuous improvement as a time-limited package or monthly engagement. Consulting, technical development and licences are shown separately.",
+    trainingLabel: "Team trainings",
+    training: [
+      ["Problem Solving", "Find the cause, choose the action and check the result."],
+      ["Project Management", "Planning, deadlines and dependencies; obstacles resolved in time."],
+      ["Process Governance", "Managers own processes, controls and deviations."],
+      ["Change Management", "People understand why things change, and get support during roll-out."],
+    ],
+    interest: "business-process-scan",
+  },
+} as const;

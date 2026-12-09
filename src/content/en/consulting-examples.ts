@@ -29,7 +29,7 @@ export const consultingExamples = [
   {
     title: "Connect KPI alerts to corrective actions",
     category: "strategy",
-    context: "Banking · Operations oversight",
+    context: "Telecoms · Operations oversight",
     problem: "Managers review separate reports and discover recurring delays after the reporting period ends.",
     improvement: "Put agreed KPIs on one dashboard and assign an owner and due date when a threshold is crossed.",
     delivery: "VIVUM defines the KPIs, escalation rules and review routine. A technology partner can build the dashboard and alert workflow.",
@@ -38,7 +38,7 @@ export const consultingExamples = [
   {
     title: "Help staff find approved procedures",
     category: "ai",
-    context: "Banking · Staff onboarding",
+    context: "Energy and utilities · Staff onboarding",
     problem: "New staff rely on colleagues to locate the latest procedures or explain which rules apply to their role.",
     improvement: "Provide a knowledge assistant that points to approved procedures and respects role-based access.",
     delivery: "VIVUM defines content ownership, access requirements and acceptance tests. A technology partner can implement access controls and retrieval from the approved document library.",

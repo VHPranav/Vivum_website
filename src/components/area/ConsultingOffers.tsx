@@ -1,5 +1,8 @@
 import { outRiftMediaPartner } from "@/content/en/partners";
 import { PartnerFeature } from "./PartnerFeature";
+import { ConsultingMatcher } from "./ConsultingMatcher";
+import { ConsultingDetail } from "./ConsultingDetail";
+import { ConsultingTraining } from "./ConsultingTraining";
 import { ConsultingExamples } from "./ConsultingExamples";
 import { SplitLines } from "@/components/motion/Text";
 import Image from "next/image";
@@ -112,6 +115,8 @@ export function ConsultingOffers() {
                 </div>
               </details>
 
+              {(category.id === "strategy" || category.id === "process") && <ConsultingDetail area={category.id} />}
+
               {category.id === "ai" && (
                 <section id="process-led-ai-strategy" aria-labelledby="process-led-ai-title" className="mt-10 scroll-mt-24 border-t border-line pt-10">
                   <div className="grid gap-8 lg:grid-cols-12 lg:gap-x-10">
@@ -172,6 +177,8 @@ export function ConsultingOffers() {
         })}
       </div>
 
+      <ConsultingTraining />
+
       <ConsultingExamples />
 
       <div className="flex justify-end">
@@ -197,6 +204,8 @@ export function ConsultingOffers() {
         </div>
       </section>
     )}
+    <ConsultingMatcher />
+
     {reviewMode && <PartnerFeature partner={outRiftMediaPartner} id="digital-delivery" />}
 
     </>
