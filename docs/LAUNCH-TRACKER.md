@@ -6,6 +6,8 @@ Dates are proposals in VIVUM’s launch schedule, pending owner confirmation. A 
 
 ## Open items
 
+The shared staging site at [vivum-website-rho.vercel.app](https://vivum-website-rho.vercel.app/) deploys from GitHub `main` in review mode. It is publicly reachable by link, excludes search indexing, and uses preview enquiry handling. Staged partner profiles, the Education entry and Sandra’s pending-approval biography are visible there for review. Set `NEXT_PUBLIC_REVIEW_MODE=off` for the approved production launch and confirm the production domain and delivery settings before release.
+
 | ID | Section | Exact input or action needed | What Outrift can prepare from supplied materials | Owner | Proposed due date | Blocks launch | Separate scope or quote | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | PAR-01 | Partners | Confirm University Mediteran’s outbound URL and publication clearance, including any contractual limits on services, student markets or exclusivity | Email copy is on Partners and Education locally. The university’s About page loaded during link verification | VIVUM | 10 Dec 2026 | Y | N | Destination verified. Publication clearance pending |

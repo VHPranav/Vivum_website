@@ -1,12 +1,7 @@
 // Site-wide settings. Contact routes follow master brief §11: set public contact details only after they have been verified.
 
-/** Review build: allows explicit form previews without delivery and prevents search indexing. */
-export const reviewMode =
-  process.env.VERCEL_ENV !== "production" &&
-  process.env.NEXT_PUBLIC_REVIEW_MODE !== "off" &&
-  (process.env.VERCEL_ENV === "preview" ||
-    process.env.NODE_ENV === "development" ||
-    process.env.NEXT_PUBLIC_REVIEW_MODE === "on");
+/** The current main deployment is shared staging. Set review mode off for the approved public launch. */
+export const reviewMode = process.env.NEXT_PUBLIC_REVIEW_MODE !== "off";
 
 export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://vivumgroup.com"; // domain to be confirmed
 
