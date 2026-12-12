@@ -3,7 +3,7 @@
 /** The current main deployment is shared staging. Set review mode off for the approved public launch. */
 export const reviewMode = process.env.NEXT_PUBLIC_REVIEW_MODE !== "off";
 
-export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://vivumgroup.com"; // domain to be confirmed
+export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.vivumgroup.me"; // production domain (www is canonical)
 
 export type RouteId = "general" | "wellbeing" | "education" | "workforce" | "consulting" | "ayushLondon" | "ayushMontenegro";
 
