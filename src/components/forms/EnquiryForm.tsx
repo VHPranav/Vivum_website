@@ -20,6 +20,7 @@ type Props = {
   copy: Content["formCopy"];
   submitLabel: string;
   routes: Record<RouteId, { team: string }>;
+  text: Content["text"]["forms"];
   defaultService?: string;
   defaultCategory?: string;
 };
@@ -29,7 +30,7 @@ const initial: FormState = { status: "idle" };
 const inputBase =
   "w-full min-w-0 border-0 border-b border-ink/20 bg-transparent px-0 pt-3 pb-3 text-lg leading-snug tracking-[-0.02em] text-navy placeholder:text-ink/25 transition-colors focus:border-navy focus:outline-none md:text-xl";
 
-export function EnquiryForm({ kind, locale, fields, copy, submitLabel, routes, defaultService, defaultCategory }: Props) {
+export function EnquiryForm({ kind, locale, fields, copy, submitLabel, routes, text, defaultService, defaultCategory }: Props) {
   const [state, action, pending] = useActionState(submitEnquiry, initial);
   const startedAt = useRef<HTMLInputElement>(null);
   const [service, setService] = useState(defaultService ?? "");
@@ -54,8 +55,8 @@ export function EnquiryForm({ kind, locale, fields, copy, submitLabel, routes, d
             <path d="m5 12.5 4.5 4.5L19 7.5" />
           </svg>
         </span>
-        <h3 className="mt-5 font-serif text-2xl font-light text-navy md:text-3xl">{state.preview ? "Preview complete — enquiry not sent." : copy.successTitle}</h3>
-        <p className="mt-3 text-muted">{state.preview ? "Your form has been checked. Delivery is not connected in this review build; no enquiry has been sent or stored." : copy.successBody}</p>
+        <h3 className="mt-5 font-serif text-2xl font-light text-navy md:text-3xl">{state.preview ? text.previewTitle : copy.successTitle}</h3>
+        <p className="mt-3 text-muted">{state.preview ? text.previewBody : copy.successBody}</p>
         <p className="mt-4 text-sm text-ink">
           {copy.routedTo}: <strong className="font-medium">{r.team}</strong>
         </p>
@@ -158,7 +159,7 @@ export function EnquiryForm({ kind, locale, fields, copy, submitLabel, routes, d
                     <textarea
                       id={`${kind}-${f.name}`}
                       name={f.name}
-                      placeholder="Tell us a little about what you need…"
+                      placeholder={text.messagePlaceholder}
                       rows={4}
                       maxLength={f.max}
                       required={f.required}
@@ -168,7 +169,7 @@ export function EnquiryForm({ kind, locale, fields, copy, submitLabel, routes, d
                       className={`${inputBase} ${fieldTone} resize-y`}
                     />
                   ) : f.type === "select" ? (
-                    <SelectField key={f.name === "category" ? defaultCategory : undefined} id={`${kind}-${f.name}`} name={f.name} label={f.label} required={f.required} defaultValue={values[f.name] ?? (f.name === "category" ? defaultCategory : undefined) ?? ""} options={f.options ?? []} invalid={!!err} describedBy={describe(f)} />
+                    <SelectField key={f.name === "category" ? defaultCategory : undefined} id={`${kind}-${f.name}`} name={f.name} label={f.label} placeholder={text.selectOption} required={f.required} defaultValue={values[f.name] ?? (f.name === "category" ? defaultCategory : undefined) ?? ""} options={f.options ?? []} invalid={!!err} describedBy={describe(f)} />
                   ) : (
                     <input
                       id={`${kind}-${f.name}`}

@@ -1,7 +1,7 @@
 import { localePath, type Locale } from "@/i18n/config";
 import Link from "next/link";
 import type { Content } from "@/content";
-import { contactRoutes, displayEmail, interimContact, whatsappNumber, type RouteId } from "@/lib/site";
+import { displayEmail, whatsappNumber, type RouteId } from "@/lib/site";
 import { formFields, type FormKind } from "@/lib/forms";
 import { Marquee } from "@/components/motion/Bits";
 import { SplitLines } from "@/components/motion/Text";
@@ -58,27 +58,27 @@ export function ContactSection({
             <>
               <div className="mt-6 flex flex-wrap gap-x-5 gap-y-3 text-sm font-medium text-navy">
                 <Link href={localePath(locale, "/workforce#enquiry")} className="link-u">{c.extras.workforceCta}</Link>
-                <Link href={localePath(locale, "/education#enquiry")} className="link-u">Enquire about study programmes</Link>
+                <Link href={localePath(locale, "/education#enquiry")} className="link-u">{c.text.contact.studyLink}</Link>
               </div>
               <dl className="mt-10 divide-y divide-line border-y border-line text-sm">
                 {directRoutes.map((rid) => {
-                  const email = displayEmail(rid);
+                  const email = displayEmail(rid, c.text.contactDetails.email);
                   return (
                     <div key={rid} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-3">
-                      <dt className="text-ink">{contactRoutes[rid].team}</dt>
+                      <dt className="text-ink">{c.text.contactDetails.routes[rid].team}</dt>
                       <dd className="text-muted">
-                        {email ? <a className="link-u wrap-anywhere" href={`mailto:${email}`}>{email}</a> : "Address to be confirmed"}
+                        {email ? <a className="link-u wrap-anywhere" href={`mailto:${email}`}>{email}</a> : c.text.contact.addressPending}
                       </dd>
                     </div>
                   );
                 })}
                 <div className="flex flex-wrap items-baseline justify-between gap-x-4 py-3">
-                  <dt className="text-ink">Phone</dt>
-                  <dd><a className="link-u" href={interimContact.phoneHref}>{interimContact.phone}</a></dd>
+                  <dt className="text-ink">{c.text.contact.phoneLabel}</dt>
+                  <dd><a className="link-u" href={c.text.contactDetails.phoneHref}>{c.text.contactDetails.phone}</a></dd>
                 </div>
                 <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-3">
-                  <dt className="text-ink">WhatsApp</dt>
-                  <dd className="text-muted">{whatsappNumber ? <a href={`https://wa.me/${whatsappNumber.slice(1)}`}>{whatsappNumber}</a> : "Number to be confirmed"}</dd>
+                  <dt className="text-ink">{c.text.contact.whatsappLabel}</dt>
+                  <dd className="text-muted">{whatsappNumber ? <a href={`https://wa.me/${whatsappNumber.slice(1)}`}>{whatsappNumber}</a> : c.text.contact.whatsappNumberPending}</dd>
                 </div>
               </dl>
 
@@ -92,7 +92,8 @@ export function ContactSection({
             fields={formFields(kind, c)}
             copy={c.formCopy}
             submitLabel={submitLabel ?? "Send enquiry"}
-            routes={contactRoutes}
+            routes={c.text.contactDetails.routes}
+            text={c.text.forms}
             defaultService={defaultService}
             defaultCategory={defaultCategory}
           />

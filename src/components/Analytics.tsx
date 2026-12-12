@@ -56,7 +56,7 @@ export function EnquiryConversion({ division }: { division: string }) {
   return null;
 }
 
-export function Analytics({ containerId }: { containerId: string }) {
+export function Analytics({ containerId, text }: { containerId: string; text: { analyticsPrompt: string; analyticsDecline: string; analyticsAllow: string; analyticsPreferences: string } }) {
   const pathname = usePathname();
   const consent = useSyncExternalStore(subscribeToPreference, readPreference, () => "loading" as const);
   const [showPreferences, setShowPreferences] = useState(false);
@@ -102,14 +102,14 @@ export function Analytics({ containerId }: { containerId: string }) {
       {consent === "granted" && <Script src={`https://www.googletagmanager.com/gtm.js?id=${containerId}`} strategy="lazyOnload" />}
       {consent === null || showPreferences ? (
         <section aria-label="Analytics preferences" className="border-t border-line bg-paper px-5 py-5 text-sm text-ink md:px-10">
-          <p>Allow optional analytics to help us understand how the website is used?</p>
+          <p>{text.analyticsPrompt}</p>
           <div className="mt-3 flex flex-wrap gap-3">
-            <button type="button" onClick={() => save("denied")} className="border border-navy px-4 py-2 text-navy">Decline analytics</button>
-            <button type="button" onClick={() => save("granted")} className="bg-navy px-4 py-2 text-white">Allow analytics</button>
+            <button type="button" onClick={() => save("denied")} className="border border-navy px-4 py-2 text-navy">{text.analyticsDecline}</button>
+            <button type="button" onClick={() => save("granted")} className="bg-navy px-4 py-2 text-white">{text.analyticsAllow}</button>
           </div>
         </section>
       ) : (
-        <button type="button" onClick={() => setShowPreferences(true)} className="mx-5 my-4 text-sm text-navy underline md:mx-10">Analytics preferences</button>
+        <button type="button" onClick={() => setShowPreferences(true)} className="mx-5 my-4 text-sm text-navy underline md:mx-10">{text.analyticsPreferences}</button>
       )}
     </>
   );

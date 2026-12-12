@@ -105,11 +105,11 @@ export function Header({ locale, nav, ui, divisions }: Props) {
         onMouseLeave={closeMegaSoon}
       >
         <div className="flex h-[4.5rem] items-stretch justify-between pl-5 md:pl-10 lg:h-[4.5rem]">
-          <Link href={L("/")} aria-label="VIVUM Group home" className="relative z-10 flex items-center">
+          <Link href={L("/")} aria-label={ui.homeLabel} className="relative z-10 flex items-center">
             <Wordmark />
           </Link>
 
-          <nav aria-label="Main" className="absolute inset-y-0 left-1/2 hidden -translate-x-1/2 items-center lg:flex">
+          <nav aria-label={ui.mainNavLabel} className="absolute inset-y-0 left-1/2 hidden -translate-x-1/2 items-center lg:flex">
             <ul className="flex items-center gap-8">
               <li>
                 <Link href={L(nav.home.href)} aria-current={isActive("/") ? "page" : undefined} className={linkCls(isActive("/"))}>
@@ -232,7 +232,7 @@ export function Header({ locale, nav, ui, divisions }: Props) {
             className="fixed inset-0 z-40 overflow-y-auto bg-paper pt-24 pb-10 lg:hidden"
             data-lenis-prevent
           >
-            <nav aria-label="Mobile" className="container-page">
+            <nav aria-label={ui.mobileNavLabel} className="container-page">
               <ul>
                 {[nav.home, nav.about].map((item, i) => (
                   <MobileItem key={item.href} i={i} href={L(item.href)} label={item.label} active={isActive(item.href)} onSelect={closeMenus} />
@@ -282,7 +282,7 @@ function LanguageSwitch({ locale, pathname, ui, className, onSelect }: {
   onSelect?: () => void;
 }) {
   return (
-    <div role="group" aria-label="Language" className={`items-center gap-4 text-xs uppercase ${className}`}>
+    <div role="group" aria-label={ui.languageLabel} className={`items-center gap-4 text-xs uppercase ${className}`}>
       {locales.map((language) => {
         const { name, short, htmlLang } = localeLabels[language];
         return language === locale ? (

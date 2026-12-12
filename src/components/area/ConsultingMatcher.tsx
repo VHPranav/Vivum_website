@@ -7,15 +7,16 @@ const spans = ["md:col-span-2", "", "", "", "", "md:col-span-2", "", "md:col-spa
 /** Problem-to-offer finder as a hairline bento grid: sharp edges, no fills until hover. */
 export function ConsultingMatcher({ content }: { content: Content }) {
   const m = content.extras.consultingMatcher;
+  const L = content.text.consultingLabels;
   return (
     <section id="which-solution" aria-labelledby="which-solution-title" className="scroll-mt-24 bg-white py-16 text-navy md:py-24">
       <div className="container-page">
         <div className="grid gap-6 lg:grid-cols-12 lg:gap-x-10">
           <div className="lg:col-span-7">
-            <p className="label flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full bg-green" aria-hidden />Find your starting point</p>
+            <p className="label flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full bg-green" aria-hidden />{L.matcherLabel}</p>
             <h2 id="which-solution-title" className="mt-6 text-[clamp(2.5rem,1rem+5vw,5.5rem)] leading-[0.95] font-normal tracking-[-0.045em] text-balance">{m.title}</h2>
           </div>
-          <p className="max-w-[24rem] self-end text-[1.0625rem] leading-relaxed text-navy/80 lg:col-span-4 lg:col-start-9">Pick the line that sounds like your business. It opens the enquiry with that offer selected.</p>
+          <p className="max-w-[24rem] self-end text-[1.0625rem] leading-relaxed text-navy/80 lg:col-span-4 lg:col-start-9">{L.matcherLede}</p>
         </div>
 
         <ul className="mt-12 grid grid-cols-1 gap-px border-y border-navy bg-line sm:grid-cols-2 md:mt-16 md:grid-cols-4">

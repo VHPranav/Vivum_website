@@ -15,7 +15,7 @@ import { areaTone } from "./AreaCards";
  * title words slide through a mask in the scroll direction, the image cross-fades and the
  * anchor tabs follow. Phones get a simple stacked version.
  */
-export function AreaShowcase({ locale, divisions }: { locale: Locale; divisions: Content["divisions"] }) {
+export function AreaShowcase({ locale, divisions, text }: { locale: Locale; divisions: Content["divisions"]; text: Content["text"]["home"] }) {
   const root = useRef<HTMLElement>(null);
   const [active, setActive] = useState(0);
   const lenis = useLenis();
@@ -84,7 +84,7 @@ export function AreaShowcase({ locale, divisions }: { locale: Locale; divisions:
   return (
     <>
       {/* Desktop: pinned showcase */}
-      <section ref={root} aria-label="Our four areas" className="relative hidden bg-navy-ink text-white lg:block" style={{ height: `${count * 100}svh` }}>
+      <section ref={root} aria-label={text.areasLabel} className="relative hidden bg-navy-ink text-white lg:block" style={{ height: `${count * 100}svh` }}>
         <div className="sticky top-0 h-svh overflow-hidden">
           <div data-images className="absolute inset-0">
             {divisions.map((d) => (
@@ -97,7 +97,7 @@ export function AreaShowcase({ locale, divisions }: { locale: Locale; divisions:
             <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(11,29,58,0.15),rgba(11,29,58,0.7))]" />
           </div>
 
-          <ul className="absolute inset-x-0 top-24 z-10 flex justify-center gap-2" aria-label="Areas">
+          <ul className="absolute inset-x-0 top-24 z-10 flex justify-center gap-2" aria-label={text.areasListLabel}>
             {divisions.map((d, i) => (
               <li key={d.id}>
                 <button
@@ -135,11 +135,11 @@ export function AreaShowcase({ locale, divisions }: { locale: Locale; divisions:
               </div>
               <dl data-fade className="pointer-events-none absolute right-10 bottom-10 w-60 space-y-5 text-[0.8125rem]">
                 <div>
-                  <dt className="text-white/50">For</dt>
+                  <dt className="text-white/50">{text.audience}</dt>
                   <dd className="mt-1 text-white/90">{d.audience}</dd>
                 </div>
                 <div>
-                  <dt className="text-white/50">Focus</dt>
+                  <dt className="text-white/50">{text.focus}</dt>
                   <dd className="mt-1 space-y-0.5 text-white/90">
                     {d.highlights.map((h) => (
                       <span key={h} className="block">
@@ -149,7 +149,7 @@ export function AreaShowcase({ locale, divisions }: { locale: Locale; divisions:
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-white/50">Next step</dt>
+                  <dt className="text-white/50">{text.nextStep}</dt>
                   <dd className="mt-1 text-lime">{d.pageCta}</dd>
                 </div>
               </dl>
@@ -159,7 +159,7 @@ export function AreaShowcase({ locale, divisions }: { locale: Locale; divisions:
       </section>
 
       {/* Phones & tablets: stacked */}
-      <section aria-label="Our four areas" className="bg-navy-ink py-16 text-white lg:hidden">
+      <section aria-label={text.areasLabel} className="bg-navy-ink py-16 text-white lg:hidden">
         <ul className="container-page grid gap-10 md:grid-cols-2">
           {divisions.map((d) => (
             <li key={d.id}>

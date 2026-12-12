@@ -12,7 +12,7 @@ const staticSections: Record<Locale, Sections> = { en: enSections };
 function build(s: Sections) {
   return {
     divisions: s.divisions.items,
-    nav: s.nav, ui: s.ui, footer: s.footer, formCopy: s.formCopy,
+    nav: s.nav, ui: s.ui, footer: s.footer, formCopy: s.formCopy, text: s.siteText,
     home: s.home, consulting: s.consulting, about: s.about, areaPages: s.areaPages,
     partnersPage: s.partnersPage, pages: s.pages, legalPages: s.legalPages, contactPage: s.contactPage,
     /** Copy used by area pages that was previously imported straight from src/content/en. */

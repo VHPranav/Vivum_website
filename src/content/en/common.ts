@@ -119,6 +119,10 @@ export const ui = {
   imagePlaceholder: "Image placeholder",
   scroll: "Scroll",
   localTime: "Podgorica",
+  homeLabel: "VIVUM Group home",
+  mainNavLabel: "Main",
+  mobileNavLabel: "Mobile",
+  languageLabel: "Language",
 };
 
 export const footer = {

@@ -34,6 +34,7 @@ function Cta({ href, children, label }: { href: string; children: React.ReactNod
 
 export function ConsultingOffers({ content }: { content: Content }) {
   const { consulting } = content;
+  const L = content.text.consultingLabels;
   const { outRiftMediaPartner, featuredConsultingOffers, fractionalLeadershipOffer, processLedAiOffer } = content.extras;
   return (
     <>
@@ -43,15 +44,15 @@ export function ConsultingOffers({ content }: { content: Content }) {
           Five service areas, one consistent way of working. Each can be contracted on its own; most clients start with a short, well-defined engagement. We confirm whether we can proceed and agree the scope before work begins.
         </SplitLines>
         <h2 id="consulting-offers" className="min-w-0 text-[clamp(2rem,9vw,3rem)] leading-[1.02] font-medium tracking-[-0.035em] md:text-[clamp(2rem,4.5vw,6.5rem)]">
-          <SplitLines as="span" className="block">Service</SplitLines>
-          <SplitLines as="span" className="block">Overview</SplitLines>
+          <SplitLines as="span" className="block">{L.serviceLine1}</SplitLines>
+          <SplitLines as="span" className="block">{L.serviceLine2}</SplitLines>
         </h2>
       </header>
 
       <div>
         <div className="hidden grid-cols-12 border-b border-navy pb-3 text-[0.675rem] text-navy/50 md:grid">
-          <span className="col-span-5">Service area</span>
-          <span className="col-span-7">Offer, timeline and fees</span>
+          <span className="col-span-5">{L.colArea}</span>
+          <span className="col-span-7">{L.colOffer}</span>
         </div>
         {consulting.services.categories.map((category, index) => {
           const offer = featuredConsultingOffers.find((item) => item.category === category.id);
@@ -64,11 +65,11 @@ export function ConsultingOffers({ content }: { content: Content }) {
                     <h4 className="text-[1.25rem] leading-tight font-medium tracking-[-0.01em]">{offer.name}</h4>
                     <p className="mt-2 max-w-[34rem] text-[0.8125rem] leading-snug text-navy/75">{offer.audience}</p>
                     <dl className="mt-5 border-t border-line text-[0.75rem]">
-                      <Row k="Expected outcome">{offer.outcome}</Row>
+                      <Row k={L.expectedOutcome}>{offer.outcome}</Row>
                       <Row k="Timeline"><span className="font-bold">{offer.timing}</span></Row>
                       <Row k="Fees">{offer.fee}</Row>
                     </dl>
-                    <Cta href={`?interest=${offer.id}#enquiry`} label={`Enquire about ${offer.name}`}>Enquire about this service</Cta>
+                    <Cta href={`?interest=${offer.id}#enquiry`} label={`${L.enquireNamed} ${offer.name}`}>{L.enquireService}</Cta>
                   </div>
                 )}
               </div>
@@ -81,7 +82,7 @@ export function ConsultingOffers({ content }: { content: Content }) {
                 <div className="grid gap-8 pt-4 pb-4 text-sm leading-relaxed lg:grid-cols-12 lg:gap-x-10">
                   {offer && (
                     <dl className="lg:col-span-5">
-                      <Row k="How we work">
+                      <Row k={L.howWeWork}>
                         {offer.method}
                         {"steps" in offer && (
                           <ol className="mt-3 space-y-2">
@@ -92,7 +93,7 @@ export function ConsultingOffers({ content }: { content: Content }) {
                         )}
                       </Row>
                       {"assessmentAreas" in offer && (
-                        <Row k="What we assess">
+                        <Row k={L.whatWeAssess}>
                           <ul className="space-y-2">
                             {offer.assessmentAreas.map((area) => (
                               <li key={area.title}><strong className="font-medium">{area.title}.</strong> {area.body}</li>
@@ -100,12 +101,12 @@ export function ConsultingOffers({ content }: { content: Content }) {
                           </ul>
                         </Row>
                       )}
-                      <Row k="What you receive">{offer.deliverables}</Row>
-                      <Row k="Agree at kickoff">{offer.measures}</Row>
+                      <Row k={L.whatYouReceive}>{offer.deliverables}</Row>
+                      <Row k={L.agreeAtKickoff}>{offer.measures}</Row>
                     </dl>
                   )}
                   <div className="lg:col-span-6 lg:col-start-7">
-                    <h4 className={cap}>Other engagements in this area</h4>
+                    <h4 className={cap}>{L.otherEngagements}</h4>
                     <p className="mt-3">{category.summary}</p>
                     <ul className="mt-4 border-t border-navy">
                       {category.offers.filter((name) => name !== offer?.listedAs && name !== fractionalLeadershipOffer.listedAs).map((name) => <li key={name} className="border-b border-line py-3 text-[0.9375rem]">{name}</li>)}
@@ -121,12 +122,12 @@ export function ConsultingOffers({ content }: { content: Content }) {
                 <section id="process-led-ai-strategy" aria-labelledby="process-led-ai-title" className="mt-10 scroll-mt-24 border-t border-line pt-10">
                   <div className="grid gap-8 lg:grid-cols-12 lg:gap-x-10">
                     <div className="lg:col-span-5">
-                      <p className={cap}>Process-led</p>
+                      <p className={cap}>{L.processLed}</p>
                       <h3 id="process-led-ai-title" className="mt-6 text-[clamp(1.75rem,1rem+1.8vw,2.75rem)] leading-[1] font-normal tracking-[-0.035em]">{processLedAiOffer.name}</h3>
                     </div>
                     <div className="lg:col-span-6 lg:col-start-7">
                       <p className="max-w-[34rem] text-[1.0625rem] leading-relaxed text-navy/80">{processLedAiOffer.description}</p>
-                      <Cta href={`?interest=${processLedAiOffer.id}#enquiry`}>Enquire about the AI roadmap</Cta>
+                      <Cta href={`?interest=${processLedAiOffer.id}#enquiry`}>{L.enquireRoadmap}</Cta>
                     </div>
                   </div>
                   <details className="group mt-8 border-t border-line">
@@ -141,14 +142,14 @@ export function ConsultingOffers({ content }: { content: Content }) {
                         ))}
                       </ol>
                       <div className="lg:col-span-6 lg:col-start-7">
-                        <h4 className={cap}>What you receive</h4>
+                        <h4 className={cap}>{L.whatYouReceive}</h4>
                         <ul className="mt-3 border-t border-navy">
                           {processLedAiOffer.deliverables.map((deliverable) => <li key={deliverable} className="border-b border-line py-3 text-[0.9375rem]">{deliverable}</li>)}
                         </ul>
-                        <h4 className={`${cap} mt-8`}>After the roadmap</h4>
+                        <h4 className={`${cap} mt-8`}>{L.afterRoadmap}</h4>
                         <p className="mt-3">
                           Commission a Responsible AI Pilot for one priority process or engage VIVUM for ongoing oversight through the{" "}
-                          <a href="#fractional-ai-transformation-officer" className="link-u font-medium">Fractional Chief AI &amp; Transformation Officer</a> service.
+                          <a href="#fractional-ai-transformation-officer" className="link-u font-medium">{L.fractionalLinkText}</a> service.
                         </p>
                       </div>
                     </div>
@@ -158,17 +159,17 @@ export function ConsultingOffers({ content }: { content: Content }) {
               {category.id === "ai" && (
                 <section id="fractional-ai-transformation-officer" aria-labelledby="fractional-ai-title" className="mt-10 grid scroll-mt-24 gap-8 border-t border-line pt-10 lg:grid-cols-12 lg:gap-x-10">
                   <div className="lg:col-span-5">
-                    <p className={cap}>Ongoing</p>
+                    <p className={cap}>{L.ongoing}</p>
                     <h3 id="fractional-ai-title" className="mt-6 text-[clamp(1.75rem,1rem+1.8vw,2.75rem)] leading-[1] font-normal tracking-[-0.035em]">{fractionalLeadershipOffer.name}</h3>
                     <p className="mt-5 max-w-[30rem] text-[1.0625rem] leading-relaxed text-navy/80">{fractionalLeadershipOffer.audience}</p>
                   </div>
                   <div className="lg:col-span-6 lg:col-start-7">
                     <dl className="border-t border-navy">
-                      <Row k="Responsibilities">{fractionalLeadershipOffer.responsibilities}</Row>
-                      <Row k="Reporting">{fractionalLeadershipOffer.reporting}</Row>
-                      <Row k="Terms"><span className="font-bold">{fractionalLeadershipOffer.commercialTerms}</span></Row>
+                      <Row k={L.responsibilities}>{fractionalLeadershipOffer.responsibilities}</Row>
+                      <Row k={L.reporting}>{fractionalLeadershipOffer.reporting}</Row>
+                      <Row k={L.terms}><span className="font-bold">{fractionalLeadershipOffer.commercialTerms}</span></Row>
                     </dl>
-                    <Cta href={`?interest=${fractionalLeadershipOffer.id}#enquiry`}>Enquire about fractional leadership</Cta>
+                    <Cta href={`?interest=${fractionalLeadershipOffer.id}#enquiry`}>{L.enquireFractional}</Cta>
                   </div>
                 </section>
               )}
@@ -182,7 +183,7 @@ export function ConsultingOffers({ content }: { content: Content }) {
       <ConsultingExamples content={content} />
 
       <div className="flex justify-end">
-        <a href="#enquiry" className="inline-flex min-h-12 items-center bg-navy px-7 text-[0.825rem] font-medium text-white transition-colors hover:bg-navy/90">Discuss your business needs</a>
+        <a href="#enquiry" className="inline-flex min-h-12 items-center bg-navy px-7 text-[0.825rem] font-medium text-white transition-colors hover:bg-navy/90">{L.discuss}</a>
       </div>
     </section>
 
@@ -193,7 +194,7 @@ export function ConsultingOffers({ content }: { content: Content }) {
             <Image src="/images/team-sandra-studio-hq.webp" alt="" width={192} height={240} className="aspect-[4/5] w-40 object-cover lg:w-full" />
           </div>
           <div className="lg:col-span-5">
-            <p className={cap}>Proposed biography · {consulting.people.approval}</p>
+            <p className={cap}>{L.proposedBio} · {consulting.people.approval}</p>
             <h3 id="lead-consultant-title" className="mt-6 text-[clamp(1.875rem,1rem+2.2vw,3.25rem)] leading-[1] font-normal tracking-[-0.04em]">{consulting.people.name}</h3>
             <p className="mt-3 text-sm font-medium">{consulting.people.role}</p>
           </div>

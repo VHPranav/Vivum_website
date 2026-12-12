@@ -24,7 +24,7 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
     <>
       <Hero locale={lang} hero={about.hero} about={about.intro} ui={c.ui} image={about.heroImage} statementId="who-we-are" wash />
       <PeopleRow people={c.home.people} />
-      <FactsGrid locale={lang} facts={{ ...c.home.facts, body: about.factsIntro, link: { label: "Explore our services", href: "/#services" } }} />
+      <FactsGrid locale={lang} text={c.text.home} facts={{ ...c.home.facts, body: about.factsIntro, link: { label: c.text.about.exploreServices, href: "/#services" } }} />
       <Values values={about.values} />
       <Partner partner={about.partner} />
       <section id="international-network" aria-labelledby="international-network-title" className="scroll-mt-24 bg-[#f1f0ec] py-16 md:py-24">
@@ -39,7 +39,7 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
               </li>
             ))}
           </ul>
-          <h3 className="mt-14 text-2xl font-medium text-navy">How the network supports our services</h3>
+          <h3 className="mt-14 text-2xl font-medium text-navy">{c.text.about.networkTitle}</h3>
           <ul className="mt-6 grid gap-5 md:grid-cols-2">
             {about.network.pathways.map(({ name, href, description }) => (
               <li key={name} className="rounded-xl bg-white p-6">

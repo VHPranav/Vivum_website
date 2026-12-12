@@ -23,18 +23,20 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/[legal]">)
 export default async function LegalPage({ params }: PageProps<"/[lang]/[legal]">) {
   const { lang, legal } = await params;
   if (!isLocale(lang) || !isSlug(legal)) notFound();
-  const page = (await getContent(lang)).legalPages[legal];
+  const content = await getContent(lang);
+  const text = content.text;
+  const page = content.legalPages[legal];
   return (
     <section className="container-page pt-36 pb-24 text-navy md:pt-48 md:pb-32">
       <div className="grid gap-10 lg:grid-cols-12 lg:gap-x-10">
         <div className="lg:col-span-5">
           <p className="label flex items-center gap-2">
             <span className="h-1.5 w-1.5 rounded-full bg-green" aria-hidden />
-            {reviewMode ? "Draft for review" : "Legal"}
+            {reviewMode ? text.legal.draft : text.legal.legal}
           </p>
           <h1 className="mt-6 text-[clamp(2.75rem,1rem+6vw,6.5rem)] leading-[0.92] font-normal tracking-[-0.045em] text-balance">{page.title}</h1>
           <p className="mt-8 max-w-[28rem] text-[1.0625rem] leading-relaxed text-navy/80">{page.body}</p>
-          <Link href={localePath(lang, "/contact")} className="link-u mt-8 inline-block text-sm font-medium">Contact VIVUM Group</Link>
+          <Link href={localePath(lang, "/contact")} className="link-u mt-8 inline-block text-sm font-medium">{text.legal.contactLink}</Link>
         </div>
         <ol className="border-t border-navy lg:col-span-6 lg:col-start-7">
           {page.sections.map(({ title, body }, i) => (

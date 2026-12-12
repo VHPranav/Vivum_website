@@ -7,6 +7,7 @@ type Props = {
   id: string;
   name: string;
   label: string;
+  placeholder: string;
   options: Option[];
   required?: boolean;
   defaultValue?: string;
@@ -15,7 +16,7 @@ type Props = {
 };
 
 /** Compact themed select; the native control preserves form submission and validation. */
-export function SelectField({ id, name, label, options, required, defaultValue = "", invalid, describedBy }: Props) {
+export function SelectField({ id, name, label, placeholder, options, required, defaultValue = "", invalid, describedBy }: Props) {
   const [value, setValue] = useState(defaultValue);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
@@ -55,7 +56,7 @@ export function SelectField({ id, name, label, options, required, defaultValue =
   return (
     <div ref={root} className="relative min-w-0">
       <select name={name} value={value} onChange={(event) => setValue(event.target.value)} required={required} tabIndex={-1} aria-hidden="true" className="sr-only pointer-events-none">
-        <option value="">Select an option</option>
+        <option value="">{placeholder}</option>
         {options.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
       </select>
       <button
@@ -94,7 +95,7 @@ export function SelectField({ id, name, label, options, required, defaultValue =
         }}
         className={`flex min-h-11 w-full items-center justify-between gap-4 border-b bg-transparent py-2.5 text-left text-[0.9375rem] leading-snug text-navy transition-colors focus-visible:border-navy focus-visible:outline-none ${invalid ? "border-red-400" : open ? "border-navy" : "border-ink/20"}`}
       >
-        <span className={`min-w-0 ${selected ? "" : "text-ink/35"}`}>{selected?.label ?? "Select an option"}</span>
+        <span className={`min-w-0 ${selected ? "" : "text-ink/35"}`}>{selected?.label ?? placeholder}</span>
         <svg aria-hidden viewBox="0 0 12 8" fill="none" stroke="currentColor" strokeWidth="1.3" className={`h-2 w-3 shrink-0 transition-transform duration-200 ${open ? "rotate-180" : ""}`}><path d="m1 1 5 5 5-5" /></svg>
       </button>
       {open && (

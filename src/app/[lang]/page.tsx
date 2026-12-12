@@ -29,11 +29,11 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
     <>
       <Hero locale={lang} hero={h.hero} about={h.about} ui={c.ui} compactIntro wideLede />
       <Statement locale={lang} id="services" label={h.services.label} statement={h.services.statement} />
-      <AreaShowcase locale={lang} divisions={c.divisions} />
+      <AreaShowcase locale={lang} divisions={c.divisions} text={c.text.home} />
       <WhyGrid label={h.why.label} title={h.why.title} items={h.why.items} />
-      <NetworkWheel network={h.network} />
-      <UpcomingEvents events={events} />
-      <ContactSection c={c} locale={lang} head={{ label: "Contact VIVUM", title: "What’s your next step?", lede: "Choose an area and tell us what you need." }} />
+      <NetworkWheel network={h.network} text={c.text.home} />
+      <UpcomingEvents events={events} title={c.text.home.eventsTitle} />
+      <ContactSection c={c} locale={lang} head={{ label: c.text.home.contactLabel, title: c.text.home.contactTitle, lede: c.text.home.contactLede }} />
     </>
   );
 }

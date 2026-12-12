@@ -6,6 +6,7 @@ const cap = "text-[0.675rem] font-medium tracking-[0.02em] uppercase";
 /** Seven trainings as hairline-ruled, collapsed rows. Content from the Problems We Solve document. */
 export function ConsultingTraining({ content }: { content: Content }) {
   const t = content.extras.consultingTraining;
+  const L = content.text.consultingLabels;
   return (
     <section id="training" aria-labelledby="training-title" className="scroll-mt-24">
       <div className="grid gap-6 lg:grid-cols-12 lg:gap-x-10">
@@ -37,14 +38,14 @@ export function ConsultingTraining({ content }: { content: Content }) {
                 <div className="lg:col-span-5">
                   <p className="max-w-[30rem] text-[1.25rem] leading-[1.25] font-medium tracking-[-0.015em]">{c.headline}</p>
                   <dl className="mt-8 border-t border-navy">
-                    {([["The problem", c.problem], ["The solution", c.solution], ["The result", c.result]] as const).map(([k, v]) => (
+                    {([[L.trainingProblem, c.problem], [L.trainingSolution, c.solution], [L.trainingResult, c.result]] as const).map(([k, v]) => (
                       <div key={k} className="grid gap-1.5 border-b border-line py-4 md:grid-cols-[7.5rem_minmax(0,1fr)] md:gap-6">
                         <dt className={cap}>{k}</dt>
                         <dd className="text-[0.875rem] leading-relaxed text-navy/85">{v}</dd>
                       </div>
                     ))}
                   </dl>
-                  <p className="mt-6 text-[0.8125rem] leading-relaxed"><span className={cap}>Format</span><br />{c.format}</p>
+                  <p className="mt-6 text-[0.8125rem] leading-relaxed"><span className={cap}>{L.trainingFormat}</span><br />{c.format}</p>
                   <a href={`?interest=${c.interest}#enquiry`} className="link-u group mt-6 inline-flex min-h-11 items-center gap-3 text-sm font-medium">
                     Enquire about this training <Arrow className="h-4 w-4 shrink-0" />
                   </a>
@@ -52,19 +53,19 @@ export function ConsultingTraining({ content }: { content: Content }) {
                 <div className="lg:col-span-6">
                   <div className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
                     <div>
-                      <h4 className={cap}>You recognise it when</h4>
+                      <h4 className={cap}>{L.trainingRecognise}</h4>
                       <ul className="mt-3 border-t border-navy">
                         {c.recognise.map((x) => <li key={x} className="border-b border-line py-2.5 text-[0.875rem] leading-snug">{x}</li>)}
                       </ul>
                     </div>
                     <div>
-                      <h4 className={cap}>What you get</h4>
+                      <h4 className={cap}>{L.trainingGet}</h4>
                       <ul className="mt-3 border-t border-navy">
                         {c.get.map((x) => <li key={x} className="border-b border-line py-2.5 text-[0.875rem] leading-snug">{x}</li>)}
                       </ul>
                     </div>
                   </div>
-                  <h4 className={`${cap} mt-8`}>How we solve it</h4>
+                  <h4 className={`${cap} mt-8`}>{L.trainingHow}</h4>
                   <ol className="mt-3 border-t border-navy">
                     {c.steps.map(([step, body], k) => (
                       <li key={step} className="grid grid-cols-[2rem_6.5rem_minmax(0,1fr)] items-baseline border-b border-line py-2.5 text-[0.875rem] leading-snug">
@@ -74,7 +75,7 @@ export function ConsultingTraining({ content }: { content: Content }) {
                       </li>
                     ))}
                   </ol>
-                  <p className="mt-6 text-[0.8125rem] leading-relaxed text-navy/75"><strong className="font-medium text-navy">Best choice when</strong> {c.bestWhen} {c.otherwise}</p>
+                  <p className="mt-6 text-[0.8125rem] leading-relaxed text-navy/75"><strong className="font-medium text-navy">{L.trainingBestWhen}</strong> {c.bestWhen} {c.otherwise}</p>
                 </div>
               </div>
             </details>

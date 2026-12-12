@@ -17,5 +17,5 @@ export default async function Page({ params }: PageProps<"/[lang]/partners">) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
   const c = await getContent(lang);
-  return <PartnersPage p={reviewMode ? c.partnersPage : { ...c.partnersPage, items: [] }} divisions={c.divisions} locale={lang} />;
+  return <PartnersPage p={reviewMode ? c.partnersPage : { ...c.partnersPage, items: [] }} divisions={c.divisions} locale={lang} emptyText={c.text.partners.empty} />;
 }

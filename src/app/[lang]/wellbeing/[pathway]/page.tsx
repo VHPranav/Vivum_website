@@ -52,9 +52,9 @@ export default async function Page({ params }: Props) {
         about={{
           label: entry.name,
           statement: entry.slug === "programmes"
-            ? "Tell us which programmes interest you and when you would like to visit Podgorica. Accommodation is arranged separately."
-            : "Clinic address, opening hours and contact details are to be confirmed. Use the appointment request form to share your preferences.",
-          link: { label: "Explore all wellbeing pathways", href: "/wellbeing#pathways" },
+            ? c.text.wellbeingPage.programmesIntro
+            : c.text.wellbeingPage.clinicIntro,
+          link: { label: c.text.wellbeingPage.exploreAll, href: "/wellbeing#pathways" },
         }}
         ui={c.ui}
         statementId="location-intro"

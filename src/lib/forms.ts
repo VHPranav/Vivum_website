@@ -27,6 +27,7 @@ const opts = (list: string[]) => list.map((s) => ({ value: s, label: s }));
 
 export function formFields(kind: FormKind, c: Content): Field[] {
   const f = c.formCopy;
+  const t = c.text.forms;
   const name: Field = { name: "name", label: f.name, type: "text", required: true, autoComplete: "name", max: 120 };
   const email: Field = { name: "email", label: f.email, type: "email", required: true, autoComplete: "email", max: 200 };
   const phone: Field = { name: "phone", label: f.phone, type: "tel", required: false, autoComplete: "tel", max: 40 };
@@ -38,12 +39,12 @@ export function formFields(kind: FormKind, c: Content): Field[] {
       return [
         {
           name: "service",
-          label: "Area of interest",
+          label: t.areaOfInterest,
           type: "choice",
           required: true,
           max: 20,
           wide: true,
-          options: [...c.divisions.filter((d) => d.id !== "workforce" && d.id !== "education").map((d) => ({ value: d.id, label: d.name })), { value: "general", label: "General enquiry" }],
+          options: [...c.divisions.filter((d) => d.id !== "workforce" && d.id !== "education").map((d) => ({ value: d.id, label: d.name })), { value: "general", label: c.text.contact.generalOption }],
         },
         name,
         email,
@@ -59,9 +60,9 @@ export function formFields(kind: FormKind, c: Content): Field[] {
         email,
         phone,
         country,
-        { name: "interest", label: "I am interested in", type: "select", required: true, max: 80, options: opts(kind === "wellbeing" ? ["A consultation", "Treatments", "A programme", "Not sure yet"] : ["A consultation", "Treatments", "Not sure yet"]) },
-        { name: "dates", label: "Preferred dates", type: "text", required: false, max: 120, hint: "For example: second half of May" },
-        message(false, "Please do not share medical details here; we discuss them in the consultation."),
+        { name: "interest", label: t.wellbeing.interest, type: "select", required: true, max: 80, options: opts(kind === "wellbeing" ? t.wellbeing.interestWellbeing : t.wellbeing.interestClinic) },
+        { name: "dates", label: t.wellbeing.dates, type: "text", required: false, max: 120, hint: t.wellbeing.datesHint },
+        message(false, t.wellbeing.messageHint),
       ];
     case "consulting": {
       const k = c.consulting.form.fields;
@@ -77,7 +78,7 @@ export function formFields(kind: FormKind, c: Content): Field[] {
           type: "select",
           required: true,
           max: 120,
-          options: [...c.extras.consultingOfferOptions, ...c.consulting.services.categories.map((s) => ({ value: s.id, label: s.name })), { value: "unsure", label: "Not sure yet" }],
+          options: [...c.extras.consultingOfferOptions, ...c.consulting.services.categories.map((s) => ({ value: s.id, label: s.name })), { value: "unsure", label: t.notSureYet }],
         },
         { name: "challenge", label: k.challenge, type: "textarea", required: true, max: 2000, hint: k.challengeHint, wide: true },
         { name: "timing", label: k.timing, type: "select", required: false, max: 80, options: opts(k.timings) },
@@ -86,31 +87,31 @@ export function formFields(kind: FormKind, c: Content): Field[] {
     }
     case "workforce":
       return [
-        { name: "company", label: "Company", type: "text", required: true, autoComplete: "organization", max: 160 },
+        { name: "company", label: t.workforce.company, type: "text", required: true, autoComplete: "organization", max: 160 },
         name,
         email,
         phone,
-        { name: "industry", label: "Industry", type: "text", required: false, max: 120 },
-        { name: "roles", label: "Roles needed", type: "text", required: true, max: 300, hint: "List the job titles and how many people you need for each." },
-        { name: "headcount", label: "Number of employees required", type: "number", required: true, max: 6 },
-        { name: "location", label: "Work location", type: "text", required: true, max: 120 },
-        { name: "startDate", label: "Expected start date", type: "date", required: true, max: 10, hint: "Use your best estimate if the date is provisional." },
-        { name: "qualifications", label: "Required qualifications and experience", type: "text", required: false, max: 300 },
-        { name: "duration", label: "Contract duration", type: "text", required: false, max: 120 },
-        { name: "conditions", label: "Indicative employment conditions", type: "textarea", required: false, max: 1000, wide: true, hint: "Include working hours, contract type, pay range and any benefits you can offer." },
+        { name: "industry", label: t.workforce.industry, type: "text", required: false, max: 120 },
+        { name: "roles", label: t.workforce.roles, type: "text", required: true, max: 300, hint: t.workforce.rolesHint },
+        { name: "headcount", label: t.workforce.headcount, type: "number", required: true, max: 6 },
+        { name: "location", label: t.workforce.location, type: "text", required: true, max: 120 },
+        { name: "startDate", label: t.workforce.startDate, type: "date", required: true, max: 10, hint: t.workforce.startDateHint },
+        { name: "qualifications", label: t.workforce.qualifications, type: "text", required: false, max: 300 },
+        { name: "duration", label: t.workforce.duration, type: "text", required: false, max: 120 },
+        { name: "conditions", label: t.workforce.conditions, type: "textarea", required: false, max: 1000, wide: true, hint: t.workforce.conditionsHint },
       ];
     case "education":
       return [
         name,
         email,
         phone,
-        { ...country, label: "Country of origin", required: true },
-        { name: "level", label: "Study level", type: "select", required: true, max: 80, options: opts(["Bachelor’s", "Master’s", "Doctoral", "Not sure yet"]) },
-        { name: "programme", label: "Programme of interest", type: "text", required: false, max: 160 },
-        { name: "intake", label: "Preferred intake", type: "text", required: false, max: 80, hint: "For example: October 2027" },
-        { name: "background", label: "Educational background", type: "text", required: false, max: 300, hint: "For example, your most recent qualification and subject." },
-        { name: "support", label: "Support needed", type: "select", required: false, max: 100, options: opts(["Choosing a programme", "Understanding entry requirements", "Preparing application documents", "Other or not sure yet"]) },
-        message(false, "Please do not include identity documents or document numbers."),
+        { ...country, label: t.education.country, required: true },
+        { name: "level", label: t.education.level, type: "select", required: true, max: 80, options: opts(t.education.levels) },
+        { name: "programme", label: t.education.programme, type: "text", required: false, max: 160 },
+        { name: "intake", label: t.education.intake, type: "text", required: false, max: 80, hint: t.education.intakeHint },
+        { name: "background", label: t.education.background, type: "text", required: false, max: 300, hint: t.education.backgroundHint },
+        { name: "support", label: t.education.support, type: "select", required: false, max: 100, options: opts(t.education.supports) },
+        message(false, t.education.messageHint),
       ];
   }
 }

@@ -6,6 +6,7 @@ import type { Content } from "@/content";
 
 export function EducationProgrammes({ content }: { content: Content }) {
   const studyProgrammes = content.extras.studyProgrammes;
+  const t = content.text.education;
   const programmes = reviewMode ? studyProgrammes : [];
 
   return (
@@ -19,37 +20,37 @@ export function EducationProgrammes({ content }: { content: Content }) {
           <div className="lg:col-span-7">
             <p className="label flex items-center gap-2">
               <span className="h-1.5 w-1.5 rounded-full bg-green" aria-hidden />
-              Study programmes
+              {t.label}
             </p>
             <h2 id="programmes-title" className="mt-6 text-[clamp(2.75rem,1rem+6vw,7rem)] leading-[0.92] font-normal tracking-[-0.045em]">
-              Study in<br />Montenegro
+              {t.titleTop}<br />{t.titleBottom}
             </h2>
           </div>
           <div className="flex flex-col justify-end gap-6 lg:col-span-4 lg:col-start-9">
-            <p className="max-w-[24rem] text-[1.375rem] leading-[1.25] font-medium tracking-[-0.015em]">Get guidance on study options in Montenegro and preparing your application.</p>
+            <p className="max-w-[24rem] text-[1.375rem] leading-[1.25] font-medium tracking-[-0.015em]">{t.lede}</p>
           </div>
         </div>
 
         {programmes.length === 0 && (
-          <p className="mt-14 border-t border-navy pt-6 text-sm leading-relaxed text-navy/75">Programme listings are pending confirmation. You can already share your study interests and preferred intake.</p>
+          <p className="mt-14 border-t border-navy pt-6 text-sm leading-relaxed text-navy/75">{t.pending}</p>
         )}
 
         {programmes.length > 0 && (
           <ol className="mt-16 border-t border-navy md:mt-24">
             {programmes.map((programme, i) => {
               const facts = Object.entries({
-                Level: programme.level,
-                Duration: programme.duration,
-                ECTS: programme.ects,
-                "Language of instruction": programme.language,
-                Intake: programme.intake,
-                "Application deadline": programme.deadline,
+                [t.facts.level]: programme.level,
+                [t.facts.duration]: programme.duration,
+                [t.facts.ects]: programme.ects,
+                [t.facts.language]: programme.language,
+                [t.facts.intake]: programme.intake,
+                [t.facts.deadline]: programme.deadline,
               }).filter(([, value]) => value !== undefined);
               const details = Object.entries({
-                Tuition: programme.tuition,
-                "Admission requirements": programme.admissionRequirements,
-                "Required documents": programme.documents,
-                "Application process": programme.applicationProcess,
+                [t.details.tuition]: programme.tuition,
+                [t.details.admission]: programme.admissionRequirements,
+                [t.details.documents]: programme.documents,
+                [t.details.process]: programme.applicationProcess,
               }).filter(([, value]) => value !== undefined);
               return (
                 <li key={`${programme.institution}:${programme.name}:${programme.level}`} className="grid gap-10 border-b border-line py-12 lg:grid-cols-12 lg:gap-x-10 lg:py-16">
@@ -89,11 +90,11 @@ export function EducationProgrammes({ content }: { content: Content }) {
             {reviewMode && (
               <li id="india-partner" className="grid scroll-mt-24 gap-6 py-12 lg:grid-cols-12 lg:gap-x-10 lg:py-14">
                 <div className="lg:col-span-5">
-                  <p className="text-[0.675rem] font-medium tracking-[0.02em] uppercase"><span className="text-navy/50 tabular-nums">{String(programmes.length + 1).padStart(2, "0")}</span><span className="mx-3 text-navy/30">/</span>Education partner for India</p>
-                  <h3 id="india-partner-title" className="mt-6 text-[clamp(1.75rem,1rem+1.8vw,2.75rem)] leading-[1] font-normal tracking-[-0.035em]">ZT Group International</h3>
+                  <p className="text-[0.675rem] font-medium tracking-[0.02em] uppercase"><span className="text-navy/50 tabular-nums">{String(programmes.length + 1).padStart(2, "0")}</span><span className="mx-3 text-navy/30">/</span>{t.partnerLabel}</p>
+                  <h3 id="india-partner-title" className="mt-6 text-[clamp(1.75rem,1rem+1.8vw,2.75rem)] leading-[1] font-normal tracking-[-0.035em]">{t.partnerName}</h3>
                 </div>
                 <div className="flex flex-col gap-6 lg:col-span-6 lg:col-start-7">
-                  <p className="max-w-[30rem] text-[1.0625rem] leading-relaxed text-navy/80">Prospective students in India can ask about studying in Montenegro and the application support available.</p>
+                  <p className="max-w-[30rem] text-[1.0625rem] leading-relaxed text-navy/80">{t.partnerBody}</p>
                 </div>
               </li>
             )}
@@ -103,20 +104,14 @@ export function EducationProgrammes({ content }: { content: Content }) {
 
       <div className="container-page pb-12 md:pb-16">
         <section id="student-life" aria-labelledby="student-life-title" className="mt-5 scroll-mt-24 rounded-2xl bg-mist p-6 sm:p-8 lg:p-10">
-          <h3 id="student-life-title" className="text-2xl font-medium tracking-tight sm:text-3xl">Studying and living in Montenegro</h3>
+          <h3 id="student-life-title" className="text-2xl font-medium tracking-tight sm:text-3xl">{t.studentLifeTitle}</h3>
           <dl className="mt-6 grid gap-5 md:grid-cols-3">
-            <div className="border-t border-navy/15 pt-4">
-              <dt className="font-semibold">Culture beyond campus</dt>
-              <dd className="mt-2 text-sm leading-relaxed">Explore Podgorica’s museums and galleries and get to know Montenegro’s history and contemporary culture.</dd>
-            </div>
-            <div className="border-t border-navy/15 pt-4">
-              <dt className="font-semibold">Places to explore on weekends</dt>
-              <dd className="mt-2 text-sm leading-relaxed">Take a break on the Adriatic coast or spend time outdoors at Skadar Lake and in Montenegro’s mountain national parks.</dd>
-            </div>
-            <div className="border-t border-navy/15 pt-4">
-              <dt className="font-semibold">Plan your student budget</dt>
-              <dd className="mt-2 text-sm leading-relaxed">Compare campuses and intake dates. Budget for tuition, housing, transport and everyday expenses together.</dd>
-            </div>
+            {t.studentLife.map((item) => (
+              <div key={item.title} className="border-t border-navy/15 pt-4">
+                <dt className="font-semibold">{item.title}</dt>
+                <dd className="mt-2 text-sm leading-relaxed">{item.body}</dd>
+              </div>
+            ))}
           </dl>
         </section>
       </div>

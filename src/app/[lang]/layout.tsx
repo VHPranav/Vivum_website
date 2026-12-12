@@ -67,10 +67,11 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
           <Footer
             locale={lang}
             footer={c.footer}
+            text={c.text}
             carousel={c.home.network.items.map((it, k) => ({ src: it.src, caption: it.name, href: carouselArea[k] ?? "/" }))}
           />
-          <FloatingWhatsApp />
-          {!reviewMode && containerId && /^GTM-[A-Z0-9]+$/.test(containerId) && <Analytics containerId={containerId} />}
+          <FloatingWhatsApp text={c.text.site} />
+          {!reviewMode && containerId && /^GTM-[A-Z0-9]+$/.test(containerId) && <Analytics containerId={containerId} text={c.text.site} />}
         </SmoothScroll>
       </body>
     </html>

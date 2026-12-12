@@ -30,7 +30,7 @@ export const interimContact = {
   email: "sandrakordic8@gmail.com",
 };
 
-export function displayEmail(id: RouteId): string | null {
+export function displayEmail(id: RouteId, fallbackEmail: string = interimContact.email): string | null {
   const email = process.env[`VERIFIED_CONTACT_EMAIL_${id.toUpperCase()}`]?.trim();
-  return email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? email : id === "general" ? interimContact.email : null;
+  return email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? email : id === "general" ? fallbackEmail : null;
 }

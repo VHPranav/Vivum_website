@@ -29,6 +29,7 @@ function Plain({ title, items }: { title: string; items: readonly string[] }) {
 /** Extra detail for the Strategy and Process areas, shown as a collapsed block under the area row. */
 export function ConsultingDetail({ area, content }: { area: "strategy" | "process"; content: Content }) {
   const { consultingDetail } = content.extras;
+  const L = content.text.consultingLabels;
   const toggle = (
     <span aria-hidden="true" className="flex size-6 shrink-0 items-center justify-center border border-navy/30 text-base leading-none motion-safe:transition-transform group-open:rotate-45">+</span>
   );
@@ -38,7 +39,7 @@ export function ConsultingDetail({ area, content }: { area: "strategy" | "proces
     const d = consultingDetail.strategy;
     return (
       <details className="group mt-2 border-t border-line">
-        <summary className={summary}>{d.title}: documents, method and indicators {toggle}</summary>
+        <summary className={summary}>{d.title}: {L.detailSuffix} {toggle}</summary>
         <div className="grid gap-10 pt-4 pb-4 lg:grid-cols-12 lg:gap-x-10">
           <div className="lg:col-span-5">
             <p className={cap}>{d.label}</p>
@@ -72,7 +73,7 @@ export function ConsultingDetail({ area, content }: { area: "strategy" | "proces
               <span className="text-[0.675rem] font-medium text-navy/50 tabular-nums lg:col-span-1">{String(i + 1).padStart(2, "0")}</span>
               <div className="lg:col-span-4"><h4 className="text-[1.125rem] leading-tight font-medium">{name}</h4><p className={`${cap} mt-2`}>{time}</p></div>
               <p className="text-[0.875rem] leading-relaxed text-navy/85 lg:col-span-4">{body}</p>
-              <p className="text-[0.875rem] leading-relaxed lg:col-span-3"><span className={cap}>Result</span><br />{result}</p>
+              <p className="text-[0.875rem] leading-relaxed lg:col-span-3"><span className={cap}>{L.detailResult}</span><br />{result}</p>
             </li>
           ))}
         </ol>

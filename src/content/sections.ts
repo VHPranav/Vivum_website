@@ -17,11 +17,12 @@ import { landingContent } from "./en/landing";
 import { studyProgrammes } from "./en/study-programmes";
 import { wellbeingPathways, wellbeingOverview, appointmentRequest, appointmentAvailability } from "./en/wellbeing-pathways";
 import { workforceCta, workforceIntroduction } from "./en/workforce";
+import { siteText } from "./en/site-text";
 
 /** Top-level arrays and strings are wrapped as `{ items }` / `{ value }` so every section is an object. */
 export const enSections = {
   divisions: { items: divisions },
-  nav, ui, footer, formCopy,
+  nav, ui, footer, formCopy, siteText,
   home, consulting, about, areaPages, partnersPage,
   outRiftMediaPartner,
   pages, legalPages, contactPage,

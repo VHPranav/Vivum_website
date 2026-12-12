@@ -6,7 +6,7 @@ import { schemaTypes, sectionNames, sectionId } from "./cms/schema";
 
 const sectionTypeNames = new Set(sectionNames.map((n) => `section_${n}`));
 const GROUPS: [string, string[]][] = [
-  ["Site-wide", ["nav", "ui", "footer", "formCopy", "divisions"]],
+  ["Site-wide", ["siteText", "nav", "ui", "footer", "formCopy", "divisions", "contactPage"]],
   ["Home", ["home"]],
   ["About", ["about"]],
   ["Partners", ["partnersPage", "outRiftMediaPartner"]],
@@ -14,7 +14,7 @@ const GROUPS: [string, string[]][] = [
   ["Consulting", ["consulting", "consultingDetail", "consultingExamples", "consultingMatcher", "consultingTraining", "featuredConsultingOffers", "fractionalLeadershipOffer", "processLedAiOffer", "consultingOfferOptions"]],
   ["Workforce & Education", ["workforceStrings", "studyProgrammes"]],
   ["Area & landing pages", ["areaPages", "landingContent"]],
-  ["Other pages", ["pages", "legalPages", "contactPage"]],
+  ["Other pages", ["pages", "legalPages"]],
 ];
 
 export default defineConfig({

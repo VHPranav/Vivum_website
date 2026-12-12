@@ -2,7 +2,7 @@ import { WhatsAppIcon } from "./FloatingWhatsApp";
 import Link from "next/link";
 import { localePath, type Locale } from "@/i18n/config";
 import type { Content } from "@/content";
-import { displayEmail, interimContact, legalName, whatsappNumber } from "@/lib/site";
+import { displayEmail, whatsappNumber } from "@/lib/site";
 import { FillText } from "./motion/Text";
 import { FooterCarousel, type CarouselItem } from "./FooterCarousel";
 import { Wordmark } from "./Wordmark";
@@ -12,14 +12,14 @@ import { Wordmark } from "./Wordmark";
  * in as you scroll, a "Contact us" link, a row of square images (here: the four areas), small
  * square contact icons, and a thin bottom bar with legal links and the copyright line.
  */
-export function Footer({ locale, footer, carousel }: { locale: Locale; footer: Content["footer"]; carousel: CarouselItem[] }) {
+export function Footer({ locale, footer, text, carousel }: { locale: Locale; footer: Content["footer"]; text: Content["text"]; carousel: CarouselItem[] }) {
   const L = (href: string) => localePath(locale, href);
-  const email = displayEmail("general");
+  const email = displayEmail("general", text.contactDetails.email);
   return (
     <footer className="bg-[#f1f0ec] text-ink">
       <div className="container-page pt-28 md:pt-40">
         <div className="text-center">
-          <Link href={L("/")} aria-label="VIVUM Group home" className="mb-10 inline-flex">
+          <Link href={L("/")} aria-label={text.site.homeLabel} className="mb-10 inline-flex">
             <Wordmark />
           </Link>
           <FillText as="p" className="mx-auto max-w-[20ch] font-serif text-[clamp(2rem,1rem+2.9vw,3.6rem)] leading-[1.05] font-light tracking-[-0.02em] text-navy">
@@ -39,19 +39,19 @@ export function Footer({ locale, footer, carousel }: { locale: Locale; footer: C
 
       <div className="container-page">
         <div className="mt-16 flex justify-center gap-4 md:mt-24">
-          <a href={email ? `mailto:${email}` : L("/contact")} aria-label={`Email${email ? ` ${email}` : ""}`} className="flex h-10 w-10 items-center justify-center border border-ink/15 text-ink transition-colors hover:border-navy hover:text-navy">
+          <a href={email ? `mailto:${email}` : L("/contact")} aria-label={`${text.site.contactEmailLabel}${email ? ` ${email}` : ""}`} className="flex h-10 w-10 items-center justify-center border border-ink/15 text-ink transition-colors hover:border-navy hover:text-navy">
             <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth={1.2} aria-hidden>
               <rect x="1.5" y="3" width="13" height="10" />
               <path d="m2 3.5 6 5 6-5" />
             </svg>
           </a>
-          <a href={interimContact.phoneHref} className="link-u self-center text-sm">{interimContact.phone}</a>
+          <a href={text.contactDetails.phoneHref} className="link-u self-center text-sm">{text.contactDetails.phone}</a>
           {whatsappNumber ? (
-            <a href={`https://wa.me/${whatsappNumber.replace(/\D/g, "")}`} aria-label="WhatsApp" className="flex h-10 w-10 items-center justify-center border border-ink/15 text-ink hover:border-navy hover:text-navy">
+            <a href={`https://wa.me/${whatsappNumber.replace(/\D/g, "")}`} aria-label={text.site.whatsappShort} className="flex h-10 w-10 items-center justify-center border border-ink/15 text-ink hover:border-navy hover:text-navy">
               <WhatsAppIcon />
             </a>
           ) : (
-            <span aria-label="WhatsApp (number to be confirmed)" title="WhatsApp number to be confirmed" className="flex h-10 w-10 items-center justify-center border border-ink/15 text-ink/35">
+            <span aria-label={text.site.whatsappPendingLabel} title={text.site.whatsappPendingLabel} className="flex h-10 w-10 items-center justify-center border border-ink/15 text-ink/35">
               <WhatsAppIcon />
             </span>
           )}
@@ -70,7 +70,7 @@ export function Footer({ locale, footer, carousel }: { locale: Locale; footer: C
             ))}
           </ul>
           <p className="text-ink/45">
-            © {new Date().getFullYear()} {legalName} · English · Crnogorski (in preparation)
+            © {new Date().getFullYear()} {text.contactDetails.legalName} · {text.site.footerLanguages}
           </p>
         </div>
       </div>

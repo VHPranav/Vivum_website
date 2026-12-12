@@ -30,6 +30,8 @@ export function StepForm({
   areas,
   copy,
   workforceCta,
+  text,
+  generalArea,
   routes,
   defaultArea,
   fieldsByArea,
@@ -38,6 +40,8 @@ export function StepForm({
   areas: Area[];
   copy: Content["formCopy"];
   workforceCta: string;
+  text: Content["text"]["forms"];
+  generalArea: { name: string; description: string };
   routes: Record<RouteId, { team: string }>;
   defaultArea?: string;
   fieldsByArea: Record<FormKind, FormField[]>;
@@ -62,7 +66,7 @@ export function StepForm({
   const fields = fieldsByArea[kind];
   const detailFields = fields.filter((f) => f.type !== "textarea" && f.name !== "service");
   const messageField = fields.find((f) => f.type === "textarea")!;
-  const steps = ["Area", "Your details", "Your message"];
+  const steps = text.steps;
 
   // Jump back to the step holding a server-side error.
   useEffect(() => {
@@ -77,8 +81,8 @@ export function StepForm({
     const next: Record<string, string> = {};
     for (const n of names) {
       const el = f.elements.namedItem(n) as HTMLInputElement | null;
-      if (n === "service" && !area) next.service = "Please choose an area.";
-      else if (el && !el.checkValidity()) next[n] = el.type === "email" && el.value ? "Please enter a valid email address." : "This field is required.";
+      if (n === "service" && !area) next.service = text.chooseArea;
+      else if (el && !el.checkValidity()) next[n] = el.type === "email" && el.value ? text.emailInvalid : text.fieldRequired;
     }
     setLocal(next);
     return Object.keys(next).length === 0;
@@ -96,8 +100,8 @@ export function StepForm({
       <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease }} role="status" aria-live="polite">
         {!state.preview && <EnquiryConversion key={state.reference} division={state.route === "ayushLondon" || state.route === "ayushMontenegro" ? "wellbeing" : state.route} />}
         <p className="text-[0.75rem] text-ink/50">{copy.routedTo}: {r.team}</p>
-        <h3 className="mt-4 text-[clamp(2.25rem,1rem+3vw,4rem)] leading-[0.95] font-medium tracking-[-0.03em] text-navy">{state.preview ? "Preview complete — enquiry not sent." : copy.successTitle}</h3>
-        <p className="mt-6 max-w-md text-[1.05rem] leading-snug text-ink/80">{state.preview ? "Your form has been checked. Delivery is not connected in this review build; no enquiry has been sent or stored." : copy.successBody}</p>
+        <h3 className="mt-4 text-[clamp(2.25rem,1rem+3vw,4rem)] leading-[0.95] font-medium tracking-[-0.03em] text-navy">{state.preview ? text.previewTitle : copy.successTitle}</h3>
+        <p className="mt-6 max-w-md text-[1.05rem] leading-snug text-ink/80">{state.preview ? text.previewBody : copy.successBody}</p>
         {state.reference && <p className="mt-4 text-sm text-muted">Reference: {state.reference}</p>}
         <dl className="mt-10 max-w-xl">
           {state.summary.map((s) => (
@@ -144,7 +148,7 @@ export function StepForm({
       </div>
 
       {/* Progress */}
-      <ol className="grid grid-cols-3 gap-3" aria-label="Steps">
+      <ol className="grid grid-cols-3 gap-3" aria-label={text.stepsLabel}>
         {steps.map((s, i) => (
           <li key={s}>
             <button type="button" onClick={() => i < step && go(i)} disabled={i > step} aria-current={i === step ? "step" : undefined} className="block w-full text-left disabled:cursor-default">
@@ -167,9 +171,9 @@ export function StepForm({
         {/* 01 Area */}
         <Step show={step === 0}>
           <fieldset aria-describedby={errors.service ? "service-error" : undefined}>
-            <legend className="text-[0.75rem] text-ink/50">What would you like to talk about?</legend>
+            <legend className="text-[0.75rem] text-ink/50">{text.talkAbout}</legend>
             <ul className="mt-5 space-y-1">
-              {[...areas, { id: "general", name: "General enquiry", description: "Anything else, or not sure yet." }].map((a, i) => {
+              {[...areas, { id: "general", name: generalArea.name, description: generalArea.description }].map((a, i) => {
                 const on = area === a.id;
                 return (
                   <li key={a.id}>
@@ -209,7 +213,7 @@ export function StepForm({
 
         {/* 02 Details */}
         <Step show={step === 1}>
-          <h3 className="mb-3 text-2xl font-normal tracking-[-0.025em] text-navy md:text-3xl">A little about you.</h3>
+          <h3 className="mb-3 text-2xl font-normal tracking-[-0.025em] text-navy md:text-3xl">{text.aboutYou}</h3>
           <p className="text-[0.75rem] text-ink/50">
             {copy.routedTo}: <span className="text-navy">{route.team}</span>
           </p>
@@ -217,7 +221,7 @@ export function StepForm({
             {detailFields.map((f) => (
               <Field key={f.name} label={`${f.label}${f.required ? " *" : ` (${copy.optional})`}`} name={f.name} error={err(f.name)}>
                 {f.type === "select" ? (
-                  <SelectField id={`f-${f.name}`} name={f.name} label={f.label} required={f.required} options={f.options ?? []} invalid={!!errors[f.name]} describedBy={errors[f.name] ? `${f.name}-error` : undefined} />
+                  <SelectField id={`f-${f.name}`} name={f.name} label={f.label} placeholder={text.selectOption} required={f.required} options={f.options ?? []} invalid={!!errors[f.name]} describedBy={errors[f.name] ? `${f.name}-error` : undefined} />
                 ) : (
                   <input id={`f-${f.name}`} name={f.name} type={f.type === "number" ? "text" : f.type} inputMode={f.type === "number" ? "numeric" : undefined} pattern={f.type === "number" ? "[1-9][0-9]{0,4}" : undefined} required={f.required} maxLength={f.max} autoComplete={f.autoComplete} placeholder={f.name === "name" ? "Your full name" : f.name === "email" ? "you@example.com" : f.name === "phone" ? "+382 …" : f.label} className={line} aria-invalid={!!errors[f.name]} aria-describedby={f.hint ? `f-${f.name}-hint` : undefined} />
                 )}
@@ -231,7 +235,7 @@ export function StepForm({
         {/* 03 Message */}
         <Step show={step === 2}>
           <Field label={`${messageField.label}${messageField.required ? " *" : ` (${copy.optional})`}`} name={messageField.name} error={err(messageField.name)}>
-            <textarea key={messageField.name} id={`f-${messageField.name}`} name={messageField.name} required={messageField.required} maxLength={messageField.max} rows={4} placeholder={messageField.hint ?? "Tell us a little about what you need…"} className={`${line} resize-y`} aria-invalid={!!errors[messageField.name]} />
+            <textarea key={messageField.name} id={`f-${messageField.name}`} name={messageField.name} required={messageField.required} maxLength={messageField.max} rows={4} placeholder={messageField.hint ?? text.messagePlaceholder} className={`${line} resize-y`} aria-invalid={!!errors[messageField.name]} />
           </Field>
           <label className="mt-8 flex max-w-xl items-start gap-3 text-[0.8rem] leading-relaxed text-ink/60">
             <input type="checkbox" name="consent" value="yes" required className="mt-1 h-4 w-4 shrink-0 accent-navy" aria-invalid={!!errors.consent} />
@@ -250,7 +254,7 @@ export function StepForm({
             </button>
             <div className="flex items-center gap-6">
               <button type="submit" disabled={pending} className="group inline-flex min-h-12 items-center gap-5 rounded-full bg-navy px-7 text-sm font-medium text-white transition-colors hover:bg-navy-ink disabled:opacity-60">
-                {pending ? copy.sending : kind === "workforce" ? workforceCta : "Send enquiry"}
+                {pending ? copy.sending : kind === "workforce" ? workforceCta : text.send}
                 <Arrow className="transition-transform duration-500 group-hover:translate-x-1" />
               </button>
             </div>

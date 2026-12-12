@@ -38,14 +38,14 @@ export async function AreaRoute({ lang, id, enquiryCategory }: { lang: string; i
   const partner = reviewMode && id !== "consulting" ? c.partnersPage.items.find((item) => item.area === id) : undefined;
   return (
     <div className="service-page bg-white">
-    <AreaDetail page={page} others={others} locale={lang} otherLabel="Other areas" afterHero={id === "consulting" ? <ConsultingOffers content={c} /> : id === "wellbeing" && (
+    <AreaDetail page={page} others={others} locale={lang} otherLabel={c.text.wellbeingPage.otherAreas} afterHero={id === "consulting" ? <ConsultingOffers content={c} /> : id === "wellbeing" && (
       <section id="pathways" aria-labelledby="pathways-title" className="container-page scroll-mt-24 py-16 md:py-24">
-        <h2 id="pathways-title" className="display-m text-navy">Choose your wellbeing pathway</h2>
-        <h3 className="mt-10 text-xl font-medium text-navy">AYUSH clinics</h3>
+        <h2 id="pathways-title" className="display-m text-navy">{c.text.wellbeingPage.pathwaysTitle}</h2>
+        <h3 className="mt-10 text-xl font-medium text-navy">{c.text.wellbeingPage.clinicsTitle}</h3>
         <div className="relative mx-auto mt-6 max-w-6xl pt-32 pb-40 min-[900px]:py-0">
           <div className="relative aspect-[2400/1120]">
           <Image src="/images/europe-dots.svg" alt="" fill unoptimized className="pointer-events-none object-contain brightness-[.62] saturate-125" />
-          <ul aria-label="AYUSH locations">
+          <ul aria-label={c.text.wellbeingPage.clinicsMapLabel}>
             {wellbeingPathways.filter((entry) => "mapPosition" in entry).map((entry) => {
               const isLondon = entry.slug === "ayush-london";
               return (
@@ -71,7 +71,7 @@ export async function AreaRoute({ lang, id, enquiryCategory }: { lang: string; i
           </ul>
           </div>
         </div>
-        <h3 className="mt-10 text-xl font-medium text-navy">Multi-day programmes</h3>
+        <h3 className="mt-10 text-xl font-medium text-navy">{c.text.wellbeingPage.programmesTitle}</h3>
         {wellbeingPathways.filter((entry) => entry.slug === "programmes").map((entry) => (
           <Link key={entry.slug} href={localePath(lang, `/wellbeing/${entry.slug}`)} className="mx-auto mt-6 grid max-w-2xl overflow-hidden rounded-xl border border-line bg-white text-navy shadow-sm hover:border-navy sm:grid-cols-[12rem_1fr]">
             <span className="relative block aspect-[3/1] sm:aspect-auto">
@@ -88,30 +88,30 @@ export async function AreaRoute({ lang, id, enquiryCategory }: { lang: string; i
         ))}
       </section>
     )}>
-      {id === "wellbeing" && <AyurvedaIntroduction />}
+      {id === "wellbeing" && <AyurvedaIntroduction content={c} />}
       {id === "education" && <EducationProgrammes content={c} />}
       {partner && <PartnerFeature partner={partner} id={id === "education" ? "academic-partner" : undefined} />}
-      <LandingSections content={landingContent[id]} workforce={id === "workforce"} />
+      <LandingSections content={landingContent[id]} workforce={id === "workforce"} text={c.text.landing} />
       <ContactSection
         c={c}
         locale={lang}
         kind={id}
         head={id === "education"
           ? {
-              label: "Student enquiries",
-              title: "Ask about studying in Montenegro",
-              lede: "Share your study interests and preferred intake so VIVUM can guide you. Submit formal applications through the university’s admissions process.",
+              label: c.text.education.enquiryHead.label,
+              title: c.text.education.enquiryHead.title,
+              lede: c.text.education.enquiryHead.lede,
             }
           : id === "wellbeing"
             ? { label: c.divisions.find((division) => division.id === id)!.name, title: page.cta.label, lede: appointmentAvailability }
             : id === "workforce"
               ? {
-                  label: "Employer enquiries",
+                  label: c.text.workforcePage.enquiryLabel,
                   title: page.cta.label,
-                  lede: "Share your hiring requirements so VIVUM can introduce you to Kinster.",
+                  lede: c.text.workforcePage.enquiryLede,
                 }
-              : { label: page.cta.label, title: "Let’s discuss your next step.", lede: landingContent[id].audience }}
-        submitLabel={id === "education" ? "Send student enquiry" : page.cta.label}
+              : { label: page.cta.label, title: c.text.areaEnquiry.defaultTitle, lede: landingContent[id].audience }}
+        submitLabel={id === "education" ? c.text.education.enquiryHead.submit : page.cta.label}
         defaultCategory={consultingSelection}
       />
     </AreaDetail>

@@ -3,14 +3,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { isLocale, localePath } from "@/i18n/config";
 import { getContent } from "@/content";
-import {
-  contactRoutes,
-  displayEmail,
-  interimContact,
-  legalName,
-  whatsappNumber,
-  type RouteId,
-} from "@/lib/site";
+import { displayEmail, whatsappNumber, type RouteId } from "@/lib/site";
 import { SplitLines } from "@/components/motion/Text";
 import { StepForm } from "@/components/forms/StepForm";
 import { formFields, formKinds, type FormKind, type Field } from "@/lib/forms";
@@ -28,9 +21,9 @@ export async function generateMetadata({
   };
 }
 
-function ContactEmail({ route }: { route: RouteId }) {
-  const email = displayEmail(route);
-  return email ? <a className="link-u break-words" href={`mailto:${email}`}>{email}</a> : "Email to be confirmed";
+function ContactEmail({ route, fallback, pending }: { route: RouteId; fallback: string; pending: string }) {
+  const email = displayEmail(route, fallback);
+  return email ? <a className="link-u break-words" href={`mailto:${email}`}>{email}</a> : pending;
 }
 
 const areaRoutes: RouteId[] = [
@@ -88,17 +81,17 @@ export default async function ContactPage({
               <div className="grid grid-cols-2 gap-x-6 gap-y-8 md:grid-cols-3">
                 <div className="col-span-2 md:col-span-1">
                   <h2 className="border-b border-ink/15 pb-2 text-[1.35rem] font-medium tracking-[-0.01em] text-ink">
-                    {contactRoutes.general.team}
+                    {c.text.contactDetails.routes.general.team}
                   </h2>
                   <ul className="mt-3 space-y-1.5 text-[0.75rem] text-ink/80">
-                    <li>{legalName}</li>
-                    <li>Montenegro</li>
+                    <li>{c.text.contactDetails.legalName}</li>
+                    <li>{c.text.contact.country}</li>
                     <li>
-                      <ContactEmail route="general" />
+                      <ContactEmail route="general" fallback={c.text.contactDetails.email} pending={c.text.contact.emailPending} />
                     </li>
-                    <li><a className="link-u" href={interimContact.phoneHref}>{interimContact.phone}</a></li>
+                    <li><a className="link-u" href={c.text.contactDetails.phoneHref}>{c.text.contactDetails.phone}</a></li>
                     <li>
-                      {whatsappNumber ? <a href={`https://wa.me/${whatsappNumber.slice(1)}`}>Message us on WhatsApp</a> : "WhatsApp number to be confirmed"}
+                      {whatsappNumber ? <a href={`https://wa.me/${whatsappNumber.slice(1)}`}>{c.text.contact.whatsappMessage}</a> : c.text.contact.whatsappPending}
                     </li>
                   </ul>
                 </div>
@@ -112,8 +105,8 @@ export default async function ContactPage({
                       }
                     </h2>
                     <ul className="mt-3 space-y-1.5 text-[0.75rem] text-ink/80">
-                      <li>{contactRoutes[rid].team}</li>
-                      <li><ContactEmail route={rid} /></li>
+                      <li>{c.text.contactDetails.routes[rid].team}</li>
+                      <li><ContactEmail route={rid} fallback={c.text.contactDetails.email} pending={c.text.contact.emailPending} /></li>
                     </ul>
                   </div>
                 ))}
@@ -170,7 +163,9 @@ export default async function ContactPage({
               areas={c.divisions.map((d) => ({ id: d.id, name: d.name, description: d.description }))}
               copy={c.formCopy}
               workforceCta={c.extras.workforceCta}
-              routes={contactRoutes}
+              text={c.text.forms}
+              generalArea={{ name: c.text.contact.generalOption, description: c.text.contact.generalDescription }}
+              routes={c.text.contactDetails.routes}
               defaultArea={area}
               fieldsByArea={Object.fromEntries(formKinds.map((kind) => [kind, formFields(kind, c)])) as Record<FormKind, Field[]>}
             />

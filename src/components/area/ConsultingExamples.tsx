@@ -5,14 +5,15 @@ const cap = "text-[0.675rem] font-medium tracking-[0.02em] uppercase";
 
 export function ConsultingExamples({ content }: { content: Content }) {
   const consultingExamples = content.extras.consultingExamples;
+  const L = content.text.consultingLabels;
   return (
     <section id="in-practice" aria-labelledby="in-practice-title" className="scroll-mt-24">
       <div className="grid gap-6 lg:grid-cols-12 lg:gap-x-10">
         <div className="lg:col-span-6">
-          <p className="label flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full bg-green" aria-hidden />Examples</p>
-          <h3 id="in-practice-title" className="mt-6 text-[clamp(2.5rem,1rem+5vw,5.5rem)] leading-[0.95] font-normal tracking-[-0.045em]">In practice</h3>
+          <p className="label flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full bg-green" aria-hidden />{L.examplesLabel}</p>
+          <h3 id="in-practice-title" className="mt-6 text-[clamp(2.5rem,1rem+5vw,5.5rem)] leading-[0.95] font-normal tracking-[-0.045em]">{L.examplesTitle}</h3>
         </div>
-        <p className="max-w-[26rem] self-end text-[1.0625rem] leading-relaxed text-navy/80 lg:col-span-4 lg:col-start-9">Illustrative examples of what a VIVUM engagement could deliver and how to measure the result.</p>
+        <p className="max-w-[26rem] self-end text-[1.0625rem] leading-relaxed text-navy/80 lg:col-span-4 lg:col-start-9">{L.examplesLede}</p>
       </div>
       <ol className="mt-12 border-t border-navy md:mt-16">
         {consultingExamples.map((example, index) => (
@@ -29,10 +30,10 @@ export function ConsultingExamples({ content }: { content: Content }) {
                 <div>
                   <dl className="border-t border-navy">
                     {[
-                      ["Business problem", example.problem],
-                      ["Proposed improvement", example.improvement],
-                      ["VIVUM and partner roles", example.delivery],
-                      ["What to measure", example.measures],
+                      [L.examplesProblem, example.problem],
+                      [L.examplesImprovement, example.improvement],
+                      [L.examplesRoles, example.delivery],
+                      [L.examplesMeasure, example.measures],
                     ].map(([k, v]) => (
                       <div key={k} className="grid gap-1.5 border-b border-line py-4 md:grid-cols-[10rem_minmax(0,1fr)] md:gap-6">
                         <dt className={cap}>{k}</dt>

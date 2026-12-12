@@ -1,13 +1,14 @@
 import type { LandingContent } from "@/content/en/landing";
+import type { Content } from "@/content";
 
-export function LandingSections({ content, workforce }: { content: LandingContent; workforce: boolean }) {
+export function LandingSections({ content, workforce, text: t }: { content: LandingContent; workforce: boolean; text: Content["text"]["landing"] }) {
   return (
     <>
       <section id={workforce ? "recruitment-process" : undefined} aria-labelledby="process-title" className="scroll-mt-24 bg-white py-16 md:py-24">
         <div className="container-page grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <p className="label">How it works</p>
-            <h2 id="process-title" className="heading-section mt-4 text-navy">{workforce ? "How recruitment works" : "A clear next step, at every stage."}</h2>
+            <p className="label">{t.howLabel}</p>
+            <h2 id="process-title" className="heading-section mt-4 text-navy">{workforce ? t.workforceProcessTitle : t.processTitle}</h2>
             <p className="mt-5 leading-relaxed text-navy/70">{content.audience}</p>
           </div>
           <ol className="border-t border-navy/15 lg:col-span-7 lg:col-start-6">
@@ -26,8 +27,8 @@ export function LandingSections({ content, workforce }: { content: LandingConten
       <section aria-labelledby="responsibilities-title" className="container-page py-16 md:py-24">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-4">
-            <p className="label">Roles and responsibilities</p>
-            <h2 id="responsibilities-title" className="heading-section mt-4 text-navy">Who does what.</h2>
+            <p className="label">{t.rolesLabel}</p>
+            <h2 id="responsibilities-title" className="heading-section mt-4 text-navy">{t.rolesTitle}</h2>
           </div>
           <div className="lg:col-span-8">
             <div className={`grid gap-8 ${content.responsibilities.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3"}`}>
@@ -46,8 +47,8 @@ export function LandingSections({ content, workforce }: { content: LandingConten
       <section aria-labelledby="faq-title" className="bg-[#f1f0ec] py-16 md:py-24">
         <div className="container-page grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <p className="label">Frequently asked questions</p>
-            <h2 id="faq-title" className="heading-section mt-4 text-navy">Before you enquire.</h2>
+            <p className="label">{t.faqLabel}</p>
+            <h2 id="faq-title" className="heading-section mt-4 text-navy">{t.faqTitle}</h2>
           </div>
           <div className="border-t border-navy/15 lg:col-span-7 lg:col-start-6">
             {content.faq.map((item) => (

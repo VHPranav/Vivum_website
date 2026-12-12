@@ -13,7 +13,7 @@ import { FillText } from "@/components/motion/Text";
  * Facts (Tresmares "grid numbers — vertical"): sticky intro text on the left, two staggered
  * columns of outlined cards with large serif figures on the right, rising in as they arrive.
  */
-export function FactsGrid({ locale, facts }: { locale: Locale; facts: Content["home"]["facts"] }) {
+export function FactsGrid({ locale, facts, text }: { locale: Locale; facts: Content["home"]["facts"]; text: Content["text"]["home"] }) {
   const colA = facts.items.filter((_, i) => i % 2 === 0);
   const colB = facts.items.filter((_, i) => i % 2 === 1);
   const card = (f: { k: string; v: string }) => (
@@ -23,7 +23,7 @@ export function FactsGrid({ locale, facts }: { locale: Locale; facts: Content["h
     </li>
   );
   return (
-    <section aria-label="VIVUM in figures" className="py-24 md:py-40">
+    <section aria-label={text.figuresLabel} className="py-24 md:py-40">
       <div className="container-page grid gap-14 lg:grid-cols-12">
         <div className="lg:col-span-3 lg:col-start-2">
           <div className="lg:sticky lg:top-[38svh]">
@@ -88,7 +88,7 @@ export function WhyGrid({ label, title, items }: { label: string; title: string;
  * in from the right), a centred paragraph inside the ring, and a halftone dot map with pulsing
  * location markers that show a tooltip on hover or tap.
  */
-export function NetworkWheel({ network }: { network: Content["home"]["network"] }) {
+export function NetworkWheel({ network, text }: { network: Content["home"]["network"]; text: Content["text"]["home"] }) {
   const root = useRef<HTMLElement>(null);
   const [open, setOpen] = useState<number | null>(null);
   const n = network.items.length;
@@ -151,7 +151,7 @@ export function NetworkWheel({ network }: { network: Content["home"]["network"] 
       </div>
 
       <div className="relative mx-auto aspect-[2400/1120] w-screen max-w-none">
-        <Image src="/images/europe-dots.svg" alt="Map of Europe with VIVUM locations" fill unoptimized className="object-contain" />
+        <Image src="/images/europe-dots.svg" alt={text.mapAlt} fill unoptimized className="object-contain" />
         {network.locations.map((loc, i) => (
           <div key={loc.name} className="absolute" style={{ left: loc.left, top: loc.top }}>
             <button
