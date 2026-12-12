@@ -1,6 +1,5 @@
 import { localePath, type Locale } from "@/i18n/config";
 import Link from "next/link";
-import { workforceCta } from "@/content/en/workforce";
 import type { Content } from "@/content";
 import { contactRoutes, displayEmail, interimContact, whatsappNumber, type RouteId } from "@/lib/site";
 import { formFields, type FormKind } from "@/lib/forms";
@@ -58,7 +57,7 @@ export function ContactSection({
           {kind === "general" && (
             <>
               <div className="mt-6 flex flex-wrap gap-x-5 gap-y-3 text-sm font-medium text-navy">
-                <Link href={localePath(locale, "/workforce#enquiry")} className="link-u">{workforceCta}</Link>
+                <Link href={localePath(locale, "/workforce#enquiry")} className="link-u">{c.extras.workforceCta}</Link>
                 <Link href={localePath(locale, "/education#enquiry")} className="link-u">Enquire about study programmes</Link>
               </div>
               <dl className="mt-10 divide-y divide-line border-y border-line text-sm">

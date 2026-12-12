@@ -19,7 +19,7 @@ export async function submitEnquiry(_prev: FormState, formData: FormData): Promi
   if (!(formKinds as readonly string[]).includes(kind) || !isLocale(lang)) {
     return { status: "error", errors: { _form: "Something went wrong. Please reload the page and try again." }, values: {} };
   }
-  const c = getContent(lang);
+  const c = await getContent(lang);
   const fields = formFields(kind, c);
 
   const values: Record<string, string> = {};

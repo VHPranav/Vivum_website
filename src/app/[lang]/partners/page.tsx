@@ -8,7 +8,7 @@ import { PartnersPage } from "@/components/partners/PartnersPage";
 export async function generateMetadata({ params }: PageProps<"/[lang]/partners">): Promise<Metadata> {
   const { lang } = await params;
   if (!isLocale(lang)) return {};
-  const c = getContent(lang);
+  const c = await getContent(lang);
   return { title: c.pages.partners.label, description: c.partnersPage.lede, alternates: { canonical: localePath(lang, "/partners") } };
 }
 
@@ -16,6 +16,6 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/partners">
 export default async function Page({ params }: PageProps<"/[lang]/partners">) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
-  const c = getContent(lang);
+  const c = await getContent(lang);
   return <PartnersPage p={reviewMode ? c.partnersPage : { ...c.partnersPage, items: [] }} divisions={c.divisions} locale={lang} />;
 }

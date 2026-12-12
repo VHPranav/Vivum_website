@@ -3,7 +3,6 @@
 import { EnquiryConversion } from "@/components/Analytics";
 
 import Link from "next/link";
-import { workforceCta } from "@/content/en/workforce";
 import { startTransition, useActionState, useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
 import { submitEnquiry } from "@/lib/enquiry";
@@ -30,6 +29,7 @@ export function StepForm({
   locale,
   areas,
   copy,
+  workforceCta,
   routes,
   defaultArea,
   fieldsByArea,
@@ -37,6 +37,7 @@ export function StepForm({
   locale: Locale;
   areas: Area[];
   copy: Content["formCopy"];
+  workforceCta: string;
   routes: Record<RouteId, { team: string }>;
   defaultArea?: string;
   fieldsByArea: Record<FormKind, FormField[]>;

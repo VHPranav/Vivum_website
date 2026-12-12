@@ -1,9 +1,10 @@
-import { consultingExamples } from "@/content/en/consulting-examples";
+import type { Content } from "@/content";
 import { Arrow } from "@/components/ui/Kit";
 
 const cap = "text-[0.675rem] font-medium tracking-[0.02em] uppercase";
 
-export function ConsultingExamples() {
+export function ConsultingExamples({ content }: { content: Content }) {
+  const consultingExamples = content.extras.consultingExamples;
   return (
     <section id="in-practice" aria-labelledby="in-practice-title" className="scroll-mt-24">
       <div className="grid gap-6 lg:grid-cols-12 lg:gap-x-10">

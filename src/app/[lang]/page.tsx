@@ -13,7 +13,7 @@ import { ContactSection } from "@/components/forms/ContactSection";
 export async function generateMetadata({ params }: PageProps<"/[lang]">): Promise<Metadata> {
   const { lang } = await params;
   if (!isLocale(lang)) return {};
-  const { home } = getContent(lang);
+  const { home } = await getContent(lang);
   return { title: { absolute: home.meta.title }, description: home.meta.description, alternates: { canonical: localePath(lang, "/") } };
 }
 
@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]">): Promis
 export default async function HomePage({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
-  const c = getContent(lang);
+  const c = await getContent(lang);
   const h = c.home;
   const events = await getUpcomingEvents(lang);
 

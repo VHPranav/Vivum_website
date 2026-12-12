@@ -1,4 +1,3 @@
-import { consultingOfferOptions } from "@/content/en/consulting-offers";
 // Form definitions shared by the client form and the server-side validator, so both enforce
 // the same fields. One tailored form per area (Sandra, 12 Nov) plus a general form with an area
 // selector. No health data or identity documents are collected.
@@ -78,7 +77,7 @@ export function formFields(kind: FormKind, c: Content): Field[] {
           type: "select",
           required: true,
           max: 120,
-          options: [...consultingOfferOptions, ...c.consulting.services.categories.map((s) => ({ value: s.id, label: s.name })), { value: "unsure", label: "Not sure yet" }],
+          options: [...c.extras.consultingOfferOptions, ...c.consulting.services.categories.map((s) => ({ value: s.id, label: s.name })), { value: "unsure", label: "Not sure yet" }],
         },
         { name: "challenge", label: k.challenge, type: "textarea", required: true, max: 2000, hint: k.challengeHint, wide: true },
         { name: "timing", label: k.timing, type: "select", required: false, max: 80, options: opts(k.timings) },

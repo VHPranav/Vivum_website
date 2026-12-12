@@ -2,9 +2,10 @@ import Image from "next/image";
 import { EnquiryAnchor } from "@/components/forms/EnquiryAnchor";
 import { Arrow } from "@/components/ui/Kit";
 import { reviewMode } from "@/lib/site";
-import { studyProgrammes } from "@/content/en/study-programmes";
+import type { Content } from "@/content";
 
-export function EducationProgrammes() {
+export function EducationProgrammes({ content }: { content: Content }) {
+  const studyProgrammes = content.extras.studyProgrammes;
   const programmes = reviewMode ? studyProgrammes : [];
 
   return (

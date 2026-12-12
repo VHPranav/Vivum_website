@@ -17,13 +17,13 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/[lang]/[legal]">): Promise<Metadata> {
   const { lang, legal } = await params;
   if (!isLocale(lang) || !isSlug(legal)) return {};
-  return { title: getContent(lang).legalPages[legal].title, robots: { index: false } };
+  return { title: (await getContent(lang)).legalPages[legal].title, robots: { index: false } };
 }
 
 export default async function LegalPage({ params }: PageProps<"/[lang]/[legal]">) {
   const { lang, legal } = await params;
   if (!isLocale(lang) || !isSlug(legal)) notFound();
-  const page = getContent(lang).legalPages[legal];
+  const page = (await getContent(lang)).legalPages[legal];
   return (
     <section className="container-page pt-36 pb-24 text-navy md:pt-48 md:pb-32">
       <div className="grid gap-10 lg:grid-cols-12 lg:gap-x-10">

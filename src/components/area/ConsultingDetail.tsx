@@ -1,4 +1,4 @@
-import { consultingDetail } from "@/content/en/consulting-detail";
+import type { Content } from "@/content";
 
 const cap = "text-[0.675rem] font-medium tracking-[0.02em] uppercase";
 
@@ -27,7 +27,8 @@ function Plain({ title, items }: { title: string; items: readonly string[] }) {
 }
 
 /** Extra detail for the Strategy and Process areas, shown as a collapsed block under the area row. */
-export function ConsultingDetail({ area }: { area: "strategy" | "process" }) {
+export function ConsultingDetail({ area, content }: { area: "strategy" | "process"; content: Content }) {
+  const { consultingDetail } = content.extras;
   const toggle = (
     <span aria-hidden="true" className="flex size-6 shrink-0 items-center justify-center border border-navy/30 text-base leading-none motion-safe:transition-transform group-open:rotate-45">+</span>
   );

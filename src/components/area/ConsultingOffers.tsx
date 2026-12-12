@@ -1,4 +1,3 @@
-import { outRiftMediaPartner } from "@/content/en/partners";
 import { PartnerFeature } from "./PartnerFeature";
 import { ConsultingMatcher } from "./ConsultingMatcher";
 import { ConsultingDetail } from "./ConsultingDetail";
@@ -6,8 +5,7 @@ import { ConsultingTraining } from "./ConsultingTraining";
 import { ConsultingExamples } from "./ConsultingExamples";
 import { SplitLines } from "@/components/motion/Text";
 import Image from "next/image";
-import { consulting } from "@/content/en/consulting";
-import { featuredConsultingOffers, fractionalLeadershipOffer, processLedAiOffer } from "@/content/en/consulting-offers";
+import type { Content } from "@/content";
 import { reviewMode } from "@/lib/site";
 import { Arrow } from "@/components/ui/Kit";
 
@@ -34,7 +32,9 @@ function Cta({ href, children, label }: { href: string; children: React.ReactNod
   );
 }
 
-export function ConsultingOffers() {
+export function ConsultingOffers({ content }: { content: Content }) {
+  const { consulting } = content;
+  const { outRiftMediaPartner, featuredConsultingOffers, fractionalLeadershipOffer, processLedAiOffer } = content.extras;
   return (
     <>
     <section id="services" aria-labelledby="consulting-offers" className="service-overview service-overview--orange scroll-mt-24 space-y-[8vw] px-5 py-[8vw] text-navy md:space-y-[6vw] md:px-[2.4vw] md:py-[7vw]">
@@ -115,7 +115,7 @@ export function ConsultingOffers() {
                 </div>
               </details>
 
-              {(category.id === "strategy" || category.id === "process") && <ConsultingDetail area={category.id} />}
+              {(category.id === "strategy" || category.id === "process") && <ConsultingDetail area={category.id} content={content} />}
 
               {category.id === "ai" && (
                 <section id="process-led-ai-strategy" aria-labelledby="process-led-ai-title" className="mt-10 scroll-mt-24 border-t border-line pt-10">
@@ -177,9 +177,9 @@ export function ConsultingOffers() {
         })}
       </div>
 
-      <ConsultingTraining />
+      <ConsultingTraining content={content} />
 
-      <ConsultingExamples />
+      <ConsultingExamples content={content} />
 
       <div className="flex justify-end">
         <a href="#enquiry" className="inline-flex min-h-12 items-center bg-navy px-7 text-[0.825rem] font-medium text-white transition-colors hover:bg-navy/90">Discuss your business needs</a>
@@ -204,7 +204,7 @@ export function ConsultingOffers() {
         </div>
       </section>
     )}
-    <ConsultingMatcher />
+    <ConsultingMatcher content={content} />
 
     {reviewMode && <PartnerFeature partner={outRiftMediaPartner} id="digital-delivery" />}
 

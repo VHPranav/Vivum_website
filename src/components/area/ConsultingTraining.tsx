@@ -1,10 +1,11 @@
-import { consultingTraining as t } from "@/content/en/consulting-training";
+import type { Content } from "@/content";
 import { Arrow } from "@/components/ui/Kit";
 
 const cap = "text-[0.675rem] font-medium tracking-[0.02em] uppercase";
 
 /** Seven trainings as hairline-ruled, collapsed rows. Content from the Problems We Solve document. */
-export function ConsultingTraining() {
+export function ConsultingTraining({ content }: { content: Content }) {
+  const t = content.extras.consultingTraining;
   return (
     <section id="training" aria-labelledby="training-title" className="scroll-mt-24">
       <div className="grid gap-6 lg:grid-cols-12 lg:gap-x-10">

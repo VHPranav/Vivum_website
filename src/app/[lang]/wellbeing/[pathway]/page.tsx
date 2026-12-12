@@ -3,7 +3,7 @@ import { Hero } from "@/components/home/Hero";
 import { notFound } from "next/navigation";
 import { ContactSection } from "@/components/forms/ContactSection";
 import { getContent } from "@/content";
-import { appointmentAvailability, appointmentRequest, programmeCatalogue, wellbeingPathways } from "@/content/en/wellbeing-pathways";
+import { programmeCatalogue, wellbeingPathways as staticPathways } from "@/content/en/wellbeing-pathways";
 import { isLocale, localePath } from "@/i18n/config";
 
 type Props = PageProps<"/[lang]/wellbeing/[pathway]">;
@@ -11,13 +11,14 @@ type Props = PageProps<"/[lang]/wellbeing/[pathway]">;
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return wellbeingPathways.map(({ slug }) => ({ pathway: slug }));
+  return staticPathways.map(({ slug }) => ({ pathway: slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { lang, pathway } = await params;
-  const entry = wellbeingPathways.find(({ slug }) => slug === pathway);
-  if (!entry || !isLocale(lang)) notFound();
+  if (!isLocale(lang)) notFound();
+  const entry = (await getContent(lang)).extras.wellbeingPathways.find(({ slug }) => slug === pathway);
+  if (!entry) notFound();
   return {
     title: entry.name,
     description: entry.description,
@@ -27,8 +28,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function Page({ params }: Props) {
   const { lang, pathway } = await params;
-  const entry = wellbeingPathways.find(({ slug }) => slug === pathway);
-  if (!entry || !isLocale(lang)) notFound();
+  if (!isLocale(lang)) notFound();
+  const c = await getContent(lang);
+  const { appointmentAvailability, appointmentRequest } = c.extras;
+  const entry = c.extras.wellbeingPathways.find(({ slug }) => slug === pathway);
+  if (!entry) notFound();
 
   const catalogue = programmeCatalogue.map((item) => ({
     name: item.name, intro: item.objective,
@@ -52,7 +56,7 @@ export default async function Page({ params }: Props) {
             : "Clinic address, opening hours and contact details are to be confirmed. Use the appointment request form to share your preferences.",
           link: { label: "Explore all wellbeing pathways", href: "/wellbeing#pathways" },
         }}
-        ui={getContent(lang).ui}
+        ui={c.ui}
         statementId="location-intro"
         wash
         compactIntro
@@ -77,7 +81,7 @@ export default async function Page({ params }: Props) {
           ))}
         </section>
       )}
-      <ContactSection c={getContent(lang)} locale={lang} kind={entry.kind}
+      <ContactSection c={c} locale={lang} kind={entry.kind}
         submitLabel={appointmentRequest}
         head={{ label: entry.name, title: appointmentRequest, lede: appointmentAvailability }}
       />

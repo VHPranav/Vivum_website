@@ -51,7 +51,7 @@ export const viewport: Viewport = { themeColor: "#fbfaf6" };
 export default async function RootLayout({ children, params }: LayoutProps<"/[lang]">) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
-  const c = getContent(lang);
+  const c = await getContent(lang);
 
   return (
     <html lang={localeLabels[lang].htmlLang} className={`${sans.variable}`} suppressHydrationWarning>

@@ -4,7 +4,6 @@ import { EducationProgrammes } from "./EducationProgrammes";
 import { ConsultingOffers } from "./ConsultingOffers";
 import { Arrow } from "@/components/ui/Kit";
 import Link from "next/link";
-import { appointmentAvailability, wellbeingPathways } from "@/content/en/wellbeing-pathways";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { isLocale, localePath } from "@/i18n/config";
@@ -15,19 +14,19 @@ import type { DivisionId } from "@/content/en/common";
 import { AreaDetail } from "./AreaDetail";
 import { LandingSections } from "./LandingSections";
 import { PartnerFeature } from "./PartnerFeature";
-import { landingContent } from "@/content/en/landing";
 import { ContactSection } from "@/components/forms/ContactSection";
 
-export function areaMetadata(lang: string, id: DivisionId): Metadata {
+export async function areaMetadata(lang: string, id: DivisionId): Promise<Metadata> {
   if (!isLocale(lang)) return {};
-  const c = getContent(lang);
+  const c = await getContent(lang);
   const d = c.divisions.find((x) => x.id === id)!;
   return { title: d.name, description: c.areaPages[id].lede, alternates: { canonical: localePath(lang, d.href) } };
 }
 
-export function AreaRoute({ lang, id, enquiryCategory }: { lang: string; id: DivisionId; enquiryCategory?: string }) {
+export async function AreaRoute({ lang, id, enquiryCategory }: { lang: string; id: DivisionId; enquiryCategory?: string }) {
   if (!isLocale(lang)) notFound();
-  const c = getContent(lang);
+  const c = await getContent(lang);
+  const { wellbeingPathways, appointmentAvailability, landingContent } = c.extras;
   const others = c.divisions
     .filter((d) => d.id !== id)
     .map((d) => ({ id: d.id, href: d.href, title: c.areaPages[d.id].title, lede: d.description, facts: c.areaPages[d.id].facts }));
@@ -39,7 +38,7 @@ export function AreaRoute({ lang, id, enquiryCategory }: { lang: string; id: Div
   const partner = reviewMode && id !== "consulting" ? c.partnersPage.items.find((item) => item.area === id) : undefined;
   return (
     <div className="service-page bg-white">
-    <AreaDetail page={page} others={others} locale={lang} otherLabel="Other areas" afterHero={id === "consulting" ? <ConsultingOffers /> : id === "wellbeing" && (
+    <AreaDetail page={page} others={others} locale={lang} otherLabel="Other areas" afterHero={id === "consulting" ? <ConsultingOffers content={c} /> : id === "wellbeing" && (
       <section id="pathways" aria-labelledby="pathways-title" className="container-page scroll-mt-24 py-16 md:py-24">
         <h2 id="pathways-title" className="display-m text-navy">Choose your wellbeing pathway</h2>
         <h3 className="mt-10 text-xl font-medium text-navy">AYUSH clinics</h3>
@@ -90,7 +89,7 @@ export function AreaRoute({ lang, id, enquiryCategory }: { lang: string; id: Div
       </section>
     )}>
       {id === "wellbeing" && <AyurvedaIntroduction />}
-      {id === "education" && <EducationProgrammes />}
+      {id === "education" && <EducationProgrammes content={c} />}
       {partner && <PartnerFeature partner={partner} id={id === "education" ? "academic-partner" : undefined} />}
       <LandingSections content={landingContent[id]} workforce={id === "workforce"} />
       <ContactSection

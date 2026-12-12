@@ -1,11 +1,12 @@
-import { consultingMatcher as m } from "@/content/en/consulting-matcher";
+import type { Content } from "@/content";
 import { Arrow } from "@/components/ui/Kit";
 
 // Bento layout on a 4-column grid. Spans add up to full rows: 2+1+1, 1+1+2, 1+2+1, 2+1+1, 4.
 const spans = ["md:col-span-2", "", "", "", "", "md:col-span-2", "", "md:col-span-2", "", "md:col-span-2", "", "", "md:col-span-4"];
 
 /** Problem-to-offer finder as a hairline bento grid: sharp edges, no fills until hover. */
-export function ConsultingMatcher() {
+export function ConsultingMatcher({ content }: { content: Content }) {
+  const m = content.extras.consultingMatcher;
   return (
     <section id="which-solution" aria-labelledby="which-solution-title" className="scroll-mt-24 bg-white py-16 text-navy md:py-24">
       <div className="container-page">

@@ -20,7 +20,7 @@ export async function generateMetadata({
 }: PageProps<"/[lang]/contact">): Promise<Metadata> {
   const { lang } = await params;
   if (!isLocale(lang)) return {};
-  const { contactPage } = getContent(lang);
+  const { contactPage } = await getContent(lang);
   return {
     title: contactPage.title,
     description: contactPage.lede,
@@ -48,7 +48,7 @@ export default async function ContactPage({
 }: PageProps<"/[lang]/contact">) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
-  const c = getContent(lang);
+  const c = await getContent(lang);
   const sp = await searchParams;
   const area =
     typeof sp.area === "string" && areaRoutes.includes(sp.area as RouteId)
@@ -169,6 +169,7 @@ export default async function ContactPage({
               locale={lang}
               areas={c.divisions.map((d) => ({ id: d.id, name: d.name, description: d.description }))}
               copy={c.formCopy}
+              workforceCta={c.extras.workforceCta}
               routes={contactRoutes}
               defaultArea={area}
               fieldsByArea={Object.fromEntries(formKinds.map((kind) => [kind, formFields(kind, c)])) as Record<FormKind, Field[]>}

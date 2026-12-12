@@ -10,7 +10,7 @@ import { FactsGrid, PeopleRow } from "@/components/home/Tresmares";
 export async function generateMetadata({ params }: PageProps<"/[lang]/about">): Promise<Metadata> {
   const { lang } = await params;
   if (!isLocale(lang)) return {};
-  const { about } = getContent(lang);
+  const { about } = await getContent(lang);
   return { title: about.meta.title, description: about.meta.description, alternates: { canonical: localePath(lang, "/about") } };
 }
 
@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/about">): 
 export default async function AboutPage({ params }: PageProps<"/[lang]/about">) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
-  const c = getContent(lang);
+  const c = await getContent(lang);
   const { about } = c;
   return (
     <>
