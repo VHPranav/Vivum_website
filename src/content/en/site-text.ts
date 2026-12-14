@@ -9,7 +9,7 @@ export const siteText = {
     lede: "Get guidance on study options in Montenegro and preparing your application.",
     pending: "Programme listings are pending confirmation. You can already share your study interests and preferred intake.",
     partnerLabel: "Education partner for India",
-    partnerName: "ZT Group International",
+    partnerName: "GT Group International",
     partnerBody: "Prospective students in India can ask about studying in Montenegro and the application support available.",
     studentLifeTitle: "Studying and living in Montenegro",
     studentLife: [

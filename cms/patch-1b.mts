@@ -39,6 +39,8 @@ const changes: Change[] = [
     from: "Clinic address, opening hours and contact details are to be confirmed. Use the appointment request form to share your preferences.",
     to: "Tell us which consultation or treatment interests you and your preferred dates. The team will confirm availability and send you the clinic details.",
   },
+  // Education partner for the Indian market: Sandra's 3 Dec and 13 Dec emails both say "GT".
+  { doc: "section-siteText-en", path: "education.partnerName", from: "ZT Group International", to: "GT Group International" },
 ];
 
 const removals: Removal[] = [

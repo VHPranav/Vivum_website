@@ -19,7 +19,7 @@ Status is **Done** or **Pending**. The last column says what was done, or why th
 | Task | Status | Why / note |
 | --- | --- | --- |
 | Kinster link changed to `kinstergroup.com/about-us/` | Pending | Code is done, but it needs the Sanity patch. Kinster or VIVUM must also confirm the URL. |
-| Education partner name: "ZT" vs "GT" Group International | Pending | Our brief and the site say ZT, Sandra's email says GT. VIVUM must confirm which is right. |
+| Education partner name: "ZT" vs "GT" Group International | Done | Changed to "GT Group International" (Sandra's 3 Dec and 13 Dec emails both say GT; our 8 Dec brief said ZT). Live text also needs the Sanity patch. Ask VIVUM for a one-line confirmation. |
 | Remove "Pending approval" notes from Education | Done | Unapproved details are hidden and kept in the CMS. |
 | Remove "Tuition … pending approval" from the University Mediteran profile | Pending | Removed in code, but it needs the Sanity patch. |
 | Publish tuition, admission requirements, document lists | Pending | VIVUM has not confirmed them. They stay hidden until approved. |

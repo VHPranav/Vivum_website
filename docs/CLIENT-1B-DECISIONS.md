@@ -7,7 +7,7 @@ Prepared for the reply to Sandra Kordić. Each row says what is still needed fro
 | # | Topic | What we need | Status on the site now |
 | --- | --- | --- | --- |
 | 1 | Kinster link | Kinster (or VIVUM) confirms `https://kinstergroup.com/about-us/`. If Kinster prefers `kinster.ae`, record the approval in the tracker (PAR-02). | Code and CMS patch use the new URL. It returns HTTP 200. |
-| 2 | Education partner name | VIVUM confirms **ZT Group International** or **GT Group International**. Our 8 Dec brief and the site say "ZT". Sandra's 13 Dec email says "GT". | Unchanged ("ZT"). One string, `siteText.education.partnerName`, so it is a one-line change once confirmed. |
+| 2 | Education partner name | VIVUM confirms **ZT Group International** or **GT Group International**. Our 8 Dec brief said "ZT". Sandra's 3 Dec and 13 Dec emails both say "GT". | Changed to "GT Group International" (`siteText.education.partnerName`, plus a guarded entry in `cms/patch-1b.mts`). Please confirm "GT" is right. |
 | 3 | Education details | Approved tuition, admission requirements and document list, plus intake dates and deadlines. | Held in the CMS and hidden. Ticking `detailsApproved` on the programme publishes them. |
 | 4 | Corporate contact | Approved corporate email, address and phone. Destination inbox for each form (General, Wellbeing, Education, Workforce, Consulting, AYUSH London, AYUSH Podgorica, and the new EU projects, Marketing and GDPR areas). | Only the interim phone and email are public. Routes with no verified address link to the form. |
 | 5 | WhatsApp | Verified business number. | The WhatsApp icon, footer icon and Contact line stay hidden until `VERIFIED_WHATSAPP_NUMBER` is set. |
