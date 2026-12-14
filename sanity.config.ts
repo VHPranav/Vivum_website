@@ -10,7 +10,7 @@ const GROUPS: [string, string[]][] = [
   ["Home", ["home"]],
   ["About", ["about"]],
   ["Partners", ["partnersPage", "outRiftMediaPartner"]],
-  ["Wellbeing", ["wellbeingPathways", "wellbeingStrings"]],
+  ["Wellbeing", ["wellbeingPathways", "wellbeingStrings", "wellnessProgrammes"]],
   ["Consulting", ["consulting", "consultingDetail", "consultingExamples", "consultingMatcher", "consultingTraining", "featuredConsultingOffers", "fractionalLeadershipOffer", "processLedAiOffer", "consultingOfferOptions"]],
   ["Service catalogue", ["catalogue", "aiSolutions", "prices"]],
   ["Workforce & Education", ["workforceStrings", "studyProgrammes"]],

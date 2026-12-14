@@ -79,13 +79,18 @@ Status is **Done** or **Pending**. The last column says what was done, or why th
 | Montenegrin structure | Pending | Content uses the same per-language structure. Translation follows English approval. |
 | Timeline and preview link for client review | Pending | Needs the branch deployed to the shared preview. |
 
-## 3. Ayurvedic Wellness Experiences document (not started)
+## 3. Ayurvedic Wellness Experiences document (built locally, not deployed)
 
 | Task | Status | Why / note |
 | --- | --- | --- |
-| Add five programmes (1 to 21 day structures) and the duration table | Pending | There is no instruction yet. It likely goes on the Programmes page, but Sandra needs to confirm. |
-| Show required disclaimers (not medical, no weight-loss guarantee, Shirodhara only by authorised professionals) | Pending | Part of the same item. |
-| Prices for the programmes | Pending | The document has none. VIVUM must supply them. |
+| Five programmes with 1, 2, 3, 7, 14 and 21-day structures | Done | Shown on `/wellbeing/programmes`. Each card is short, with the treatments and the day-by-day structure opening on demand. |
+| Duration table, personalised selection text | Done | Taken word for word from the client's document. |
+| Mandatory disclaimers visible on the page | Done | Not medical weight loss (programme 3), Shirodhara only where suitable and by authorised professionals, "do not replace medical care or promise cure, ageing reversal, detox or weight loss". Always visible, not hidden. |
+| Call to action leads to the enquiry form | Done | Each programme has "Enquire about …" which opens the form with that programme selected. The form also has an optional programme length (1 to 21 days). |
+| CMS-editable, no prices | Done | Studio section "Wellness programmes". No prices are shown because the document gives none. |
+| Replaces or extends the current programmes page? | Pending | Built as an addition on `/wellbeing/programmes`. VIVUM must confirm. |
+| AYUSH treatments the client mentioned separately | Pending | Not in this document. VIVUM to send them. |
+| Load into Sanity | Pending | Needs the seed script and an editor token. |
 
 ## Reply to the client
 

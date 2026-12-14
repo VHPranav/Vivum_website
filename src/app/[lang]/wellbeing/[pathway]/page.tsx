@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ContactSection } from "@/components/forms/ContactSection";
 import { getContent } from "@/content";
 import { currencyFor, programmeCatalogue, wellbeingPathways as staticPathways, type PathwayDetails } from "@/content/en/wellbeing-pathways";
+import { WellnessProgrammes } from "@/components/wellbeing/WellnessProgrammes";
 import { ClinicDetails } from "@/components/wellbeing/ClinicDetails";
 import { isLocale, localePath } from "@/i18n/config";
 
@@ -27,8 +28,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-export default async function Page({ params }: Props) {
-  const { lang, pathway } = await params;
+export default async function Page({ params, searchParams }: Props) {
+  const [{ lang, pathway }, sp] = await Promise.all([params, searchParams]);
   if (!isLocale(lang)) notFound();
   const c = await getContent(lang);
   const { appointmentAvailability, appointmentRequest } = c.extras;
@@ -39,6 +40,8 @@ export default async function Page({ params }: Props) {
     name: item.name, intro: item.objective,
     details: { "Who it’s for": item.audience, Duration: item.duration, Package: item.package, Schedule: item.structure, "What’s included": item.included, Exclusions: item.excluded, Location: item.location, Price: item.price, "Optional extras": item.extras },
   }));
+
+  const asked = entry.slug === "programmes" ? c.wellness.programmes.find((x) => x.id === sp.programme)?.name : undefined;
 
   return (
     <div className="service-page bg-white pb-16">
@@ -64,6 +67,7 @@ export default async function Page({ params }: Props) {
         wideLede
       />
       <ClinicDetails details={(entry as { details?: PathwayDetails }).details} currency={currencyFor(entry.kind)} labels={c.text.wellbeingPage} />
+      {entry.slug === "programmes" && <WellnessProgrammes c={c} locale={lang} />}
       {entry.slug === "programmes" && catalogue.length > 0 && (
         <section className="container-page grid gap-8 py-10 md:grid-cols-2" aria-label="Catalogue">
           {catalogue.map((item) => (
@@ -83,7 +87,7 @@ export default async function Page({ params }: Props) {
           ))}
         </section>
       )}
-      <ContactSection c={c} locale={lang} kind={entry.kind}
+      <ContactSection c={c} locale={lang} kind={entry.kind} defaultCategory={asked}
         submitLabel={appointmentRequest}
         head={{ label: entry.name, title: appointmentRequest, lede: appointmentAvailability }}
       />

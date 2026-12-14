@@ -176,7 +176,7 @@ export function EnquiryForm({ kind, locale, fields, copy, submitLabel, routes, t
                       className={`${inputBase} ${fieldTone} resize-y`}
                     />
                   ) : f.type === "select" ? (
-                    <SelectField key={f.name === "category" ? defaultCategory : undefined} id={`${kind}-${f.name}`} name={f.name} label={f.label} placeholder={text.selectOption} required={f.required} defaultValue={values[f.name] ?? (f.name === "category" ? defaultCategory : undefined) ?? ""} options={f.options ?? []} invalid={!!err} describedBy={describe(f)} />
+                    <SelectField key={f.name === "category" || f.name === "interest" ? defaultCategory : undefined} id={`${kind}-${f.name}`} name={f.name} label={f.label} placeholder={text.selectOption} required={f.required} defaultValue={values[f.name] ?? (f.name === "category" || f.name === "interest" ? defaultCategory : undefined) ?? ""} options={f.options ?? []} invalid={!!err} describedBy={describe(f)} />
                   ) : (
                     <input
                       id={`${kind}-${f.name}`}

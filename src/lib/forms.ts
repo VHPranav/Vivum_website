@@ -66,7 +66,8 @@ export function formFields(kind: FormKind, c: Content): Field[] {
         email,
         phone,
         country,
-        { name: "interest", label: t.wellbeing.interest, type: "select", required: true, max: 80, options: opts(kind === "wellbeing" ? t.wellbeing.interestWellbeing : t.wellbeing.interestClinic) },
+        { name: "interest", label: t.wellbeing.interest, type: "select", required: true, max: 80, options: opts(kind === "wellbeing" ? [...t.wellbeing.interestWellbeing, ...c.wellness.programmes.map((p) => p.name)] : t.wellbeing.interestClinic) },
+        ...(kind === "wellbeing" ? [{ name: "duration", label: t.wellbeing.duration, type: "select" as const, required: false, max: 40, options: c.wellness.durations.map((d) => ({ value: `${d.days}`, label: `${d.days} ${d.days === 1 ? "day" : "days"}` })) }] : []),
         { name: "dates", label: t.wellbeing.dates, type: "text", required: false, max: 120, hint: t.wellbeing.datesHint },
         message(false, t.wellbeing.messageHint),
       ];

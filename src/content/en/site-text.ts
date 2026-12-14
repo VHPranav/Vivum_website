@@ -65,6 +65,16 @@ export const siteText = {
   areaEnquiry: {
     defaultTitle: "Let’s discuss your next step.",
   },
+  wellness: {
+    idealFor: "Ideal for",
+    experience: "Your experience may include",
+    structure: "Suggested programme structure",
+    day: "day",
+    days: "days",
+    enquireAbout: "Enquire about",
+    duration: "Duration",
+    experienceCol: "Experience",
+  },
   catalogue: {
     categoriesLabel: "Service catalogue",
     aiSolutions: "AI solutions",
@@ -209,6 +219,7 @@ export const siteText = {
       interest: "I am interested in",
       interestWellbeing: ["A consultation", "Treatments", "A programme", "Not sure yet"],
       interestClinic: ["A consultation", "Treatments", "Not sure yet"],
+      duration: "Programme length",
       dates: "Preferred dates",
       datesHint: "For example: second half of May",
       messageHint: "Please do not share medical details here; we discuss them in the consultation.",
