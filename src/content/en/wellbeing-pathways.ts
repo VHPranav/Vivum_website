@@ -2,6 +2,23 @@ export const wellbeingOverview = "Explore Ayurveda consultations and treatments 
 export const appointmentRequest = "Request an appointment";
 export const appointmentAvailability = "Share your preferred dates. The team will confirm availability.";
 
+/**
+ * Optional, verified clinic information. Every field is hidden until VIVUM approves it; the page
+ * shows only what is filled in. Prices are numbers and use EUR for Podgorica and the programmes
+ * and GBP for London (see currencyFor), or a text such as "On request".
+ */
+export type PathwayDetails = {
+  address?: string;
+  hours?: string[];
+  phone?: string;
+  website?: string;
+  mapUrl?: string;
+  practitioners?: { name: string; role: string; bio?: string }[];
+  treatments?: { name: string; description?: string; duration?: string; price?: number | string }[];
+};
+
+export const currencyFor = (kind: string): "EUR" | "GBP" => (kind === "ayushLondon" ? "GBP" : "EUR");
+
 export const wellbeingPathways = [
   {
     slug: "ayush-podgorica",

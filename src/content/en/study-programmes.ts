@@ -17,6 +17,8 @@ export type StudyProgramme = {
   deadline?: string;
   applicationProcess?: string;
   universityContact?: { label: string; href: string };
+  /** Tuition, admission requirements and documents stay in the CMS and are hidden publicly until this is true. */
+  detailsApproved?: boolean;
 };
 
 // Publication requires confirmation of the final programme details.
@@ -31,7 +33,8 @@ export const studyProgrammes: StudyProgramme[] = [
     language: "ENG",
     overview: "The curriculum covers tourism and hotel operations, destination management, marketing and business, with modules in tourism and hospitality.",
     enquiryLabel: "Enquire about studying at University Mediteran",
-    // Sourced from unimediteran.net on 8 Dec 2026. Pending approval (EDU-02, EDU-03). Shown in review mode only.
+    // Sourced from unimediteran.net on 8 Dec 2026. Held back (EDU-02, EDU-03): not shown publicly until detailsApproved is ticked.
+    detailsApproved: false,
     tuition: "Pending approval: the university’s Faculty of Tourism lists bachelor tuition of €1,500 a year if paid once, €1,600 in two instalments or €1,650 in multiple instalments.",
     admissionRequirements: "Pending approval: completed four-year secondary education. Foreign citizens enrol under the same conditions as Montenegrin citizens, and may enrol conditionally while recognition of a foreign qualification is in progress.",
     documents: "Pending approval: secondary school certificates and diploma, birth certificate or copy of passport, and a completed application form. Foreign applicants also provide a certificate of citizenship, a health certificate and proof of knowledge of the language of instruction.",

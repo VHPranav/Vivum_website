@@ -46,10 +46,12 @@ export function EducationProgrammes({ content }: { content: Content }) {
                 [t.facts.intake]: programme.intake,
                 [t.facts.deadline]: programme.deadline,
               }).filter(([, value]) => value !== undefined);
+              // Unapproved fees, admission rules and document lists stay in the CMS until confirmed.
+              const held = programme.detailsApproved !== true;
               const details = Object.entries({
-                [t.details.tuition]: programme.tuition,
-                [t.details.admission]: programme.admissionRequirements,
-                [t.details.documents]: programme.documents,
+                [t.details.tuition]: held ? undefined : programme.tuition,
+                [t.details.admission]: held ? undefined : programme.admissionRequirements,
+                [t.details.documents]: held ? undefined : programme.documents,
                 [t.details.process]: programme.applicationProcess,
               }).filter(([, value]) => value !== undefined);
               return (

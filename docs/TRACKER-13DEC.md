@@ -1,0 +1,93 @@
+# VIVUM website tracker: client review of 13 Dec 2026
+
+Status is **Done** or **Pending**. The last column says what was done, or why the item is pending.
+
+"Done" means built and checked on the local dev server. Nothing is committed or deployed yet. Items marked **needs Sanity patch** also need `cms/patch-1b.mts --apply` run once.
+
+## 1A. Enquiry buttons and scroll
+
+| Task | Status | Why / note |
+| --- | --- | --- |
+| `#enquiry` section clipped by the sticky header (`/workforce`, `/education`, `/wellbeing`) | Done | The target now sits 88px below the top. Heading, label and first field are visible. |
+| "Request an appointment" on AYUSH Podgorica, AYUSH London, Programmes | Done | The buttons now reach the form and open the right location. |
+| Homepage links, in-page links, direct `#enquiry` URLs, refresh, Back button, new page opens at top | Done | Tested on desktop and mobile width. |
+| Consulting buttons preselect the correct service (12 links) | Done | All 12 checked. |
+| Test in Safari, Edge, iOS Safari, Android Chrome | Pending | Not available on this machine (no Xcode, Edge or Android). Needs a manual check on real devices. |
+
+## 1B. Public content and partner links
+
+| Task | Status | Why / note |
+| --- | --- | --- |
+| Kinster link changed to `kinstergroup.com/about-us/` | Pending | Code is done, but it needs the Sanity patch. Kinster or VIVUM must also confirm the URL. |
+| Education partner name: "ZT" vs "GT" Group International | Pending | Our brief and the site say ZT, Sandra's email says GT. VIVUM must confirm which is right. |
+| Remove "Pending approval" notes from Education | Done | Unapproved details are hidden and kept in the CMS. |
+| Remove "Tuition … pending approval" from the University Mediteran profile | Pending | Removed in code, but it needs the Sanity patch. |
+| Publish tuition, admission requirements, document lists | Pending | VIVUM has not confirmed them. They stay hidden until approved. |
+| Add intake dates and deadlines | Pending | VIVUM has not supplied them. |
+| Keep University Mediteran programme and student enquiry | Done | Both are unchanged and still visible. |
+| Wellbeing: three separate pages kept | Done | Podgorica, London and Programmes pages are unchanged. |
+| Wellbeing: layout for clinic links, addresses, hours, practitioners, treatments | Done | Ready and hidden until data is added. |
+| Wellbeing: EUR for Podgorica, GBP for London | Done | Applied to the price formatting. |
+| Wellbeing: fill in real clinic details and prices | Pending | VIVUM has not verified the addresses, hours, practitioners and prices (WEL-02 to WEL-08). |
+| Wellbeing: check for Budva references | Done | None found in code, CMS content or rendered pages. |
+| Wellbeing: live calendar / EPR / payment documentation | Done | Written up in `docs/CLIENT-1B-DECISIONS.md`. Building any of them is a separate quote. |
+| Wellbeing: replace "clinic details to be confirmed" intro | Pending | Code is done, but it needs the Sanity patch. |
+| Consulting: remove "Proposed biography · pending approval" label | Done | The label is gone. The bio still shows only on the review deployment. |
+| Consulting: send biography copy for confirmation | Pending | The copy is in `docs/CLIENT-1B-DECISIONS.md`. Sandra still needs to confirm it. |
+| Contact and homepage: hide "Address / Email / WhatsApp to be confirmed" | Done | The placeholders no longer show anywhere. |
+| Use approved corporate contact details and per-form inboxes | Pending | VIVUM has not confirmed the corporate email, address or the inbox for each form. |
+| Activate WhatsApp and test on mobile and desktop | Pending | VIVUM has not confirmed the business number. It switches on once the number is set. |
+| Privacy, Terms, Cookies: remove "Draft for review" | Done | The badge and the draft sentences are removed in code. The CMS text needs the Sanity patch. |
+| Privacy: replace the retention placeholder | Pending | The wording is replaced in code, but it needs the Sanity patch. VIVUM must also choose the actual retention period. |
+| Privacy, Terms, Cookies: final legal approval | Pending | VIVUM must approve the wording and name a privacy contact. |
+| "Analytics preferences" control in the footer | Done | The footer control now works. The choice is stored and can be changed. |
+| Analytics tracking actually running | Pending | It needs a Google Tag Manager container, the production switch (review mode off), and a consenting visitor. |
+
+## 1C. Technical retest (started, details in `docs/RETEST-1C.md`)
+
+| Task | Status | Why / note |
+| --- | --- | --- |
+| Check all 14 pages, links, redirects, titles | Done | No broken links. Titles and canonicals fixed where needed. |
+| Images, video, alt text, mobile layout | Done | No failures and no overflow at 375px. |
+| Form validation and success messages (7 forms) | Done | All pass. Found and fixed a bug that rejected submissions after the first click. |
+| Contact routes Workforce and Education like their dedicated forms | Done | Verified. |
+| Menu, partner panel, filters, FAQs, map | Done | Fixed focus return after Escape and added a "no match" message on Partners. |
+| Canonical domain, sitemap, indexing (production mode) | Done | Sitemap has 11 URLs and robots is correct. Still to re-check on the live domain after launch. |
+| Evidence of receipt (stored record, inbox, acknowledgement) | Pending | Review mode only previews. VIVUM must confirm the domain, sender and inboxes (LCH-01) before a live test. |
+| CRM lead creation | Pending | Only if VIVUM selects CRM (LCH-03). |
+| Browser and device coverage (Safari, Edge, iOS, Android) | Pending | No real devices here. |
+| Full keyboard walk-through, performance, screen reader | Pending | Not run yet. |
+| Analytics and WhatsApp conversion events | Pending | Needs the GTM container, production mode and the WhatsApp number. |
+| Montenegrin content and testing | Pending | After the English copy is approved. |
+| CMS access and demonstration for the VIVUM team | Pending | VIVUM must send the administrator names and emails (LCH-08). |
+
+## 2. Service Catalogue (not started)
+
+| Task | Status | Why / note |
+| --- | --- | --- |
+| Confirm receipt of the catalogue and add it to the tracker | Pending | Reply to Sandra still to be sent. |
+| Propose main navigation for the four categories | Pending | Must be sent to the client **before** implementation starts. |
+| Four category pages: `/consulting`, `/eu-projects`, `/marketing-communications`, `/data-protection` | Pending | Waiting for the navigation proposal to be approved. |
+| Nine-step engagement path with detail pages | Pending | Same dependency. |
+| Merge the four existing Consulting offers, no duplicates, keep preselection | Pending | Same dependency. |
+| AI solutions page with filters and search (34 solutions in the package, count not hard-coded) | Pending | Same dependency. |
+| CMS: add solutions and areas without a developer | Pending | Same dependency. |
+| Enquiry form: add EU projects, Marketing, GDPR; every service preselects | Pending | Also needs VIVUM to confirm the inbox for each new area. |
+| Editable price fields showing "Price on request" | Pending | VIVUM supplies prices later. |
+| SEO per page and Montenegrin structure | Pending | Same dependency. |
+| Timeline and preview link for client review | Pending | To be proposed after the navigation is agreed. |
+
+## 3. Ayurvedic Wellness Experiences document (not started)
+
+| Task | Status | Why / note |
+| --- | --- | --- |
+| Add five programmes (1 to 21 day structures) and the duration table | Pending | There is no instruction yet. It likely goes on the Programmes page, but Sandra needs to confirm. |
+| Show required disclaimers (not medical, no weight-loss guarantee, Shirodhara only by authorised professionals) | Pending | Part of the same item. |
+| Prices for the programmes | Pending | The document has none. VIVUM must supply them. |
+
+## Reply to the client
+
+| Task | Status | Why / note |
+| --- | --- | --- |
+| Update the existing client tracker (URL, expected vs actual, device, owner, status, due date, evidence) | Pending | To do after the fixes are deployed. |
+| Propose dates for the fixes, production retest and final acceptance | Pending | Depends on the answers to the pending VIVUM decisions. |

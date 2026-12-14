@@ -13,6 +13,10 @@ import type { Content } from "@/content";
 import { Arrow } from "@/components/ui/Kit";
 import { SelectField } from "./SelectField";
 
+/** Milliseconds on the visitor's own clock; used for the anti-spam fill-time check. */
+const now = () => performance.now();
+const msSince = (start: number) => Math.round(now() - start);
+
 type Area = { id: string; name: string; description: string };
 const ease = [0.22, 1, 0.36, 1] as const;
 const initial: FormState = { status: "idle" };
@@ -48,14 +52,15 @@ export function StepForm({
 }) {
   const [state, action, pending] = useActionState(submitEnquiry, initial);
   const form = useRef<HTMLFormElement>(null);
-  const startedAt = useRef<HTMLInputElement>(null);
+  const openedAt = useRef(0);
   const handledError = useRef<FormState | null>(null);
   const [area, setArea] = useState(defaultArea ?? "");
   const [step, setStep] = useState(defaultArea ? 1 : 0);
   const [local, setLocal] = useState<Record<string, string>>({});
 
+  // Anti-spam: remember when the form was first shown (the server rejects instant submissions).
   useEffect(() => {
-    if (startedAt.current) startedAt.current.value = String(Date.now());
+    openedAt.current = now();
   }, []);
 
   const serverErrors = state.status === "error" ? state.errors : {};
@@ -131,6 +136,7 @@ export function StepForm({
         e.preventDefault();
         if (!check([messageField.name, "consent"])) return;
         const data = new FormData(e.currentTarget);
+        data.set("_t", String(msSince(openedAt.current)));
         startTransition(() => action(data));
       }}
       noValidate
@@ -138,7 +144,7 @@ export function StepForm({
     >
       <input type="hidden" name="_kind" value={kind} />
       <input type="hidden" name="_lang" value={locale} />
-      <input type="hidden" name="_t" ref={startedAt} defaultValue="0" />
+      <input type="hidden" name="_t" defaultValue="0" />
       <input type="hidden" name="service" value={area} />
       <div aria-hidden className="absolute -left-[9999px] h-px w-px overflow-hidden">
         <label>

@@ -13,6 +13,10 @@ import type { Content } from "@/content";
 import { Arrow } from "@/components/ui/Kit";
 import { SelectField } from "./SelectField";
 
+/** Milliseconds on the visitor's own clock; used for the anti-spam fill-time check. */
+const now = () => performance.now();
+const msSince = (start: number) => Math.round(now() - start);
+
 type Props = {
   kind: FormKind;
   locale: Locale;
@@ -32,12 +36,12 @@ const inputBase =
 
 export function EnquiryForm({ kind, locale, fields, copy, submitLabel, routes, text, defaultService, defaultCategory }: Props) {
   const [state, action, pending] = useActionState(submitEnquiry, initial);
-  const startedAt = useRef<HTMLInputElement>(null);
+  const openedAt = useRef(0);
   const [service, setService] = useState(defaultService ?? "");
 
-  // Anti-spam: record when the form was first shown (the server rejects instant submissions).
+  // Anti-spam: remember when the form was first shown (the server rejects instant submissions).
   useEffect(() => {
-    if (startedAt.current) startedAt.current.value = String(Date.now());
+    openedAt.current = now();
   }, []);
 
   const errors = state.status === "error" ? state.errors : {};
@@ -84,13 +88,14 @@ export function EnquiryForm({ kind, locale, fields, copy, submitLabel, routes, t
       onSubmit={(e) => {
         e.preventDefault();
         const data = new FormData(e.currentTarget);
+        data.set("_t", String(msSince(openedAt.current)));
         startTransition(() => action(data));
       }}
       noValidate
       className="relative">
       <input type="hidden" name="_kind" value={kind} />
       <input type="hidden" name="_lang" value={locale} />
-      <input type="hidden" name="_t" ref={startedAt} defaultValue="0" />
+      <input type="hidden" name="_t" defaultValue="0" />
       {/* Honeypot: hidden from people, tempting for bots. */}
       <div aria-hidden className="absolute -left-[9999px] h-px w-px overflow-hidden">
         <label>

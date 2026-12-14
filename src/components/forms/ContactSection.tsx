@@ -37,19 +37,20 @@ export function ContactSection({
   const id = kind === "general" ? "contact" : "enquiry";
   const titleId = `${id}-title`;
   return (
-    <section id={id} aria-labelledby={titleId} className="scroll-mt-20 pb-24 md:pb-36">
+    <section aria-labelledby={titleId} className="pb-24 md:pb-36">
       {marquee ? (
         <Marquee text={marquee} className="display-xl border-y border-line py-6 whitespace-nowrap text-navy md:py-10" />
       ) : (
         <div className="pt-24 md:pt-36" />
       )}
-      <div className={`container-page grid gap-12 lg:grid-cols-12 lg:gap-16 ${marquee ? "pt-16 md:pt-24" : ""}`}>
+      {/* The anchor target is the content block, not the section: the section starts with a tall blank spacer. */}
+      <div id={id} className={`container-page grid scroll-mt-[5.5rem] gap-12 lg:grid-cols-12 lg:gap-16 ${marquee ? "pt-16 md:pt-24" : ""}`}>
         <div className="lg:col-span-4">
           <p className="label flex items-center gap-2">
             <span className="h-1.5 w-1.5 rounded-full bg-navy" aria-hidden />
             {head.label}
           </p>
-          <SplitLines as={as} id={titleId} tabIndex={-1} className={`${as === "h1" ? "display-l" : "display-m"} mt-5 scroll-mt-24 text-navy`}>
+          <SplitLines as={as} id={titleId} tabIndex={-1} className={`${as === "h1" ? "display-l" : "display-m"} mt-5 text-navy`}>
             {head.title}
           </SplitLines>
           <p className="mt-5 text-base leading-relaxed text-muted">{head.lede}</p>
@@ -63,11 +64,12 @@ export function ContactSection({
               <dl className="mt-10 divide-y divide-line border-y border-line text-sm">
                 {directRoutes.map((rid) => {
                   const email = displayEmail(rid, c.text.contactDetails.email);
+                  if (!email) return null; // no placeholder rows: a route appears once its address is verified
                   return (
                     <div key={rid} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-3">
                       <dt className="text-ink">{c.text.contactDetails.routes[rid].team}</dt>
                       <dd className="text-muted">
-                        {email ? <a className="link-u wrap-anywhere" href={`mailto:${email}`}>{email}</a> : c.text.contact.addressPending}
+                        <a className="link-u wrap-anywhere" href={`mailto:${email}`}>{email}</a>
                       </dd>
                     </div>
                   );
@@ -76,10 +78,12 @@ export function ContactSection({
                   <dt className="text-ink">{c.text.contact.phoneLabel}</dt>
                   <dd><a className="link-u" href={c.text.contactDetails.phoneHref}>{c.text.contactDetails.phone}</a></dd>
                 </div>
-                <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-3">
-                  <dt className="text-ink">{c.text.contact.whatsappLabel}</dt>
-                  <dd className="text-muted">{whatsappNumber ? <a href={`https://wa.me/${whatsappNumber.slice(1)}`}>{whatsappNumber}</a> : c.text.contact.whatsappNumberPending}</dd>
-                </div>
+                {whatsappNumber && (
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-3">
+                    <dt className="text-ink">{c.text.contact.whatsappLabel}</dt>
+                    <dd className="text-muted"><a href={`https://wa.me/${whatsappNumber.slice(1)}`}>{whatsappNumber}</a></dd>
+                  </div>
+                )}
               </dl>
 
             </>

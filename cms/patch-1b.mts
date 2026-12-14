@@ -1,0 +1,72 @@
+// One-off content patch for the 13 Dec client review (item 1B).
+// Why: Sanity values override the static copy in src/content, and arrays are replaced whole, so
+// changed strings must be written to the existing documents.
+// Safe by design: a field is changed only if it still holds the exact old text (editors' edits are
+// never overwritten), and nothing is written without --apply.
+// Usage: npx tsx cms/patch-1b.mts                      (dry run, needs no token)
+//        SANITY_WRITE_TOKEN=… npx tsx cms/patch-1b.mts --apply
+import { createClient } from "@sanity/client";
+
+const projectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID || "lflok4yt";
+const dataset = process.env.NEXT_PUBLIC_SANITY_DATASET || "production";
+const token = process.env.SANITY_WRITE_TOKEN;
+const apply = process.argv.includes("--apply");
+if (apply && !token) { console.error("Set SANITY_WRITE_TOKEN (Editor token from sanity.io/manage → API → Tokens) to use --apply."); process.exit(1); }
+const client = createClient({ projectId, dataset, token, apiVersion: "2025-02-19", useCdn: false });
+
+type Change = { doc: string; path: string; from: string; to: string };
+/** Remove an array member, but only if its label still matches (so an edited entry is left alone). */
+type Removal = { doc: string; path: string; labelPath: string; label: string };
+const changes: Change[] = [
+  { doc: "section-partnersPage-en", path: 'items[_key=="k1"].website', from: "https://kinster.ae/", to: "https://kinstergroup.com/about-us/" },
+  {
+    doc: "section-legalPages-en", path: "privacy.body",
+    from: "This notice explains how VIVUM Group uses information submitted through its website. It is a draft for legal review and approval before launch.",
+    to: "This notice explains how VIVUM Group uses information submitted through its website.",
+  },
+  {
+    doc: "section-legalPages-en", path: "cookies.body",
+    from: "This notice explains what the website stores in your browser. It is a draft for legal review and approval before launch.",
+    to: "This notice explains what the website stores in your browser.",
+  },
+  {
+    doc: "section-legalPages-en", path: 'privacy.sections[_key=="k5"].body',
+    from: "Retention periods are to be confirmed by VIVUM before launch. Enquiries are kept only as long as needed to respond and follow up, unless the law requires longer.",
+    to: "Enquiries are kept only as long as needed to respond and follow up on your request. They are then deleted or anonymised, unless the law requires them to be kept longer. You can ask us to delete your enquiry at any time.",
+  },
+  {
+    doc: "section-siteText-en", path: "wellbeingPage.clinicIntro",
+    from: "Clinic address, opening hours and contact details are to be confirmed. Use the appointment request form to share your preferences.",
+    to: "Tell us which consultation or treatment interests you and your preferred dates. The team will confirm availability and send you the clinic details.",
+  },
+];
+
+const removals: Removal[] = [
+  // University Mediteran partner profile: tuition is held back until the university confirms it.
+  { doc: "section-partnersPage-en", path: 'items[_key=="k0"].profile.facts[_key=="k2"]', labelPath: 'items[_key=="k0"].profile.facts[_key=="k2"].k', label: "Tuition" },
+];
+
+const read = async (doc: string, path: string) => {
+  const v = await client.fetch<unknown>(`*[_id==$doc][0].${path}`, { doc });
+  return (Array.isArray(v) ? v[0] : v) as string | null | undefined; // a [_key==…] filter returns an array
+};
+let tx = client.transaction();
+let n = 0;
+for (const c of changes) {
+  const current = await read(c.doc, c.path);
+  if (current === c.to) { console.log(`= already updated   ${c.doc} ${c.path}`); continue; }
+  if (current !== c.from) { console.log(`! SKIPPED (edited in the Studio or missing)   ${c.doc} ${c.path}\n    now: ${String(current).slice(0, 100)}`); continue; }
+  console.log(`${apply ? "+" : "~"} ${apply ? "updating" : "would update"}   ${c.doc} ${c.path}`);
+  tx = tx.patch(c.doc, (p) => p.set({ [c.path]: c.to }));
+  n++;
+}
+for (const r of removals) {
+  const current = await read(r.doc, r.labelPath);
+  if (current === undefined || current === null) { console.log(`= already removed   ${r.doc} ${r.path}`); continue; }
+  if (current !== r.label) { console.log(`! SKIPPED (entry changed)   ${r.doc} ${r.path}`); continue; }
+  console.log(`${apply ? "-" : "~"} ${apply ? "removing" : "would remove"}   ${r.doc} ${r.path}`);
+  tx = tx.patch(r.doc, (p) => p.unset([r.path]));
+  n++;
+}
+if (apply && n) { await tx.commit(); console.log(`Done: ${n} field(s) updated. Live pages refresh within about a minute.`); }
+else console.log(apply ? "Nothing to update." : `Dry run: ${n} field(s) would change. Re-run with --apply to write.`);

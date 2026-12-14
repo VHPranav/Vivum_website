@@ -3,7 +3,8 @@ import { Hero } from "@/components/home/Hero";
 import { notFound } from "next/navigation";
 import { ContactSection } from "@/components/forms/ContactSection";
 import { getContent } from "@/content";
-import { programmeCatalogue, wellbeingPathways as staticPathways } from "@/content/en/wellbeing-pathways";
+import { currencyFor, programmeCatalogue, wellbeingPathways as staticPathways, type PathwayDetails } from "@/content/en/wellbeing-pathways";
+import { ClinicDetails } from "@/components/wellbeing/ClinicDetails";
 import { isLocale, localePath } from "@/i18n/config";
 
 type Props = PageProps<"/[lang]/wellbeing/[pathway]">;
@@ -62,6 +63,7 @@ export default async function Page({ params }: Props) {
         compactIntro
         wideLede
       />
+      <ClinicDetails details={(entry as { details?: PathwayDetails }).details} currency={currencyFor(entry.kind)} labels={c.text.wellbeingPage} />
       {entry.slug === "programmes" && catalogue.length > 0 && (
         <section className="container-page grid gap-8 py-10 md:grid-cols-2" aria-label="Catalogue">
           {catalogue.map((item) => (

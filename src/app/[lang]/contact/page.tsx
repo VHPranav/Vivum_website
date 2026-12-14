@@ -15,15 +15,16 @@ export async function generateMetadata({
   if (!isLocale(lang)) return {};
   const { contactPage } = await getContent(lang);
   return {
-    title: contactPage.title,
+    title: { absolute: contactPage.title },
     description: contactPage.lede,
     alternates: { canonical: localePath(lang, "/contact") },
   };
 }
 
-function ContactEmail({ route, fallback, pending }: { route: RouteId; fallback: string; pending: string }) {
+/** The verified address, or a link to the form while that team has no public address yet. */
+function ContactEmail({ route, fallback, formLabel }: { route: RouteId; fallback: string; formLabel: string }) {
   const email = displayEmail(route, fallback);
-  return email ? <a className="link-u break-words" href={`mailto:${email}`}>{email}</a> : pending;
+  return email ? <a className="link-u break-words" href={`mailto:${email}`}>{email}</a> : <a className="link-u" href="#contact">{formLabel}</a>;
 }
 
 const areaRoutes: RouteId[] = [
@@ -87,12 +88,12 @@ export default async function ContactPage({
                     <li>{c.text.contactDetails.legalName}</li>
                     <li>{c.text.contact.country}</li>
                     <li>
-                      <ContactEmail route="general" fallback={c.text.contactDetails.email} pending={c.text.contact.emailPending} />
+                      <ContactEmail route="general" fallback={c.text.contactDetails.email} formLabel={c.text.contact.useForm} />
                     </li>
                     <li><a className="link-u" href={c.text.contactDetails.phoneHref}>{c.text.contactDetails.phone}</a></li>
-                    <li>
-                      {whatsappNumber ? <a href={`https://wa.me/${whatsappNumber.slice(1)}`}>{c.text.contact.whatsappMessage}</a> : c.text.contact.whatsappPending}
-                    </li>
+                    {whatsappNumber && (
+                      <li><a className="link-u" href={`https://wa.me/${whatsappNumber.slice(1)}`}>{c.text.contact.whatsappMessage}</a></li>
+                    )}
                   </ul>
                 </div>
                 {areaRoutes.map((rid) => (
@@ -106,7 +107,7 @@ export default async function ContactPage({
                     </h2>
                     <ul className="mt-3 space-y-1.5 text-[0.75rem] text-ink/80">
                       <li>{c.text.contactDetails.routes[rid].team}</li>
-                      <li><ContactEmail route={rid} fallback={c.text.contactDetails.email} pending={c.text.contact.emailPending} /></li>
+                      <li><ContactEmail route={rid} fallback={c.text.contactDetails.email} formLabel={c.text.contact.useForm} /></li>
                     </ul>
                   </div>
                 ))}

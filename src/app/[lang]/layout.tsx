@@ -71,7 +71,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
             carousel={c.home.network.items.map((it, k) => ({ src: it.src, caption: it.name, href: carouselArea[k] ?? "/" }))}
           />
           <FloatingWhatsApp text={c.text.site} />
-          {!reviewMode && containerId && /^GTM-[A-Z0-9]+$/.test(containerId) && <Analytics containerId={containerId} text={c.text.site} />}
+          <Analytics containerId={!reviewMode && containerId && /^GTM-[A-Z0-9]+$/.test(containerId) ? containerId : null} text={c.text.site} />
         </SmoothScroll>
       </body>
     </html>

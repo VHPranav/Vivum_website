@@ -48,8 +48,11 @@ export async function submitEnquiry(_prev: FormState, formData: FormData): Promi
   if (formData.get("consent") !== "yes") errors.consent = c.text.forms.errors.consent;
 
   // Spam protection: hidden honeypot field and a minimum fill time.
-  const startedAt = Number(formData.get("_t"));
-  const tooFast = !Number.isFinite(startedAt) || startedAt <= 0 || Date.now() - startedAt < 2500;
+  // `_t` is how long the form was open, in milliseconds, measured in the visitor's own browser at
+  // submit. (Comparing a browser timestamp with the server clock rejected visitors whose device
+  // clock was ahead, and a re-rendered hidden field kept resetting to 0.)
+  const openedForMs = Number(formData.get("_t"));
+  const tooFast = !Number.isFinite(openedForMs) || openedForMs < 2500;
   if (String(formData.get("website") ?? "") !== "" || tooFast) {
     errors._form = "We could not accept this submission. Please wait a moment and try again.";
   }

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { reviewMode } from "@/lib/site";
 import { notFound } from "next/navigation";
 import { isLocale, localePath } from "@/i18n/config";
 import { getContent } from "@/content";
@@ -17,7 +16,8 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/[lang]/[legal]">): Promise<Metadata> {
   const { lang, legal } = await params;
   if (!isLocale(lang) || !isSlug(legal)) return {};
-  return { title: (await getContent(lang)).legalPages[legal].title, robots: { index: false } };
+  const page = (await getContent(lang)).legalPages[legal];
+  return { title: page.title, description: page.body, alternates: { canonical: localePath(lang, `/${legal}`) }, robots: { index: false } };
 }
 
 export default async function LegalPage({ params }: PageProps<"/[lang]/[legal]">) {
@@ -32,7 +32,7 @@ export default async function LegalPage({ params }: PageProps<"/[lang]/[legal]">
         <div className="lg:col-span-5">
           <p className="label flex items-center gap-2">
             <span className="h-1.5 w-1.5 rounded-full bg-green" aria-hidden />
-            {reviewMode ? text.legal.draft : text.legal.legal}
+            {text.legal.legal}
           </p>
           <h1 className="mt-6 text-[clamp(2.75rem,1rem+6vw,6.5rem)] leading-[0.92] font-normal tracking-[-0.045em] text-balance">{page.title}</h1>
           <p className="mt-8 max-w-[28rem] text-[1.0625rem] leading-relaxed text-navy/80">{page.body}</p>

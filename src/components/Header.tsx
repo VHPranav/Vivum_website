@@ -60,8 +60,11 @@ export function Header({ locale, nav, ui, divisions }: Props) {
     if (!open && !mega) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== "Escape") return;
+      // Hand focus back to the control that opened the menu, so keyboard users keep their place.
+      const opener = document.querySelector<HTMLElement>(open ? '[aria-controls="mobile-menu"]' : '[aria-controls="services-menu"]');
       setOpen(false);
       setMega(false);
+      opener?.focus();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
