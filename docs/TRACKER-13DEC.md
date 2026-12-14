@@ -83,10 +83,12 @@ Status is **Done** or **Pending**. The last column says what was done, or why th
 
 | Task | Status | Why / note |
 | --- | --- | --- |
-| Five programmes with 1, 2, 3, 7, 14 and 21-day structures | Done | Shown on `/wellbeing/programmes`. Each card is short, with the treatments and the day-by-day structure opening on demand. |
+| Five programmes with 1, 2, 3, 7, 14 and 21-day structures | Done | Redesigned (cinematic): a pinned full-screen showcase swaps programme as you scroll, with tabs for Overview, What's included and Day by day (pick 1, 2, 3, 7, 14 or 21 days). Phones get a stacked version. |
 | Duration table, personalised selection text | Done | Taken word for word from the client's document. |
 | Mandatory disclaimers visible on the page | Done | Not medical weight loss (programme 3), Shirodhara only where suitable and by authorised professionals, "do not replace medical care or promise cure, ageing reversal, detox or weight loss". Always visible, not hidden. |
-| Call to action leads to the enquiry form | Done | Each programme has "Enquire about …" which opens the form with that programme selected. The form also has an optional programme length (1 to 21 days). |
+| Call to action leads to the enquiry form | Done | Each programme has "Enquire about …" which opens the form with that programme (and the chosen length) selected. A closing "Begin your VIVUM wellness journey" section also links to the form. |
+| Interactive duration explorer | Done | Pick a length of stay (1 to 21 days) to see what each programme offers for it, with an enquiry link that carries the choice. |
+| Photography | Pending | The five programme backgrounds are existing site images used as stand-ins. VIVUM or Outrift should supply wellness photography for each programme. |
 | CMS-editable, no prices | Done | Studio section "Wellness programmes". No prices are shown because the document gives none. |
 | Replaces or extends the current programmes page? | Pending | Built as an addition on `/wellbeing/programmes`. VIVUM must confirm. |
 | AYUSH treatments the client mentioned separately | Pending | Not in this document. VIVUM to send them. |

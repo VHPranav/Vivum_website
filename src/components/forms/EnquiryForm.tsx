@@ -29,6 +29,8 @@ type Props = {
   defaultCategory?: string;
   /** Opening text for the main message field (for example the AI solution the visitor asked about). */
   defaultMessage?: string;
+  /** Programme length (days) to preselect, for the wellbeing form. */
+  defaultDuration?: string;
 };
 
 const initial: FormState = { status: "idle" };
@@ -36,7 +38,7 @@ const initial: FormState = { status: "idle" };
 const inputBase =
   "w-full min-w-0 border-0 border-b border-ink/20 bg-transparent px-0 pt-3 pb-3 text-lg leading-snug tracking-[-0.02em] text-navy placeholder:text-ink/25 transition-colors focus:border-navy focus:outline-none md:text-xl";
 
-export function EnquiryForm({ kind, locale, fields, copy, submitLabel, routes, text, defaultService, defaultCategory, defaultMessage }: Props) {
+export function EnquiryForm({ kind, locale, fields, copy, submitLabel, routes, text, defaultService, defaultCategory, defaultMessage, defaultDuration }: Props) {
   const [state, action, pending] = useActionState(submitEnquiry, initial);
   const openedAt = useRef(0);
   const [service, setService] = useState(defaultService ?? "");
@@ -176,7 +178,7 @@ export function EnquiryForm({ kind, locale, fields, copy, submitLabel, routes, t
                       className={`${inputBase} ${fieldTone} resize-y`}
                     />
                   ) : f.type === "select" ? (
-                    <SelectField key={f.name === "category" || f.name === "interest" ? defaultCategory : undefined} id={`${kind}-${f.name}`} name={f.name} label={f.label} placeholder={text.selectOption} required={f.required} defaultValue={values[f.name] ?? (f.name === "category" || f.name === "interest" ? defaultCategory : undefined) ?? ""} options={f.options ?? []} invalid={!!err} describedBy={describe(f)} />
+                    <SelectField key={f.name === "category" || f.name === "interest" ? defaultCategory : f.name === "duration" ? defaultDuration : undefined} id={`${kind}-${f.name}`} name={f.name} label={f.label} placeholder={text.selectOption} required={f.required} defaultValue={values[f.name] ?? (f.name === "category" || f.name === "interest" ? defaultCategory : f.name === "duration" ? defaultDuration : undefined) ?? ""} options={f.options ?? []} invalid={!!err} describedBy={describe(f)} />
                   ) : (
                     <input
                       id={`${kind}-${f.name}`}

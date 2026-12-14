@@ -22,6 +22,7 @@ export function ContactSection({
   defaultService,
   defaultCategory,
   defaultMessage,
+  defaultDuration,
   marquee,
   as = "h2",
 }: {
@@ -33,6 +34,7 @@ export function ContactSection({
   defaultService?: string;
   defaultCategory?: string;
   defaultMessage?: string;
+  defaultDuration?: string;
   marquee?: string;
   as?: "h1" | "h2";
 }) {
@@ -103,6 +105,7 @@ export function ContactSection({
             defaultService={defaultService}
             defaultCategory={defaultCategory}
             defaultMessage={defaultMessage}
+            defaultDuration={defaultDuration}
           />
         </div>
       </div>

@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { ContactSection } from "@/components/forms/ContactSection";
 import { getContent } from "@/content";
 import { currencyFor, programmeCatalogue, wellbeingPathways as staticPathways, type PathwayDetails } from "@/content/en/wellbeing-pathways";
-import { WellnessProgrammes } from "@/components/wellbeing/WellnessProgrammes";
+import { WellnessExperience } from "@/components/wellbeing/WellnessExperience";
 import { ClinicDetails } from "@/components/wellbeing/ClinicDetails";
 import { isLocale, localePath } from "@/i18n/config";
 
@@ -43,6 +43,8 @@ export default async function Page({ params, searchParams }: Props) {
 
   const asked = entry.slug === "programmes" ? c.wellness.programmes.find((x) => x.id === sp.programme)?.name : undefined;
 
+  const askedDuration = entry.slug === "programmes" ? c.wellness.durations.find((d) => String(d.days) === sp.duration)?.days : undefined;
+
   return (
     <div className="service-page bg-white pb-16">
       <Hero
@@ -67,7 +69,7 @@ export default async function Page({ params, searchParams }: Props) {
         wideLede
       />
       <ClinicDetails details={(entry as { details?: PathwayDetails }).details} currency={currencyFor(entry.kind)} labels={c.text.wellbeingPage} />
-      {entry.slug === "programmes" && <WellnessProgrammes c={c} locale={lang} />}
+      {entry.slug === "programmes" && <WellnessExperience w={c.wellness} t={c.text.wellness} locale={lang} />}
       {entry.slug === "programmes" && catalogue.length > 0 && (
         <section className="container-page grid gap-8 py-10 md:grid-cols-2" aria-label="Catalogue">
           {catalogue.map((item) => (
@@ -87,7 +89,7 @@ export default async function Page({ params, searchParams }: Props) {
           ))}
         </section>
       )}
-      <ContactSection c={c} locale={lang} kind={entry.kind} defaultCategory={asked}
+      <ContactSection c={c} locale={lang} kind={entry.kind} defaultCategory={asked} defaultDuration={askedDuration ? String(askedDuration) : undefined}
         submitLabel={appointmentRequest}
         head={{ label: entry.name, title: appointmentRequest, lede: appointmentAvailability }}
       />

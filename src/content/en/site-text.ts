@@ -74,6 +74,13 @@ export const siteText = {
     enquireAbout: "Enquire about",
     duration: "Duration",
     experienceCol: "Experience",
+    tabAbout: "Overview",
+    tabIncluded: "What’s included",
+    tabDays: "Day by day",
+    pickDay: "Choose a length",
+    showcaseLabel: "Wellness programmes",
+    durationHint: "Choose how long you would like to stay",
+    cta: "Request your wellness programme",
   },
   catalogue: {
     categoriesLabel: "Service catalogue",
