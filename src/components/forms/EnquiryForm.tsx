@@ -27,6 +27,8 @@ type Props = {
   text: Content["text"]["forms"];
   defaultService?: string;
   defaultCategory?: string;
+  /** Opening text for the main message field (for example the AI solution the visitor asked about). */
+  defaultMessage?: string;
 };
 
 const initial: FormState = { status: "idle" };
@@ -34,7 +36,7 @@ const initial: FormState = { status: "idle" };
 const inputBase =
   "w-full min-w-0 border-0 border-b border-ink/20 bg-transparent px-0 pt-3 pb-3 text-lg leading-snug tracking-[-0.02em] text-navy placeholder:text-ink/25 transition-colors focus:border-navy focus:outline-none md:text-xl";
 
-export function EnquiryForm({ kind, locale, fields, copy, submitLabel, routes, text, defaultService, defaultCategory }: Props) {
+export function EnquiryForm({ kind, locale, fields, copy, submitLabel, routes, text, defaultService, defaultCategory, defaultMessage }: Props) {
   const [state, action, pending] = useActionState(submitEnquiry, initial);
   const openedAt = useRef(0);
   const [service, setService] = useState(defaultService ?? "");
@@ -168,7 +170,7 @@ export function EnquiryForm({ kind, locale, fields, copy, submitLabel, routes, t
                       rows={4}
                       maxLength={f.max}
                       required={f.required}
-                      defaultValue={values[f.name]}
+                      defaultValue={values[f.name] ?? defaultMessage}
                       aria-invalid={!!err}
                       aria-describedby={describe(f)}
                       className={`${inputBase} ${fieldTone} resize-y`}

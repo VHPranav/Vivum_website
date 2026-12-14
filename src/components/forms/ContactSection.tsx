@@ -21,6 +21,7 @@ export function ContactSection({
   submitLabel,
   defaultService,
   defaultCategory,
+  defaultMessage,
   marquee,
   as = "h2",
 }: {
@@ -31,6 +32,7 @@ export function ContactSection({
   submitLabel?: string;
   defaultService?: string;
   defaultCategory?: string;
+  defaultMessage?: string;
   marquee?: string;
   as?: "h1" | "h2";
 }) {
@@ -100,6 +102,7 @@ export function ContactSection({
             text={c.text.forms}
             defaultService={defaultService}
             defaultCategory={defaultCategory}
+            defaultMessage={defaultMessage}
           />
         </div>
       </div>

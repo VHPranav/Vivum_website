@@ -12,10 +12,11 @@ import { Wordmark } from "./Wordmark";
 import { Arrow } from "./ui/Kit";
 import { AreaSymbol } from "./AreaSymbol";
 
-type Props = { locale: Locale; nav: Content["nav"]; ui: Content["ui"]; divisions: Content["divisions"] };
+type CatalogueLink = { label: string; href: string };
+type Props = { locale: Locale; nav: Content["nav"]; ui: Content["ui"]; divisions: Content["divisions"]; catalogueLabel: string; catalogueLinks: CatalogueLink[] };
 const ease = [0.22, 1, 0.36, 1] as const;
 
-export function Header({ locale, nav, ui, divisions }: Props) {
+export function Header({ locale, nav, ui, divisions, catalogueLabel, catalogueLinks }: Props) {
   const pathname = usePathname();
   const lenis = useLenis();
   const [scrolled, setScrolled] = useState(false);
@@ -206,6 +207,14 @@ export function Header({ locale, nav, ui, divisions }: Props) {
                   </motion.div>
                 ))}
               </div>
+              <div className="flex flex-wrap items-center gap-x-8 gap-y-2 px-6 py-5">
+                <p className="label">{catalogueLabel}</p>
+                <ul className="flex flex-wrap gap-x-7 gap-y-2 text-sm">
+                  {catalogueLinks.map((l) => (
+                    <li key={l.href}><Link href={L(l.href)} onClick={closeMenus} className="link-u text-ink hover:text-navy">{l.label}</Link></li>
+                  ))}
+                </ul>
+              </div>
             </motion.div>
           )}
         </AnimatePresence>
@@ -250,6 +259,12 @@ export function Header({ locale, nav, ui, divisions }: Props) {
                       <span className="block font-serif text-lg leading-snug text-navy">{d.name}</span>
                     </Link>
                   </motion.li>
+                ))}
+              </ul>
+              <p className="label mt-6">{catalogueLabel}</p>
+              <ul className="mt-2">
+                {catalogueLinks.map((l) => (
+                  <li key={l.href} className="border-b border-line"><Link href={L(l.href)} onClick={closeMenus} className="block py-3 text-base text-ink">{l.label}</Link></li>
                 ))}
               </ul>
               <ul className="mt-6">

@@ -15,6 +15,7 @@ function build(s: Sections) {
     nav: s.nav, ui: s.ui, footer: s.footer, formCopy: s.formCopy, text: s.siteText,
     home: s.home, consulting: s.consulting, about: s.about, areaPages: s.areaPages,
     partnersPage: s.partnersPage, pages: s.pages, legalPages: s.legalPages, contactPage: s.contactPage,
+    catalogue: s.catalogue, aiSolutions: s.aiSolutions, prices: s.prices,
     /** Copy used by area pages that was previously imported straight from src/content/en. */
     extras: {
       outRiftMediaPartner: s.outRiftMediaPartner,

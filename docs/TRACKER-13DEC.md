@@ -61,21 +61,23 @@ Status is **Done** or **Pending**. The last column says what was done, or why th
 | Montenegrin content and testing | Pending | After the English copy is approved. |
 | CMS access and demonstration for the VIVUM team | Pending | VIVUM must send the administrator names and emails (LCH-08). |
 
-## 2. Service Catalogue (not started)
+## 2. Service Catalogue (built locally, not deployed, awaiting client review)
 
 | Task | Status | Why / note |
 | --- | --- | --- |
 | Confirm receipt of the catalogue and add it to the tracker | Pending | Reply to Sandra still to be sent. |
-| Propose main navigation for the four categories | Pending | Must be sent to the client **before** implementation starts. |
-| Four category pages: `/consulting`, `/eu-projects`, `/marketing-communications`, `/data-protection` | Pending | Waiting for the navigation proposal to be approved. |
-| Nine-step engagement path with detail pages | Pending | Same dependency. |
-| Merge the four existing Consulting offers, no duplicates, keep preselection | Pending | Same dependency. |
-| AI solutions page with filters and search (34 solutions in the package, count not hard-coded) | Pending | Same dependency. |
-| CMS: add solutions and areas without a developer | Pending | Same dependency. |
-| Enquiry form: add EU projects, Marketing, GDPR; every service preselects | Pending | Also needs VIVUM to confirm the inbox for each new area. |
-| Editable price fields showing "Price on request" | Pending | VIVUM supplies prices later. |
-| SEO per page and Montenegrin structure | Pending | Same dependency. |
-| Timeline and preview link for client review | Pending | To be proposed after the navigation is agreed. |
+| Propose main navigation for the four categories | Done | Written in `docs/NAVIGATION-PROPOSAL.md`. **Not yet sent to Sandra.** The menu was built as option A (Consulting panel inside Our Services) so there is something to review. If VIVUM picks B or C, only the menu and footer change. |
+| Four category pages: `/consulting`, `/eu-projects`, `/marketing-communications`, `/data-protection` | Done | All four live locally, with every sub-page (19 content pages in total). |
+| Nine-step engagement path with detail pages | Done | Detail pages under `/consulting/…`, listed on `/consulting`. |
+| Merge the existing Consulting offers, no duplicates, keep preselection | Done | The seven offers keep their form preselection. Each matching catalogue page opens the form with its offer selected. |
+| AI solutions page with filters and search | Done | `/consulting/ai-solutions`: 34 solutions, area filters (GB, FS, RD), search, empty state. The count comes from the data, not the code. |
+| CMS: add solutions and areas without a developer | Pending | Built (Studio group "Service catalogue"), but the content must first be loaded into Sanity with the seed script, which needs an editor token. |
+| Enquiry form: add EU projects, Marketing, GDPR; every service preselects | Done | New areas are on the Contact page and the general form. Each AI solution opens the form with its code and name. Tested: all three route to their own team. |
+| Destination inbox for each new area | Pending | VIVUM must confirm (`ENQUIRY_TO_EUPROJECTS`, `ENQUIRY_TO_MARKETING`, `ENQUIRY_TO_DATAPROTECTION`). The database also needs the new migration `202612150001_catalogue_enquiry_routes.sql` before launch. |
+| Editable price fields showing "Price on request" | Done | 9 price lines in the CMS, all empty, so every price reads "Price on request" until VIVUM supplies them. |
+| SEO per page | Done | Own title, description and canonical on each page. Production sitemap lists all of them. |
+| Montenegrin structure | Pending | Content uses the same per-language structure. Translation follows English approval. |
+| Timeline and preview link for client review | Pending | Needs the branch deployed to the shared preview. |
 
 ## 3. Ayurvedic Wellness Experiences document (not started)
 

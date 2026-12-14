@@ -44,7 +44,13 @@ export function formFields(kind: FormKind, c: Content): Field[] {
           required: true,
           max: 20,
           wide: true,
-          options: [...c.divisions.filter((d) => d.id !== "workforce" && d.id !== "education").map((d) => ({ value: d.id, label: d.name })), { value: "general", label: c.text.contact.generalOption }],
+          options: [
+            ...c.divisions.filter((d) => d.id !== "workforce" && d.id !== "education").map((d) => ({ value: d.id, label: d.name })),
+            { value: "eu-projects", label: c.text.contact.euOption },
+            { value: "marketing", label: c.text.contact.marketingOption },
+            { value: "gdpr", label: c.text.contact.gdprOption },
+            { value: "general", label: c.text.contact.generalOption },
+          ],
         },
         name,
         email,
@@ -116,11 +122,15 @@ export function formFields(kind: FormKind, c: Content): Field[] {
   }
 }
 
+/** "Area of interest" values added by the Service Catalogue, and the team each one goes to. */
+export const catalogueRoutes: Record<string, RouteId> = { "eu-projects": "euProjects", marketing: "marketing", gdpr: "dataProtection" };
+
 /** Which team receives the enquiry. */
 export function routeFor(kind: FormKind, values: Record<string, string>): RouteId {
   if (kind !== "general") return kind;
   const s = values.service;
-  return s === "wellbeing" || s === "consulting" ? s : "general";
+  if (s === "wellbeing" || s === "consulting") return s;
+  return catalogueRoutes[s] ?? "general";
 }
 
 export type FormState =

@@ -53,6 +53,11 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
   if (!isLocale(lang)) notFound();
   const c = await getContent(lang);
 
+  const catalogueLinks = [
+    ...c.catalogue.categories.map((x) => ({ label: x.navLabel, href: x.path })),
+    { label: c.text.catalogue.aiSolutions, href: "/consulting/ai-solutions" },
+    { label: c.text.catalogue.priceList, href: "/consulting/pricing" },
+  ];
   return (
     <html lang={localeLabels[lang].htmlLang} className={`${sans.variable}`} suppressHydrationWarning>
       <head>
@@ -62,11 +67,13 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
       </head>
       <body>
         <SmoothScroll>
-          <Header locale={lang} nav={c.nav} ui={c.ui} divisions={c.divisions} />
+          <Header locale={lang} nav={c.nav} ui={c.ui} divisions={c.divisions} catalogueLabel={c.text.catalogue.categoriesLabel} catalogueLinks={catalogueLinks} />
           <main id="main">{children}</main>
           <Footer
             locale={lang}
             footer={c.footer}
+            catalogueLabel={c.text.catalogue.categoriesLabel}
+            catalogueLinks={catalogueLinks}
             text={c.text}
             carousel={c.home.network.items.map((it, k) => ({ src: it.src, caption: it.name, href: carouselArea[k] ?? "/" }))}
           />

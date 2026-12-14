@@ -6,7 +6,7 @@ import Link from "next/link";
 import { startTransition, useActionState, useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
 import { submitEnquiry } from "@/lib/enquiry";
-import type { Field as FormField, FormKind, FormState } from "@/lib/forms";
+import { catalogueRoutes, type Field as FormField, type FormKind, type FormState } from "@/lib/forms";
 import type { RouteId } from "@/lib/site";
 import { localePath, type Locale } from "@/i18n/config";
 import type { Content } from "@/content";
@@ -65,9 +65,10 @@ export function StepForm({
 
   const serverErrors = state.status === "error" ? state.errors : {};
   const errors = { ...serverErrors, ...local };
-  const routeId = (["wellbeing", "education", "workforce", "consulting"].includes(area) ? area : "general") as RouteId;
+  const ownForm = ["wellbeing", "education", "workforce", "consulting"].includes(area);
+  const routeId = (ownForm ? area : catalogueRoutes[area] ?? "general") as RouteId;
   const route = routes[routeId];
-  const kind = routeId as FormKind;
+  const kind = (ownForm ? area : "general") as FormKind;
   const fields = fieldsByArea[kind];
   const detailFields = fields.filter((f) => f.type !== "textarea" && f.name !== "service");
   const messageField = fields.find((f) => f.type === "textarea")!;

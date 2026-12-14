@@ -6,7 +6,7 @@ import { getContent } from "@/content";
 import { displayEmail, whatsappNumber, type RouteId } from "@/lib/site";
 import { SplitLines } from "@/components/motion/Text";
 import { StepForm } from "@/components/forms/StepForm";
-import { formFields, formKinds, type FormKind, type Field } from "@/lib/forms";
+import { catalogueRoutes, formFields, formKinds, type FormKind, type Field } from "@/lib/forms";
 
 export async function generateMetadata({
   params,
@@ -47,7 +47,9 @@ export default async function ContactPage({
   const area =
     typeof sp.area === "string" && areaRoutes.includes(sp.area as RouteId)
       ? sp.area
-      : undefined;
+      : typeof sp.area === "string" && sp.area in catalogueRoutes
+        ? sp.area
+        : undefined;
 
   return (
     <>
@@ -161,7 +163,12 @@ export default async function ContactPage({
           <div className="min-w-0 lg:col-span-6 lg:col-start-6">
             <StepForm
               locale={lang}
-              areas={c.divisions.map((d) => ({ id: d.id, name: d.name, description: d.description }))}
+              areas={[
+                ...c.divisions.map((d) => ({ id: d.id, name: d.name, description: d.description })),
+                { id: "eu-projects", name: c.text.contact.euOption, description: c.text.contact.euDescription },
+                { id: "marketing", name: c.text.contact.marketingOption, description: c.text.contact.marketingDescription },
+                { id: "gdpr", name: c.text.contact.gdprOption, description: c.text.contact.gdprDescription },
+              ]}
               copy={c.formCopy}
               workforceCta={c.extras.workforceCta}
               text={c.text.forms}

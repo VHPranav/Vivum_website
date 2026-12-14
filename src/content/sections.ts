@@ -18,6 +18,7 @@ import { studyProgrammes } from "./en/study-programmes";
 import { wellbeingPathways, wellbeingOverview, appointmentRequest, appointmentAvailability } from "./en/wellbeing-pathways";
 import { workforceCta, workforceIntroduction } from "./en/workforce";
 import { siteText } from "./en/site-text";
+import { catalogue, aiSolutions, prices } from "./en/catalogue";
 
 /** Top-level arrays and strings are wrapped as `{ items }` / `{ value }` so every section is an object. */
 export const enSections = {
@@ -37,6 +38,7 @@ export const enSections = {
   wellbeingPathways: { items: wellbeingPathways },
   wellbeingStrings: { overview: wellbeingOverview, appointmentRequest, appointmentAvailability },
   workforceStrings: { cta: workforceCta, introduction: workforceIntroduction },
+  catalogue, aiSolutions, prices,
 } as const;
 
 export type SectionName = keyof typeof enSections;
