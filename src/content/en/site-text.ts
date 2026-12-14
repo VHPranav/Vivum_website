@@ -81,6 +81,7 @@ export const siteText = {
     showcaseLabel: "Wellness programmes",
     durationHint: "Choose how long you would like to stay",
     cta: "Request your wellness programme",
+    readMore: "More about this programme",
   },
   catalogue: {
     categoriesLabel: "Service catalogue",

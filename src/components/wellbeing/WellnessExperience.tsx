@@ -63,8 +63,8 @@ function ProgrammePanel({ p, t, locale }: { p: Programme; t: WellnessText; local
   };
 
   return (
-    <div className="rounded-2xl border border-white/20 bg-navy-ink/60 text-white backdrop-blur-xl">
-      <div role="tablist" aria-label={p.name} className="flex gap-1 border-b border-white/15 p-2">
+    <div className="flex max-h-[inherit] flex-col rounded-3xl border border-white/20 bg-navy-ink/75 text-white shadow-2xl backdrop-blur-xl">
+      <div role="tablist" aria-label={p.name} className="flex shrink-0 gap-1 border-b border-white/15 p-2">
         {tabs.map((x, i) => (
           <button
             key={x.id}
@@ -83,19 +83,31 @@ function ProgrammePanel({ p, t, locale }: { p: Programme; t: WellnessText; local
         ))}
       </div>
 
-      <div id={`${uid}-panel`} role="tabpanel" aria-labelledby={`${uid}-tab-${tab}`} data-lenis-prevent className="max-h-[38svh] min-h-[13rem] overflow-y-auto p-5 text-[0.9375rem] leading-relaxed lg:max-h-[34svh]">
+      <div id={`${uid}-panel`} role="tabpanel" aria-labelledby={`${uid}-tab-${tab}`} data-lenis-prevent className="min-h-[13rem] p-6 text-[0.9375rem] leading-relaxed lg:min-h-0 lg:flex-1 lg:overflow-y-auto lg:pb-10 lg:[mask-image:linear-gradient(to_bottom,black_calc(100%-2rem),transparent)] lg:[scrollbar-color:rgba(255,255,255,0.35)_transparent] lg:[scrollbar-width:thin]">
         {tab === "about" && (
-          <div key="about" className="fade-rise space-y-3 text-white/90">
-            {p.description.map((d, i) => <p key={i}>{d}</p>)}
-            <p><span className="font-medium text-lime">{t.idealFor}: </span>{p.idealFor}</p>
-            {note && <p className="border-l-2 border-lime pl-3 text-white">{note}</p>}
+          <div key="about" className="fade-rise">
+            <p className="font-serif text-[1.375rem] leading-[1.3] font-light text-white">{p.description[0]}</p>
+            <div className="mt-5 rounded-xl bg-white/10 p-4">
+              <p className="text-[0.8125rem] font-medium text-lime">{t.idealFor}</p>
+              <p className="mt-1.5 text-[0.9375rem] text-white/90">{p.idealFor}</p>
+            </div>
+            {note && <p className="mt-4 border-l-2 border-lime pl-3 text-white">{note}</p>}
+            {p.description.length > 1 && (
+              <details className="group mt-4 border-t border-white/15 pt-1">
+                <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 text-[0.875rem] font-medium text-white/90 hover:text-white">
+                  {t.readMore}
+                  <span aria-hidden className="text-lg transition-transform duration-300 group-open:rotate-45">+</span>
+                </summary>
+                <div className="space-y-3 pt-1 text-white/85">{p.description.slice(1).map((d, k) => <p key={k}>{d}</p>)}</div>
+              </details>
+            )}
           </div>
         )}
         {tab === "included" && (
-          <ul key="included" className="fade-rise space-y-2.5">
+          <ul key="included" className="fade-rise divide-y divide-white/10">
             {p.includes.map((it, i) => (
-              <li key={i} className="flex gap-3 text-white/90">
-                <span className="mt-[0.55em] h-1.5 w-1.5 shrink-0 rounded-full bg-lime" aria-hidden />
+              <li key={i} className="flex items-start gap-3 py-3 text-white/90 first:pt-0 last:pb-0">
+                <svg aria-hidden viewBox="0 0 16 16" className="mt-[0.2em] h-4 w-4 shrink-0 text-lime" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="m3 8.5 3.2 3L13 4.5" /></svg>
                 {it}
               </li>
             ))}
@@ -117,10 +129,10 @@ function ProgrammePanel({ p, t, locale }: { p: Programme; t: WellnessText; local
                 </button>
               ))}
             </div>
-            <p key={day} className="fade-rise mt-4 text-white/90">
-              <span className="font-medium text-lime">{step.days} {step.days === 1 ? t.day : t.days}: </span>
-              {step.text}
-            </p>
+            <div key={day} className="fade-rise mt-5 flex items-start gap-4 rounded-xl bg-white/10 p-4">
+              <p className="shrink-0 text-center"><span className="block font-serif text-5xl leading-none font-light text-lime">{step.days}</span><span className="mt-1 block text-[0.75rem] text-white/70">{step.days === 1 ? t.day : t.days}</span></p>
+              <p className="pt-1 text-white/90">{step.text}</p>
+            </div>
           </div>
         )}
       </div>
@@ -237,7 +249,7 @@ function Showcase({ w, t, locale }: { w: Wellness; t: WellnessText; locale: Loca
                   {p.tagline}
                 </p>
 
-                <div className="absolute right-10 bottom-10 w-[min(29rem,40vw)] transition-all duration-1000 motion-reduce:transition-none" style={{ opacity: on ? 1 : 0, transform: on ? "none" : "translateY(2rem)", transitionDelay: on ? "650ms" : "0ms" }}>
+                <div className="absolute right-10 bottom-10 max-h-[calc(100svh-10.5rem)] w-[min(31rem,42vw)] transition-all duration-1000 motion-reduce:transition-none" style={{ opacity: on ? 1 : 0, transform: on ? "none" : "translateY(2rem)", transitionDelay: on ? "650ms" : "0ms" }}>
                   <ProgrammePanel p={p} t={t} locale={locale} />
                 </div>
               </div>
