@@ -126,7 +126,7 @@ export default async function ContactPage({
               preload
               sizes="(min-width: 1024px) 50vw, 100vw"
               quality={90}
-              className="object-cover grayscale-[30%]"
+              className="object-cover"
             />
             {/* diagonal bands in the page colour, as in the reference */}
             <div className="absolute inset-0 bg-[#f2f2f0] [clip-path:polygon(0_0,38%_0,0_62%)]" />

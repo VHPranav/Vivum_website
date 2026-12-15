@@ -178,14 +178,14 @@ export function ConsultingOffers({ content }: { content: Content }) {
         })}
       </div>
 
-      <ConsultingTraining content={content} />
-
-      <ConsultingExamples content={content} />
-
       <div className="flex justify-end">
         <a href="#enquiry" className="inline-flex min-h-12 items-center bg-navy px-7 text-[0.825rem] font-medium text-white transition-colors hover:bg-navy/90">{L.discuss}</a>
       </div>
     </section>
+
+    <ConsultingTraining content={content} />
+
+    <ConsultingExamples content={content} />
 
     {reviewMode && (
       <section id="lead-consultant" aria-labelledby="lead-consultant-title" className="container-page scroll-mt-24 py-16 text-navy md:py-24">

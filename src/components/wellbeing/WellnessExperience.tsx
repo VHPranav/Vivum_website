@@ -264,13 +264,13 @@ function Showcase({ w, t, locale }: { w: Wellness; t: WellnessText; locale: Loca
 
       {/* Phones and tablets: stacked */}
       <section aria-label={t.showcaseLabel} className="bg-navy-ink py-14 text-white lg:hidden">
-        <Rise as="ul" className="container-page grid gap-14 md:grid-cols-2">
+        <Rise as="ul" className="container-page mx-auto grid max-w-3xl gap-14">
           {list.map((p) => {
             const ph = photoOf(p.id);
             return (
               <li key={p.id} data-rise>
                 <div className="relative aspect-[4/5] overflow-hidden rounded-[1.5rem] sm:aspect-[16/11]">
-                  <Image src={ph.src} alt="" fill sizes="(min-width: 768px) 46vw, 92vw" quality={80} className="object-cover" style={{ objectPosition: ph.position }} />
+                  <Image src={ph.src} alt="" fill sizes="(min-width: 768px) 48rem, 92vw" quality={80} className="object-cover" style={{ objectPosition: ph.position }} />
                   <div aria-hidden className="absolute inset-0 bg-[linear-gradient(0deg,rgba(11,29,58,0.94),rgba(11,29,58,0.72)_45%,rgba(11,29,58,0.4))]" />
                   <div className="absolute inset-x-0 bottom-0 p-5">
                     <p className="text-[0.75rem] font-medium tracking-wide text-lime">{pad(p.number)} / {pad(count)} · {p.subtitle}</p>
@@ -328,7 +328,7 @@ function Durations({ w, t, locale }: { w: Wellness; t: WellnessText; locale: Loc
             const s = p.structure.find((x) => x.days === days);
             if (!s) return null;
             return (
-              <li key={p.id} className="fade-rise grid gap-3 py-6 md:grid-cols-[4rem_minmax(0,18rem)_1fr_auto] md:items-baseline md:gap-8" style={{ animationDelay: `${i * 70}ms` }}>
+              <li key={p.id} className="fade-rise grid gap-3 py-6 lg:grid-cols-[4rem_minmax(0,18rem)_1fr_auto] lg:items-baseline lg:gap-8" style={{ animationDelay: `${i * 70}ms` }}>
                 <span className="font-serif text-sm text-navy/50">{pad(p.number)}</span>
                 <h3 className="text-xl font-medium text-navy">{p.name}</h3>
                 <p className="text-base leading-relaxed text-ink/85">{s.text}</p>

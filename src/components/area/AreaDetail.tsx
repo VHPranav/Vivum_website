@@ -126,7 +126,7 @@ function Gallery({ gallery }: { gallery: AreaPage["gallery"] }) {
   const img = (src: string, cls: string, speed: number, sizes: string) => (
     <div className={`overflow-hidden bg-white ${cls}`}>
       <div data-speed={speed} className="relative h-[112%] -translate-y-[6%]">
-        <Image src={src} alt="" fill loading="eager" sizes={sizes} quality={90} className="object-cover grayscale" />
+        <Image src={src} alt="" fill loading="eager" sizes={sizes} quality={90} className="object-cover" />
       </div>
     </div>
   );

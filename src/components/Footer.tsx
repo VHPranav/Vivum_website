@@ -13,7 +13,7 @@ import { AnalyticsPreferencesButton } from "./AnalyticsPreferencesButton";
  * in as you scroll, a "Contact us" link, a row of square images (here: the four areas), small
  * square contact icons, and a thin bottom bar with legal links and the copyright line.
  */
-export function Footer({ locale, footer, text, carousel, catalogueLabel, catalogueLinks }: { locale: Locale; footer: Content["footer"]; text: Content["text"]; carousel: CarouselItem[]; catalogueLabel: string; catalogueLinks: { label: string; href: string }[] }) {
+export function Footer({ locale, footer, text, carousel }: { locale: Locale; footer: Content["footer"]; text: Content["text"]; carousel: CarouselItem[] }) {
   const L = (href: string) => localePath(locale, href);
   const email = displayEmail("general", text.contactDetails.email);
   return (
@@ -54,13 +54,6 @@ export function Footer({ locale, footer, text, carousel, catalogueLabel, catalog
           )}
         </div>
       </div>
-
-      <nav aria-label={`${catalogueLabel}, footer`} className="container-page mt-16 flex flex-wrap items-center gap-x-8 gap-y-2 text-sm md:mt-24">
-        <p className="label">{catalogueLabel}</p>
-        {catalogueLinks.map((l) => (
-          <Link key={l.href} href={L(l.href)} className="link-u text-ink hover:text-navy">{l.label}</Link>
-        ))}
-      </nav>
 
       <div className="mt-12 border-t border-ink/10 md:mt-16">
         <div className="container-page flex flex-col gap-4 py-6 text-xs text-ink/70 md:flex-row md:items-center md:justify-between">

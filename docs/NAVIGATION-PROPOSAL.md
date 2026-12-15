@@ -21,7 +21,7 @@ Business Transformation & Advisory also has detail pages under `/consulting/…`
 
 - **Desktop:** the Consulting tile in the Our Services menu opens a second panel listing the four categories, plus "AI solutions" and "Price list". The other three divisions stay as they are.
 - **Mobile:** Consulting becomes an expandable item that lists the four categories.
-- **Footer:** a new "Consulting" group lists the four categories.
+- **Footer:** unchanged. The client asked only for the main navigation, so the catalogue is not repeated in the footer.
 - **Every catalogue page:** a small category switcher at the top (the four categories) and a "Back to Consulting" link on detail pages.
 - **Why this option:** it keeps the four divisions as the top level (as the client's brief and the current site have them), and makes the catalogue reachable in two clicks without adding a fifth main menu item.
 

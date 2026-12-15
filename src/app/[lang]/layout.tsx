@@ -54,7 +54,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
   const c = await getContent(lang);
 
   const catalogueLinks = [
-    ...c.catalogue.categories.map((x) => ({ label: x.navLabel, href: x.path })),
+    ...c.catalogue.categories.map((x) => ({ label: x.navLabel, href: x.path, n: x.segment })),
     { label: c.text.catalogue.aiSolutions, href: "/consulting/ai-solutions" },
     { label: c.text.catalogue.priceList, href: "/consulting/pricing" },
   ];
@@ -72,8 +72,6 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
           <Footer
             locale={lang}
             footer={c.footer}
-            catalogueLabel={c.text.catalogue.categoriesLabel}
-            catalogueLinks={catalogueLinks}
             text={c.text}
             carousel={c.home.network.items.map((it, k) => ({ src: it.src, caption: it.name, href: carouselArea[k] ?? "/" }))}
           />
