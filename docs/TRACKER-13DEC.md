@@ -78,6 +78,7 @@ Status is **Done** or **Pending**. The last column says what was done, or why th
 | Editable price fields showing "Price on request" | Done | 9 price lines in the CMS, all empty, so every price reads "Price on request" until VIVUM supplies them. |
 | SEO per page | Done | Own title, description and canonical on each page. Production sitemap lists all of them. |
 | Montenegrin structure | Pending | Content uses the same per-language structure. Translation follows English approval. |
+| Redesign of the catalogue pages (EU Projects, Marketing, GDPR, AI solutions, Price list) | Done | New editorial look matching /consulting: large titles, a strip linking all six catalogue pages, numbered service grid that opens each service, engagement models as cards, AI solutions as an openable grid, price list as ruled rows. Business Transformation & Advisory pages keep their original layout. Wording unchanged. |
 | Timeline and preview link for client review | Pending | Needs the branch deployed to the shared preview. |
 
 ## 3. Ayurvedic Wellness Experiences document (built locally, not deployed)

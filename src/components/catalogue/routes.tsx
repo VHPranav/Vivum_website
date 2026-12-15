@@ -4,7 +4,8 @@ import { getContent } from "@/content";
 import { isLocale, localePath } from "@/i18n/config";
 import { categoryOf, consultingInterest, pagesOf } from "@/lib/catalogue";
 import { CataloguePageView, CatalogueEnquiry } from "./CatalogueShell";
-import { PriceTable } from "./PriceTable";
+import { ModernPageView } from "./ModernPageView";
+import { PriceList } from "./PriceList";
 
 type Params = { lang: string; slug?: string };
 
@@ -34,19 +35,20 @@ export async function CatalogueRoute({ params, categoryId }: { params: Promise<P
   const { c, lang, category, page } = await find(rawLang, categoryId, slug);
   const isConsulting = categoryId === "business-transformation";
   const priceList = page.category === "pricing";
+  const enquiry = <CatalogueEnquiry c={c} locale={lang as "en"} label={category.name} interest={isConsulting ? consultingInterest(c, page) : category.interest} consulting={isConsulting} />;
+  // Business Transformation & Advisory keeps its original layout; every other catalogue page uses the editorial one.
+  if (isConsulting && !priceList) {
+    return <CataloguePageView c={c} locale={lang as "en"} page={page} categoryId={categoryId} currentNav={categoryId} enquiry={enquiry} />;
+  }
   return (
-    <CataloguePageView
+    <ModernPageView
       c={c}
       locale={lang as "en"}
       page={page}
       categoryId={priceList ? "" : categoryId}
       currentNav={priceList ? "pricing" : categoryId}
-      enquiry={
-        <>
-          {priceList && <PriceTable c={c} />}
-          <CatalogueEnquiry c={c} locale={lang as "en"} label={category.name} interest={isConsulting ? consultingInterest(c, page) : category.interest} consulting={isConsulting} />
-        </>
-      }
+      after={priceList ? <PriceList c={c} /> : undefined}
+      enquiry={enquiry}
     />
   );
 }

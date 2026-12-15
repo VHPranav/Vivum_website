@@ -1,16 +1,6 @@
 import type { Content } from "@/content";
 import { withPrices, type CatalogueBlock } from "@/lib/catalogue";
-
-/** **bold** → <strong>; everything else is plain text (no raw HTML from the CMS is ever injected). */
-function Inline({ text }: { text: string }) {
-  return (
-    <>
-      {text.split(/(\*\*[^*]+\*\*)/g).map((part, i) =>
-        part.startsWith("**") && part.endsWith("**") ? <strong key={i} className="font-semibold text-navy">{part.slice(2, -2)}</strong> : <span key={i}>{part}</span>,
-      )}
-    </>
-  );
-}
+import { Inline } from "./Inline";
 
 /** Renders the catalogue's content blocks. The page header (kicker, h1, lead) is rendered by the page itself. */
 export function Blocks({ blocks, c }: { blocks: CatalogueBlock[]; c: Content }) {
