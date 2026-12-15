@@ -6,6 +6,7 @@ import { displayEmail, whatsappNumber } from "@/lib/site";
 import { FillText } from "./motion/Text";
 import { FooterCarousel, type CarouselItem } from "./FooterCarousel";
 import { Wordmark } from "./Wordmark";
+import { AnalyticsPreferencesButton } from "./AnalyticsPreferencesButton";
 
 /**
  * Footer as on Tresmares: a pale, almost full-height closing panel — centred statement that fills
@@ -46,19 +47,15 @@ export function Footer({ locale, footer, text, carousel }: { locale: Locale; foo
             </svg>
           </a>
           <a href={text.contactDetails.phoneHref} className="link-u self-center text-sm">{text.contactDetails.phone}</a>
-          {whatsappNumber ? (
+          {whatsappNumber && (
             <a href={`https://wa.me/${whatsappNumber.replace(/\D/g, "")}`} aria-label={text.site.whatsappShort} className="flex h-10 w-10 items-center justify-center border border-ink/15 text-ink hover:border-navy hover:text-navy">
               <WhatsAppIcon />
             </a>
-          ) : (
-            <span aria-label={text.site.whatsappPendingLabel} title={text.site.whatsappPendingLabel} className="flex h-10 w-10 items-center justify-center border border-ink/15 text-ink/35">
-              <WhatsAppIcon />
-            </span>
           )}
         </div>
       </div>
 
-      <div className="mt-24 border-t border-ink/10 md:mt-32">
+      <div className="mt-12 border-t border-ink/10 md:mt-16">
         <div className="container-page flex flex-col gap-4 py-6 text-xs text-ink/70 md:flex-row md:items-center md:justify-between">
           <ul className="flex flex-wrap gap-x-8 gap-y-2">
             {footer.groups.flatMap((g) => (g.title === "Our services" ? [] : g.links)).map((l) => (
@@ -68,6 +65,7 @@ export function Footer({ locale, footer, text, carousel }: { locale: Locale; foo
                 </Link>
               </li>
             ))}
+            <li><AnalyticsPreferencesButton label={text.site.analyticsPreferences} /></li>
           </ul>
           <p className="text-ink/45">
             © {new Date().getFullYear()} {text.contactDetails.legalName} · {text.site.footerLanguages}

@@ -47,7 +47,7 @@ export function FooterCarousel({ items }: { items: CarouselItem[] }) {
               fill
               sizes="(min-width: 1024px) 22vw, 13rem"
               quality={90}
-              className="object-cover grayscale-[25%] transition-[transform,filter] duration-[1.2s] ease-[var(--ease-calm)] group-hover:scale-[1.04] group-hover:grayscale-0"
+              className="object-cover transition-transform duration-[1.2s] ease-[var(--ease-calm)] group-hover:scale-[1.04]"
             />
           </div>
           <p className="mt-4 text-sm text-ink/70 transition-colors group-hover:text-navy">{it.caption}</p>

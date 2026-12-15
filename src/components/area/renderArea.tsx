@@ -15,6 +15,7 @@ import { AreaDetail } from "./AreaDetail";
 import { LandingSections } from "./LandingSections";
 import { PartnerFeature } from "./PartnerFeature";
 import { ContactSection } from "@/components/forms/ContactSection";
+import { CatalogueIndex } from "@/components/catalogue/CatalogueIndex";
 
 export async function areaMetadata(lang: string, id: DivisionId): Promise<Metadata> {
   if (!isLocale(lang)) return {};
@@ -23,7 +24,7 @@ export async function areaMetadata(lang: string, id: DivisionId): Promise<Metada
   return { title: d.name, description: c.areaPages[id].lede, alternates: { canonical: localePath(lang, d.href) } };
 }
 
-export async function AreaRoute({ lang, id, enquiryCategory }: { lang: string; id: DivisionId; enquiryCategory?: string }) {
+export async function AreaRoute({ lang, id, enquiryCategory, solution }: { lang: string; id: DivisionId; enquiryCategory?: string; solution?: string }) {
   if (!isLocale(lang)) notFound();
   const c = await getContent(lang);
   const { wellbeingPathways, appointmentAvailability, landingContent } = c.extras;
@@ -35,10 +36,11 @@ export async function AreaRoute({ lang, id, enquiryCategory }: { lang: string; i
     .find(({ name }) => name === "category")?.options?.some(({ value }) => value === enquiryCategory)
     ? enquiryCategory
     : undefined;
+  const askedSolution = id === "consulting" ? c.aiSolutions.solutions.find((s) => s.code === solution) : undefined;
   const partner = reviewMode && id !== "consulting" ? c.partnersPage.items.find((item) => item.area === id) : undefined;
   return (
     <div className="service-page bg-white">
-    <AreaDetail page={page} others={others} locale={lang} otherLabel={c.text.wellbeingPage.otherAreas} afterHero={id === "consulting" ? <ConsultingOffers content={c} /> : id === "wellbeing" && (
+    <AreaDetail page={page} others={others} locale={lang} otherLabel={c.text.wellbeingPage.otherAreas} afterHero={id === "consulting" ? <><ConsultingOffers content={c} /><CatalogueIndex c={c} locale={lang} /></> : id === "wellbeing" && (
       <section id="pathways" aria-labelledby="pathways-title" className="container-page scroll-mt-24 py-16 md:py-24">
         <h2 id="pathways-title" className="display-m text-navy">{c.text.wellbeingPage.pathwaysTitle}</h2>
         <h3 className="mt-10 text-xl font-medium text-navy">{c.text.wellbeingPage.clinicsTitle}</h3>
@@ -113,6 +115,7 @@ export async function AreaRoute({ lang, id, enquiryCategory }: { lang: string; i
               : { label: page.cta.label, title: c.text.areaEnquiry.defaultTitle, lede: landingContent[id].audience }}
         submitLabel={id === "education" ? c.text.education.enquiryHead.submit : page.cta.label}
         defaultCategory={consultingSelection}
+        defaultMessage={askedSolution && `${askedSolution.code} ${askedSolution.name}: `}
       />
     </AreaDetail>
     </div>

@@ -56,13 +56,28 @@ export function EnquiryConversion({ division }: { division: string }) {
   return null;
 }
 
-export function Analytics({ containerId, text }: { containerId: string; text: { analyticsPrompt: string; analyticsDecline: string; analyticsAllow: string; analyticsPreferences: string } }) {
+export const openAnalyticsPreferences = () => window.dispatchEvent(new Event("vivum-open-analytics-preferences"));
+
+type AnalyticsText = { analyticsPrompt: string; analyticsDecline: string; analyticsAllow: string; analyticsPreferences: string; analyticsCurrent: string; analyticsAllowed: string; analyticsDeclined: string; analyticsNotSet: string; analyticsClose: string };
+
+/**
+ * Cookie choice. The choice is always stored and can always be changed from the footer's
+ * "Analytics preferences" control. Measurement itself only loads when a container is configured
+ * (`containerId`), the site is out of review mode and the visitor has allowed it.
+ */
+export function Analytics({ containerId, text }: { containerId: string | null; text: AnalyticsText }) {
   const pathname = usePathname();
   const consent = useSyncExternalStore(subscribeToPreference, readPreference, () => "loading" as const);
   const [showPreferences, setShowPreferences] = useState(false);
 
   useEffect(() => {
-    if (consent !== "granted") return;
+    const open = () => setShowPreferences(true);
+    window.addEventListener("vivum-open-analytics-preferences", open);
+    return () => window.removeEventListener("vivum-open-analytics-preferences", open);
+  }, []);
+
+  useEffect(() => {
+    if (!containerId || consent !== "granted") return;
     const analytics = window as AnalyticsWindow;
     if (!analytics.dataLayer) {
       analytics.dataLayer = [];
@@ -78,7 +93,7 @@ export function Analytics({ containerId, text }: { containerId: string; text: { 
     };
     document.addEventListener("click", onClick, true);
     return () => document.removeEventListener("click", onClick, true);
-  }, [consent, pathname]);
+  }, [consent, containerId, pathname]);
 
   function save(value: Consent) {
     try {
@@ -87,7 +102,7 @@ export function Analytics({ containerId, text }: { containerId: string; text: { 
       return;
     }
     window.dispatchEvent(new Event("vivum-analytics-preference"));
-    if (value === "denied" && consent === "granted") {
+    if (value === "denied" && consent === "granted" && containerId) {
       setAnalyticsConsent("update", "denied");
       window.location.reload();
       return;
@@ -97,19 +112,23 @@ export function Analytics({ containerId, text }: { containerId: string; text: { 
 
   if (consent === "loading") return null;
 
+  // First visit: ask, but only when measurement could actually run.
+  const open = showPreferences || (consent === null && !!containerId);
+  const current = consent === "granted" ? text.analyticsAllowed : consent === "denied" ? text.analyticsDeclined : text.analyticsNotSet;
+
   return (
     <>
-      {consent === "granted" && <Script src={`https://www.googletagmanager.com/gtm.js?id=${containerId}`} strategy="lazyOnload" />}
-      {consent === null || showPreferences ? (
-        <section aria-label="Analytics preferences" className="border-t border-line bg-paper px-5 py-5 text-sm text-ink md:px-10">
+      {containerId && consent === "granted" && <Script src={`https://www.googletagmanager.com/gtm.js?id=${containerId}`} strategy="lazyOnload" />}
+      {open && (
+        <section role="dialog" aria-label={text.analyticsPreferences} className="fixed inset-x-0 bottom-0 z-[60] border-t border-line bg-paper px-5 py-5 text-sm text-ink shadow-[0_-8px_30px_rgba(11,29,58,0.12)] md:px-10">
           <p>{text.analyticsPrompt}</p>
+          <p className="mt-1 text-ink/60">{text.analyticsCurrent}: {current}</p>
           <div className="mt-3 flex flex-wrap gap-3">
             <button type="button" onClick={() => save("denied")} className="border border-navy px-4 py-2 text-navy">{text.analyticsDecline}</button>
             <button type="button" onClick={() => save("granted")} className="bg-navy px-4 py-2 text-white">{text.analyticsAllow}</button>
+            {showPreferences && <button type="button" onClick={() => setShowPreferences(false)} className="px-4 py-2 text-navy underline">{text.analyticsClose}</button>}
           </div>
         </section>
-      ) : (
-        <button type="button" onClick={() => setShowPreferences(true)} className="mx-5 my-4 text-sm text-navy underline md:mx-10">{text.analyticsPreferences}</button>
       )}
     </>
   );

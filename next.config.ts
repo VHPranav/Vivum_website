@@ -11,7 +11,7 @@ const nextConfig: NextConfig = {
     return {
       beforeFiles: [
         { source: "/", destination: `/${defaultLocale}` },
-        { source: "/:page(wellbeing|consulting|workforce|education|about|partners|contact|privacy|terms|cookies)/:path*", destination: `/${defaultLocale}/:page/:path*` },
+        { source: "/:page(wellbeing|consulting|workforce|education|about|partners|contact|privacy|terms|cookies|eu-projects|marketing-communications|data-protection)/:path*", destination: `/${defaultLocale}/:page/:path*` },
       ],
     };
   },

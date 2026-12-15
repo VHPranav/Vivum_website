@@ -53,6 +53,11 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
   if (!isLocale(lang)) notFound();
   const c = await getContent(lang);
 
+  const catalogueLinks = [
+    ...c.catalogue.categories.map((x) => ({ label: x.navLabel, href: x.path, n: x.segment })),
+    { label: c.text.catalogue.aiSolutions, href: "/consulting/ai-solutions" },
+    { label: c.text.catalogue.priceList, href: "/consulting/pricing" },
+  ];
   return (
     <html lang={localeLabels[lang].htmlLang} className={`${sans.variable}`} suppressHydrationWarning>
       <head>
@@ -62,7 +67,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
       </head>
       <body>
         <SmoothScroll>
-          <Header locale={lang} nav={c.nav} ui={c.ui} divisions={c.divisions} />
+          <Header locale={lang} nav={c.nav} ui={c.ui} divisions={c.divisions} catalogueLabel={c.text.catalogue.categoriesLabel} catalogueLinks={catalogueLinks} />
           <main id="main">{children}</main>
           <Footer
             locale={lang}
@@ -71,7 +76,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
             carousel={c.home.network.items.map((it, k) => ({ src: it.src, caption: it.name, href: carouselArea[k] ?? "/" }))}
           />
           <FloatingWhatsApp text={c.text.site} />
-          {!reviewMode && containerId && /^GTM-[A-Z0-9]+$/.test(containerId) && <Analytics containerId={containerId} text={c.text.site} />}
+          <Analytics containerId={!reviewMode && containerId && /^GTM-[A-Z0-9]+$/.test(containerId) ? containerId : null} text={c.text.site} />
         </SmoothScroll>
       </body>
     </html>

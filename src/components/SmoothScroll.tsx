@@ -6,6 +6,7 @@ import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { MotionConfig } from "motion/react";
+import { scrollToHash } from "@/lib/scroll-to-hash";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -28,7 +29,6 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
 
     const instance = new Lenis({
       autoRaf: false,
-      anchors: { offset: -88 },
       lerp: 0.08,
       smoothWheel: true,
       // Phones: smooth touch scrolling too, not only the wheel.
@@ -57,6 +57,40 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
       setLenis(null);
     };
   }, []);
+
+  // In-page links (#section), direct #hash URLs, refresh and Back/Forward all land with the section's
+  // heading fully below the sticky header. Plain navigation to a new page still opens at the top.
+  useEffect(() => {
+    const onClick = (event: MouseEvent) => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const link = (event.target as Element | null)?.closest?.("a[href]");
+      if (!link || link.hasAttribute("download") || (link.getAttribute("target") ?? "_self") !== "_self") return;
+      const url = new URL((link as HTMLAnchorElement).href, window.location.href);
+      if (url.origin !== window.location.origin || url.pathname !== window.location.pathname || url.search !== window.location.search || !url.hash || url.hash === "#") return;
+      if (!document.getElementById(decodeURIComponent(url.hash.slice(1)))) return;
+      event.preventDefault();
+      if (window.location.hash !== url.hash) window.history.pushState(null, "", url.hash);
+      scrollToHash(url.hash.slice(1), lenis);
+    };
+    const onHash = () => {
+      if (window.location.hash.length > 1) scrollToHash(window.location.hash.slice(1), lenis, { immediate: true });
+    };
+    // Arriving on a URL that already has a hash (refresh, shared link, ?interest=x#enquiry).
+    onHash();
+    const settle = () => { ScrollTrigger.refresh(); onHash(); };
+    if (document.readyState === "complete") settle();
+    else window.addEventListener("load", settle, { once: true });
+
+    document.addEventListener("click", onClick);
+    window.addEventListener("hashchange", onHash);
+    window.addEventListener("popstate", onHash);
+    return () => {
+      document.removeEventListener("click", onClick);
+      window.removeEventListener("hashchange", onHash);
+      window.removeEventListener("popstate", onHash);
+      window.removeEventListener("load", settle);
+    };
+  }, [lenis]);
 
   // On every route change, jump (not glide) to the top — Lenis keeps its own position.
   useEffect(() => {

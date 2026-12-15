@@ -12,10 +12,12 @@ import { Wordmark } from "./Wordmark";
 import { Arrow } from "./ui/Kit";
 import { AreaSymbol } from "./AreaSymbol";
 
-type Props = { locale: Locale; nav: Content["nav"]; ui: Content["ui"]; divisions: Content["divisions"] };
+/** A catalogue entry in the menu: categories carry their segment number, the extras (AI solutions, price list) do not. */
+type CatalogueLink = { label: string; href: string; n?: string };
+type Props = { locale: Locale; nav: Content["nav"]; ui: Content["ui"]; divisions: Content["divisions"]; catalogueLabel: string; catalogueLinks: CatalogueLink[] };
 const ease = [0.22, 1, 0.36, 1] as const;
 
-export function Header({ locale, nav, ui, divisions }: Props) {
+export function Header({ locale, nav, ui, divisions, catalogueLabel, catalogueLinks }: Props) {
   const pathname = usePathname();
   const lenis = useLenis();
   const [scrolled, setScrolled] = useState(false);
@@ -60,8 +62,11 @@ export function Header({ locale, nav, ui, divisions }: Props) {
     if (!open && !mega) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== "Escape") return;
+      // Hand focus back to the control that opened the menu, so keyboard users keep their place.
+      const opener = document.querySelector<HTMLElement>(open ? '[aria-controls="mobile-menu"]' : '[aria-controls="services-menu"]');
       setOpen(false);
       setMega(false);
+      opener?.focus();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -203,6 +208,28 @@ export function Header({ locale, nav, ui, divisions }: Props) {
                   </motion.div>
                 ))}
               </div>
+              <div className="border-t border-line px-5 pt-5 pb-6">
+                <p className="label">{catalogueLabel}</p>
+                <ul className="mt-4 grid grid-cols-[repeat(4,minmax(0,1.3fr))_repeat(2,minmax(0,1fr))] gap-2">
+                  {catalogueLinks.map((l, i) => (
+                    <motion.li key={l.href} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25 + 0.04 * i, duration: 0.45, ease }}>
+                      <Link
+                        href={L(l.href)}
+                        onClick={closeMenus}
+                        className={`group/cat flex h-full min-h-[5.5rem] flex-col justify-between gap-4 rounded-md border p-4 transition-colors duration-300 ${
+                          l.n ? "border-line bg-white hover:border-navy hover:bg-mist" : "border-navy bg-navy text-white hover:bg-navy-deep"
+                        }`}
+                      >
+                        <span className="flex items-start justify-between gap-3">
+                          <span className={`font-serif text-sm ${l.n ? "text-navy/45" : "text-white/60"}`}>{l.n ?? ""}</span>
+                          <Arrow className="h-3 w-4 shrink-0 transition-transform duration-300 group-hover/cat:translate-x-1" />
+                        </span>
+                        <span className={`text-[0.9375rem] leading-snug font-medium ${l.n ? "text-navy" : ""}`}>{l.label}</span>
+                      </Link>
+                    </motion.li>
+                  ))}
+                </ul>
+              </div>
             </motion.div>
           )}
         </AnimatePresence>
@@ -245,6 +272,20 @@ export function Header({ locale, nav, ui, divisions }: Props) {
                     <Link href={L(d.href)} onClick={closeMenus} className="block rounded-2xl border border-line bg-white px-4 py-3.5">
                       <span className="block text-[0.6875rem] text-gold">{d.n}</span>
                       <span className="block font-serif text-lg leading-snug text-navy">{d.name}</span>
+                    </Link>
+                  </motion.li>
+                ))}
+              </ul>
+              <p className="label mt-6">{catalogueLabel}</p>
+              <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+                {catalogueLinks.map((l, i) => (
+                  <motion.li key={l.href} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 + 0.04 * i, duration: 0.5, ease }}>
+                    <Link href={L(l.href)} onClick={closeMenus} className={`flex items-center justify-between gap-3 rounded-2xl border px-4 py-3.5 ${l.n ? "border-line bg-white text-navy" : "border-navy bg-navy text-white"}`}>
+                      <span>
+                        {l.n && <span className="block text-[0.6875rem] text-gold">{l.n}</span>}
+                        <span className="block text-base leading-snug font-medium">{l.label}</span>
+                      </span>
+                      <Arrow className="h-3 w-4 shrink-0" />
                     </Link>
                   </motion.li>
                 ))}

@@ -6,7 +6,7 @@ import { getContent } from "@/content";
 import { displayEmail, whatsappNumber, type RouteId } from "@/lib/site";
 import { SplitLines } from "@/components/motion/Text";
 import { StepForm } from "@/components/forms/StepForm";
-import { formFields, formKinds, type FormKind, type Field } from "@/lib/forms";
+import { catalogueRoutes, formFields, formKinds, type FormKind, type Field } from "@/lib/forms";
 
 export async function generateMetadata({
   params,
@@ -15,15 +15,16 @@ export async function generateMetadata({
   if (!isLocale(lang)) return {};
   const { contactPage } = await getContent(lang);
   return {
-    title: contactPage.title,
+    title: { absolute: contactPage.title },
     description: contactPage.lede,
     alternates: { canonical: localePath(lang, "/contact") },
   };
 }
 
-function ContactEmail({ route, fallback, pending }: { route: RouteId; fallback: string; pending: string }) {
+/** The verified address, or a link to the form while that team has no public address yet. */
+function ContactEmail({ route, fallback, formLabel }: { route: RouteId; fallback: string; formLabel: string }) {
   const email = displayEmail(route, fallback);
-  return email ? <a className="link-u break-words" href={`mailto:${email}`}>{email}</a> : pending;
+  return email ? <a className="link-u break-words" href={`mailto:${email}`}>{email}</a> : <a className="link-u" href="#contact">{formLabel}</a>;
 }
 
 const areaRoutes: RouteId[] = [
@@ -46,7 +47,9 @@ export default async function ContactPage({
   const area =
     typeof sp.area === "string" && areaRoutes.includes(sp.area as RouteId)
       ? sp.area
-      : undefined;
+      : typeof sp.area === "string" && sp.area in catalogueRoutes
+        ? sp.area
+        : undefined;
 
   return (
     <>
@@ -87,12 +90,12 @@ export default async function ContactPage({
                     <li>{c.text.contactDetails.legalName}</li>
                     <li>{c.text.contact.country}</li>
                     <li>
-                      <ContactEmail route="general" fallback={c.text.contactDetails.email} pending={c.text.contact.emailPending} />
+                      <ContactEmail route="general" fallback={c.text.contactDetails.email} formLabel={c.text.contact.useForm} />
                     </li>
                     <li><a className="link-u" href={c.text.contactDetails.phoneHref}>{c.text.contactDetails.phone}</a></li>
-                    <li>
-                      {whatsappNumber ? <a href={`https://wa.me/${whatsappNumber.slice(1)}`}>{c.text.contact.whatsappMessage}</a> : c.text.contact.whatsappPending}
-                    </li>
+                    {whatsappNumber && (
+                      <li><a className="link-u" href={`https://wa.me/${whatsappNumber.slice(1)}`}>{c.text.contact.whatsappMessage}</a></li>
+                    )}
                   </ul>
                 </div>
                 {areaRoutes.map((rid) => (
@@ -106,7 +109,7 @@ export default async function ContactPage({
                     </h2>
                     <ul className="mt-3 space-y-1.5 text-[0.75rem] text-ink/80">
                       <li>{c.text.contactDetails.routes[rid].team}</li>
-                      <li><ContactEmail route={rid} fallback={c.text.contactDetails.email} pending={c.text.contact.emailPending} /></li>
+                      <li><ContactEmail route={rid} fallback={c.text.contactDetails.email} formLabel={c.text.contact.useForm} /></li>
                     </ul>
                   </div>
                 ))}
@@ -123,7 +126,7 @@ export default async function ContactPage({
               preload
               sizes="(min-width: 1024px) 50vw, 100vw"
               quality={90}
-              className="object-cover grayscale-[30%]"
+              className="object-cover"
             />
             {/* diagonal bands in the page colour, as in the reference */}
             <div className="absolute inset-0 bg-[#f2f2f0] [clip-path:polygon(0_0,38%_0,0_62%)]" />
@@ -160,7 +163,12 @@ export default async function ContactPage({
           <div className="min-w-0 lg:col-span-6 lg:col-start-6">
             <StepForm
               locale={lang}
-              areas={c.divisions.map((d) => ({ id: d.id, name: d.name, description: d.description }))}
+              areas={[
+                ...c.divisions.map((d) => ({ id: d.id, name: d.name, description: d.description })),
+                { id: "eu-projects", name: c.text.contact.euOption, description: c.text.contact.euDescription },
+                { id: "marketing", name: c.text.contact.marketingOption, description: c.text.contact.marketingDescription },
+                { id: "gdpr", name: c.text.contact.gdprOption, description: c.text.contact.gdprDescription },
+              ]}
               copy={c.formCopy}
               workforceCta={c.extras.workforceCta}
               text={c.text.forms}

@@ -13,6 +13,10 @@ import type { Content } from "@/content";
 import { Arrow } from "@/components/ui/Kit";
 import { SelectField } from "./SelectField";
 
+/** Milliseconds on the visitor's own clock; used for the anti-spam fill-time check. */
+const now = () => performance.now();
+const msSince = (start: number) => Math.round(now() - start);
+
 type Props = {
   kind: FormKind;
   locale: Locale;
@@ -23,6 +27,10 @@ type Props = {
   text: Content["text"]["forms"];
   defaultService?: string;
   defaultCategory?: string;
+  /** Opening text for the main message field (for example the AI solution the visitor asked about). */
+  defaultMessage?: string;
+  /** Programme length (days) to preselect, for the wellbeing form. */
+  defaultDuration?: string;
 };
 
 const initial: FormState = { status: "idle" };
@@ -30,14 +38,14 @@ const initial: FormState = { status: "idle" };
 const inputBase =
   "w-full min-w-0 border-0 border-b border-ink/20 bg-transparent px-0 pt-3 pb-3 text-lg leading-snug tracking-[-0.02em] text-navy placeholder:text-ink/25 transition-colors focus:border-navy focus:outline-none md:text-xl";
 
-export function EnquiryForm({ kind, locale, fields, copy, submitLabel, routes, text, defaultService, defaultCategory }: Props) {
+export function EnquiryForm({ kind, locale, fields, copy, submitLabel, routes, text, defaultService, defaultCategory, defaultMessage, defaultDuration }: Props) {
   const [state, action, pending] = useActionState(submitEnquiry, initial);
-  const startedAt = useRef<HTMLInputElement>(null);
+  const openedAt = useRef(0);
   const [service, setService] = useState(defaultService ?? "");
 
-  // Anti-spam: record when the form was first shown (the server rejects instant submissions).
+  // Anti-spam: remember when the form was first shown (the server rejects instant submissions).
   useEffect(() => {
-    if (startedAt.current) startedAt.current.value = String(Date.now());
+    openedAt.current = now();
   }, []);
 
   const errors = state.status === "error" ? state.errors : {};
@@ -84,13 +92,14 @@ export function EnquiryForm({ kind, locale, fields, copy, submitLabel, routes, t
       onSubmit={(e) => {
         e.preventDefault();
         const data = new FormData(e.currentTarget);
+        data.set("_t", String(msSince(openedAt.current)));
         startTransition(() => action(data));
       }}
       noValidate
       className="relative">
       <input type="hidden" name="_kind" value={kind} />
       <input type="hidden" name="_lang" value={locale} />
-      <input type="hidden" name="_t" ref={startedAt} defaultValue="0" />
+      <input type="hidden" name="_t" defaultValue="0" />
       {/* Honeypot: hidden from people, tempting for bots. */}
       <div aria-hidden className="absolute -left-[9999px] h-px w-px overflow-hidden">
         <label>
@@ -163,13 +172,13 @@ export function EnquiryForm({ kind, locale, fields, copy, submitLabel, routes, t
                       rows={4}
                       maxLength={f.max}
                       required={f.required}
-                      defaultValue={values[f.name]}
+                      defaultValue={values[f.name] ?? defaultMessage}
                       aria-invalid={!!err}
                       aria-describedby={describe(f)}
                       className={`${inputBase} ${fieldTone} resize-y`}
                     />
                   ) : f.type === "select" ? (
-                    <SelectField key={f.name === "category" ? defaultCategory : undefined} id={`${kind}-${f.name}`} name={f.name} label={f.label} placeholder={text.selectOption} required={f.required} defaultValue={values[f.name] ?? (f.name === "category" ? defaultCategory : undefined) ?? ""} options={f.options ?? []} invalid={!!err} describedBy={describe(f)} />
+                    <SelectField key={f.name === "category" || f.name === "interest" ? defaultCategory : f.name === "duration" ? defaultDuration : undefined} id={`${kind}-${f.name}`} name={f.name} label={f.label} placeholder={text.selectOption} required={f.required} defaultValue={values[f.name] ?? (f.name === "category" || f.name === "interest" ? defaultCategory : f.name === "duration" ? defaultDuration : undefined) ?? ""} options={f.options ?? []} invalid={!!err} describedBy={describe(f)} />
                   ) : (
                     <input
                       id={`${kind}-${f.name}`}

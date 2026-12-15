@@ -12,7 +12,7 @@ import { PartnerPanel } from "./PartnerPanel";
 const ease = [0.22, 1, 0.36, 1] as const;
 
 /** Partners — after the Tresmares Capital Portfolio page: title, filters, tile grid, side panel. */
-export function PartnersPage({ p, divisions, locale, emptyText }: { p: Content["partnersPage"]; divisions: Content["divisions"]; locale: Locale; emptyText: string }) {
+export function PartnersPage({ p, divisions, locale, emptyText, noMatchText }: { p: Content["partnersPage"]; divisions: Content["divisions"]; locale: Locale; emptyText: string; noMatchText: string }) {
   const [area, setArea] = useState("");
   const [type, setType] = useState("");
   const [active, setActive] = useState<{ partner: Partner; opener: HTMLButtonElement } | null>(null);
@@ -48,6 +48,9 @@ export function PartnersPage({ p, divisions, locale, emptyText }: { p: Content["
         </div>}
         {p.items.length === 0 && (
           <p className="py-12 text-base text-muted">{emptyText}</p>
+        )}
+        {p.items.length > 0 && shown.length === 0 && (
+          <p role="status" className="py-12 text-base text-muted">{noMatchText}</p>
         )}
       </section>
 

@@ -178,14 +178,14 @@ export function ConsultingOffers({ content }: { content: Content }) {
         })}
       </div>
 
-      <ConsultingTraining content={content} />
-
-      <ConsultingExamples content={content} />
-
       <div className="flex justify-end">
         <a href="#enquiry" className="inline-flex min-h-12 items-center bg-navy px-7 text-[0.825rem] font-medium text-white transition-colors hover:bg-navy/90">{L.discuss}</a>
       </div>
     </section>
+
+    <ConsultingTraining content={content} />
+
+    <ConsultingExamples content={content} />
 
     {reviewMode && (
       <section id="lead-consultant" aria-labelledby="lead-consultant-title" className="container-page scroll-mt-24 py-16 text-navy md:py-24">
@@ -194,7 +194,7 @@ export function ConsultingOffers({ content }: { content: Content }) {
             <Image src="/images/team-sandra-studio-hq.webp" alt="" width={192} height={240} className="aspect-[4/5] w-40 object-cover lg:w-full" />
           </div>
           <div className="lg:col-span-5">
-            <p className={cap}>{L.proposedBio} · {consulting.people.approval}</p>
+            <p className={cap}>{consulting.people.eyebrow}</p>
             <h3 id="lead-consultant-title" className="mt-6 text-[clamp(1.875rem,1rem+2.2vw,3.25rem)] leading-[1] font-normal tracking-[-0.04em]">{consulting.people.name}</h3>
             <p className="mt-3 text-sm font-medium">{consulting.people.role}</p>
           </div>

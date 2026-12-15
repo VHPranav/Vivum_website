@@ -88,7 +88,6 @@ export const partnersPage = {
         facts: [
           { k: "Programme", v: "Tourism and Hospitality Management", sub: "Undergraduate, three years, 180 ECTS" },
           { k: "Based in", v: "Podgorica, Montenegro" },
-          { k: "Tuition", v: "€1,500–1,650 a year", sub: "Depends on the payment plan. From the university’s website, pending approval" },
           { k: "Admission", v: "Decided by the university" },
         ],
         stepsLabel: "How an application runs",
@@ -112,7 +111,7 @@ export const partnersPage = {
       summary: "Kinster is VIVUM’s recruitment partner for employers seeking international talent.",
       vivumRole: "VIVUM introduces employers to Kinster and facilitates business communication.",
       partnerRole: "Kinster contracts directly with employers and delivers the recruitment services agreed with them.",
-      website: "https://kinster.ae/",
+      website: "https://kinstergroup.com/about-us/",
       logo: "/images/partners/kinster-logo.svg",
       profile: {
         eyebrow: "Recruitment partner",

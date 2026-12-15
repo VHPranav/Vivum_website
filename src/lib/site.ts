@@ -5,7 +5,7 @@ export const reviewMode = process.env.NEXT_PUBLIC_REVIEW_MODE !== "off";
 
 export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.vivumgroup.me"; // production domain (www is canonical)
 
-export type RouteId = "general" | "wellbeing" | "education" | "workforce" | "consulting" | "ayushLondon" | "ayushMontenegro";
+export type RouteId = "general" | "wellbeing" | "education" | "workforce" | "consulting" | "ayushLondon" | "ayushMontenegro" | "euProjects" | "marketing" | "dataProtection";
 
 export const contactRoutes: Record<RouteId, { team: string; conversion: string }> = {
   general: { team: "VIVUM Group", conversion: "General enquiry" },
@@ -15,6 +15,9 @@ export const contactRoutes: Record<RouteId, { team: string; conversion: string }
   consulting: { team: "Business Transformation & Executive Advisory", conversion: "Consultation request" },
   ayushLondon: { team: "AYUSH London", conversion: "Appointment request" },
   ayushMontenegro: { team: "AYUSH Podgorica", conversion: "Appointment request" },
+  euProjects: { team: "EU Projects & Funding", conversion: "EU project enquiry" },
+  marketing: { team: "Marketing, Communications & Digital Solutions", conversion: "Marketing enquiry" },
+  dataProtection: { team: "Personal Data Protection (GDPR)", conversion: "Data protection enquiry" },
 };
 
 /** Set only after VIVUM verifies the number, in international format. */

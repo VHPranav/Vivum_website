@@ -11,7 +11,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/about">): 
   const { lang } = await params;
   if (!isLocale(lang)) return {};
   const { about } = await getContent(lang);
-  return { title: about.meta.title, description: about.meta.description, alternates: { canonical: localePath(lang, "/about") } };
+  return { title: { absolute: about.meta.title }, description: about.meta.description, alternates: { canonical: localePath(lang, "/about") } };
 }
 
 // Company introduction → team → company figures → values → partner → video statements.

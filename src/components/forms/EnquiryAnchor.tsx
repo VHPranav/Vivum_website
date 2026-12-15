@@ -1,6 +1,10 @@
 "use client";
 
+import { useLenis } from "@/components/SmoothScroll";
+import { scrollToHash } from "@/lib/scroll-to-hash";
+
 export function EnquiryAnchor({ className, children }: { className: string; children: React.ReactNode }) {
+  const lenis = useLenis();
   return (
     <a
       href="#enquiry"
@@ -11,10 +15,10 @@ export function EnquiryAnchor({ className, children }: { className: string; chil
         if (!heading) return;
 
         event.preventDefault();
-        event.stopPropagation();
+        event.nativeEvent.stopImmediatePropagation();
         if (window.location.hash !== "#enquiry") window.history.pushState(null, "", "#enquiry");
         heading.focus({ preventScroll: true });
-        heading.scrollIntoView({ behavior: "instant" });
+        scrollToHash("enquiry", lenis);
       }}
     >
       {children}
