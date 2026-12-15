@@ -7,7 +7,7 @@ const source = await readFile(new URL('../src/lib/enquiry-delivery.ts', import.m
 const js = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 } }).outputText;
 const { deliverEnquiry } = await import(`data:text/javascript;base64,${Buffer.from(js).toString('base64')}`);
 const payload = { area: 'workforce', locale: 'en', email: 'visitor@example.test', summary: [{ label: 'Roles needed', value: 'Cooks' }] };
-const keys = ['SUPABASE_URL', 'SUPABASE_SERVICE_ROLE_KEY', 'RESEND_API_KEY', 'ENQUIRY_FROM_EMAIL', 'ENQUIRY_TO_WORKFORCE'];
+const keys = ['SUPABASE_URL', 'SUPABASE_SERVICE_ROLE_KEY', 'RESEND_API_KEY', 'ENQUIRY_FROM_EMAIL', 'ENQUIRY_TO_WORKFORCE', 'ENQUIRY_TO_ALL'];
 
 async function isolated(run) {
   const previous = Object.fromEntries(keys.map(k => [k, process.env[k]]));
@@ -55,4 +55,12 @@ test('successful notification uses the configured team and visitor reply address
   assert.deepEqual(email.to, ['team@example.test']); assert.equal(email.reply_to, payload.email);
   assert.equal(calls[1].init.headers['Idempotency-Key'], `enquiry/${result.reference}`);
   assert.equal(JSON.parse(calls[2].init.body).notification_status, 'sent');
+}));
+test('ENQUIRY_TO_ALL sends every form to the one shared inbox', () => isolated(async () => {
+  configureStorage(); configureEmail(); process.env.ENQUIRY_TO_ALL = 'info@example.test'; const calls = [];
+  globalThis.fetch = async (url, init) => { calls.push({ url, init }); return new Response(null, { status: 201 }); };
+  await deliverEnquiry({ ...payload, area: 'euprojects' }, false);
+  await deliverEnquiry(payload, false);
+  const sent = calls.filter((c) => c.url.includes('resend.com')).map((c) => JSON.parse(c.init.body).to);
+  assert.deepEqual(sent, [['info@example.test'], ['info@example.test']]);
 }));

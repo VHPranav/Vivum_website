@@ -32,7 +32,8 @@ export async function deliverEnquiry(enquiry: Enquiry, review: boolean): Promise
   // encourage the visitor to submit it again. Pending/failed notifications remain in the inbox.
   const token = process.env.RESEND_API_KEY;
   const from = process.env.ENQUIRY_FROM_EMAIL;
-  const to = process.env[`ENQUIRY_TO_${enquiry.area.toUpperCase()}`];
+  // ENQUIRY_TO_ALL sends every form to one shared inbox; without it each area uses its own ENQUIRY_TO_<AREA>.
+  const to = process.env.ENQUIRY_TO_ALL?.trim() || process.env[`ENQUIRY_TO_${enquiry.area.toUpperCase()}`];
   if (token && from && to) {
     let notificationStatus = "failed";
     try {

@@ -26,6 +26,7 @@ The homepage is ready to read approved events from Sanity once a project is conf
 1. Create the Supabase project in the agreed region. Apply `supabase/migrations/202611190001_enquiries.sql` and ensure this table is exposed to the server-side Data API. Browser roles have no table access.
 2. Configure `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` as private Vercel environment variables. Never expose the service-role key in client code.
 3. Set up Resend, verify the sender domain, and add `RESEND_API_KEY` and `ENQUIRY_FROM_EMAIL`.
+   - To send every form to one shared inbox, set `ENQUIRY_TO_ALL` (currently `info@vivumgroup.me`). It overrides the per-area `ENQUIRY_TO_<AREA>` settings; remove it to route by area again.
 4. Confirm each recipient mailbox with VIVUM and configure `ENQUIRY_TO_GENERAL`, `ENQUIRY_TO_WELLBEING`, `ENQUIRY_TO_CONSULTING`, `ENQUIRY_TO_WORKFORCE`, and `ENQUIRY_TO_EDUCATION`.
 5. Redeploy and test all five routes using approved test addresses. Check storage, consent timestamp, email content, visitor reply address and failure behaviour.
 6. Assign an enquiry-inbox owner. The Supabase table is the initial internal inbox, not a custom CRM UI. Failed or missing email notifications remain visible as failed/pending records. There is no automatic retry worker in this change; add scheduled retry and alerting before depending on email alone.
