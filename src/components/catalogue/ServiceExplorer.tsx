@@ -69,7 +69,7 @@ export function ServiceExplorer({ items, labels }: { items: ServiceItem[]; label
                 {labels.next} <Arrow className="h-3 w-4 transition-transform group-hover:translate-x-1" />
               </button>
             )}
-            <Link href="#enquiry" className="inline-flex min-h-12 items-center bg-navy px-6 text-[0.8125rem] font-medium text-white transition-colors hover:bg-navy-ink">{labels.enquire}</Link>
+            <Link href="#contact" className="inline-flex min-h-12 items-center bg-navy px-6 text-[0.8125rem] font-medium text-white transition-colors hover:bg-navy-ink">{labels.enquire}</Link>
           </div>
         </div>
       </article>
