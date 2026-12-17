@@ -43,7 +43,7 @@ export const home = {
   },
   services: {
     label: "Our four business areas",
-    statement: "Explore each area to meet the specialists and find the right next step.",
+    statement: "Choose the area that fits what you need. Each card says what we offer, who it is for and where to go next.",
   },
   why: {
     label: "Why work with us",

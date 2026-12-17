@@ -41,6 +41,16 @@ const changes: Change[] = [
   },
   // Education partner for the Indian market: Sandra's 3 Dec and 13 Dec emails both say "GT".
   { doc: "section-siteText-en", path: "education.partnerName", from: "ZT Group International", to: "GT Group International" },
+  // 16 Dec review, item 1.1: plain-language area cards with the actions Sandra named.
+  { doc: "section-divisions-en", path: 'items[_key=="k0"].description', from: "Ayurveda consultations and treatments in Podgorica and London, and VIVUM wellbeing programmes in Podgorica.", to: "VIVUM longevity and wellbeing programmes in Podgorica, and Ayurveda treatments at our partner clinics in Podgorica and London." },
+  { doc: "section-divisions-en", path: 'items[_key=="k1"].description', from: "Strategy, performance, process improvement and responsible AI, with digital solutions delivered alongside technology partners.", to: "Practical help with strategy, performance, processes and responsible AI, plus EU projects, marketing and data protection (GDPR)." },
+  { doc: "section-divisions-en", path: 'items[_key=="k2"].description', from: "Introductions to Kinster for employers seeking international recruitment.", to: "We introduce employers to Kinster, our recruitment partner, to find qualified international staff." },
+  { doc: "section-divisions-en", path: 'items[_key=="k3"].description', from: "Study programmes at authorised institutions, with support through the application journey.", to: "Study at authorised universities, with help choosing a programme and preparing your application." },
+  { doc: "section-divisions-en", path: 'items[_key=="k0"].cardCta', from: "Explore wellbeing", to: "Explore wellbeing programmes" },
+  { doc: "section-divisions-en", path: 'items[_key=="k1"].cardCta', from: "Explore consulting", to: "Explore consulting services" },
+  { doc: "section-divisions-en", path: 'items[_key=="k2"].cardCta', from: "Explore workforce", to: "Find international staff" },
+  { doc: "section-divisions-en", path: 'items[_key=="k3"].cardCta', from: "Explore education", to: "Enquire about studying" },
+  { doc: "section-home-en", path: "services.statement", from: "Explore each area to meet the specialists and find the right next step.", to: "Choose the area that fits what you need. Each card says what we offer, who it is for and where to go next." },
 ];
 
 const removals: Removal[] = [

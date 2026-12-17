@@ -6,55 +6,98 @@ import { Arrow } from "@/components/ui/Kit";
 import { Media, type Tone } from "@/components/ui/Media";
 import { Rise } from "@/components/motion/Rise";
 
-export const areaTone: Record<DivisionId, Tone> = { wellbeing: "green", consulting: "navy", workforce: "azure", education: "gold" };
+export const areaTone: Record<DivisionId, Tone> = {
+  wellbeing: "green",
+  consulting: "navy",
+  workforce: "azure",
+  education: "gold",
+};
 
 /**
- * The four areas, directly under the opening section (Sandra: discoverable without scrolling
- * through a long introduction). Rounded image tiles as on Sphere; rise in left to right.
+ * The four business areas side by side, directly under the opening (Sandra, 16 Dec: first-time
+ * visitors must see what VIVUM offers and where to go). Edge-to-edge panels with no gaps, image on top and text below:
+ * each says what the area offers, whom it is for and gives one clear action. On hover the image
+ * zooms, the text panel turns navy and the other panels dim. No decorative numbering: the heading carries the count.
  */
-export function AreaCards({ locale, divisions, label }: { locale: Locale; divisions: Content["divisions"]; label: string }) {
+export function AreaCards({
+  locale,
+  divisions,
+  label,
+  lede,
+  audience,
+}: {
+  locale: Locale;
+  divisions: Content["divisions"];
+  label: string;
+  lede: string;
+  audience: string;
+}) {
   return (
-    <section id="areas" aria-labelledby="areas-title" className="scroll-mt-20 pt-6 pb-20 md:pb-28">
-      <div className="container-page">
-        <div className="mb-6 flex items-center justify-between border-t border-line pt-5">
-          <h2 id="areas-title" className="label flex items-center gap-2">
-            <span className="h-1.5 w-1.5 rounded-full bg-green" aria-hidden />
+    <section
+      id="services"
+      aria-labelledby="services-title"
+      className="scroll-mt-20 pt-20 md:pt-28"
+    >
+      <div className="container-page mb-10 md:mb-14">
+        <div className="max-w-3xl">
+          <h2 id="services-title" className="heading-section text-navy">
             {label}
           </h2>
-          <span className="label tabular-nums">01 — 04</span>
+          <p className="mt-4 text-base leading-relaxed text-muted md:text-lg">
+            {lede}
+          </p>
         </div>
-        <Rise as="ul" className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
-          {divisions.map((d) => (
-            <li key={d.id} data-rise>
-              <Link href={localePath(locale, d.href)} className="group relative block overflow-hidden rounded-[1.75rem] bg-navy-ink text-white">
-                {/* Tile crop: 5:4 on phones, 3:4 from tablet; a quarter of the page width on desktop. */}
+      </div>
+      <Rise
+        as="ul"
+        className="group/list grid w-full border-t border-line sm:grid-cols-2 xl:grid-cols-4"
+      >
+        {divisions.map((d) => (
+          <li
+            key={d.id}
+            data-rise
+            className="flex border-line transition-opacity duration-500 sm:even:border-l xl:border-l xl:first:border-l-0 xl:group-hover/list:opacity-70 xl:hover:!opacity-100 xl:group-focus-within/list:opacity-70 xl:focus-within:!opacity-100"
+          >
+            <Link
+              href={localePath(locale, d.href)}
+              className="group flex w-full flex-col bg-paper text-navy transition-colors duration-500 hover:bg-navy focus-visible:bg-navy focus-visible:outline-none"
+            >
+              {/* Compact image on top so the whole card fits in one screen. */}
+              <div className="relative h-[14rem] overflow-hidden sm:h-[16rem] xl:h-[min(36vh,19rem)]">
                 <Media
                   need={d.imageNeed}
                   photo={d.photo}
                   tone={areaTone[d.id]}
-                  sizes="(min-width: 1920px) 470px, (min-width: 1024px) 24vw, (min-width: 640px) 48vw, 94vw"
-                  labelClass="top-16 left-5 hidden sm:block"
-                  className="aspect-[5/4] transition-transform duration-[1.4s] ease-[var(--ease-calm)] group-hover:scale-[1.04] sm:aspect-[3/4]"
+                  sizes="(min-width: 1280px) 25vw, (min-width: 640px) 50vw, 100vw"
+                  labelClass="top-5 left-5 hidden sm:block"
+                  className="h-full w-full transition-transform duration-[1.6s] ease-[var(--ease-calm)] group-hover:scale-[1.07] group-focus-visible:scale-[1.07]"
                 />
-                <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-navy-ink/85 via-navy-ink/25 to-transparent" />
-                <div className="absolute inset-x-0 top-0 flex items-center justify-between p-5">
-                  <span className="font-serif text-sm text-white/80">{d.n}</span>
-                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white/15 backdrop-blur transition-colors duration-500 group-hover:bg-white group-hover:text-navy">
-                    <Arrow className="h-2 w-4" />
+              </div>
+              {/* Text below the image; the panel turns navy on hover. */}
+              <div className="flex flex-1 flex-col border-b border-line p-6 md:p-7">
+                <h3 className="font-serif text-[1.5rem] leading-[1.15] font-normal transition-colors duration-500 group-hover:text-white group-focus-visible:text-white md:text-[1.5rem]">
+                  {d.name}
+                </h3>
+                <p className="mt-3 max-w-[40ch] text-[0.9375rem] leading-relaxed text-ink/80 transition-colors duration-500 group-hover:text-white/85 group-focus-visible:text-white/85">
+                  {d.description}
+                </p>
+                <p className="mt-3 text-sm leading-relaxed text-muted transition-colors duration-500 group-hover:text-white/70 group-focus-visible:text-white/70">
+                  <span className="font-medium text-navy transition-colors duration-500 group-hover:text-white group-focus-visible:text-white">
+                    {audience}:
+                  </span>{" "}
+                  {d.audience}
+                </p>
+                <span className="mt-auto pt-5">
+                  <span className="inline-flex min-h-12 items-center gap-3 bg-navy px-5 text-[0.9375rem] font-medium text-white transition-colors duration-500 group-hover:bg-white group-hover:text-navy group-focus-visible:bg-white group-focus-visible:text-navy">
+                    {d.cardCta}
+                    <Arrow className="h-2 w-4 transition-transform duration-500 group-hover:translate-x-1.5" />
                   </span>
-                </div>
-                <div className="absolute inset-x-0 bottom-0 p-5 md:p-6">
-                  <h3 className="font-serif text-[1.5rem] leading-[1.1] font-normal md:text-[1.75rem]">{d.name}</h3>
-                  <p className="mt-2 max-w-[34ch] text-[0.8125rem] leading-relaxed text-white/80 md:text-sm">{d.description}</p>
-                  <span className="mt-4 inline-flex text-[0.8125rem] font-medium">
-                    <span className="link-u">{d.cardCta}</span>
-                  </span>
-                </div>
-              </Link>
-            </li>
-          ))}
-        </Rise>
-      </div>
+                </span>
+              </div>
+            </Link>
+          </li>
+        ))}
+      </Rise>
     </section>
   );
 }
