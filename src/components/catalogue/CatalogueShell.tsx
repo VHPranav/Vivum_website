@@ -53,7 +53,7 @@ export function CataloguePageView({
   const siblings = category ? pagesOf(c, category.id).filter((p) => p.slug !== page.slug) : [];
   return (
     <div className="bg-white">
-      <header className="bg-[#f1f1f1] pt-[calc(4.5rem+8vw)] pb-12 md:pb-16">
+      <header className="bg-cream pt-[calc(4.5rem+8vw)] pb-12 md:pb-16">
         <div className="container-page">
           {kicker && <p className="label">{kicker}</p>}
           <h1 className="display-l mt-4 max-w-4xl text-navy">{page.title}</h1>

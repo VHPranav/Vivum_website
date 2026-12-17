@@ -16,7 +16,7 @@
   --color-gold-soft: #e7d49a;
 
   --color-paper: #fbfaf6;
-  --color-cream: #f4f1e8;
+  --color-cream: #f1f0ec; /* the one off-white: footer, FAQ, overview, Ayurveda */
   --color-mist: #edf4f1;
   --color-sky: #e4eef6;
   --color-line: #dde3ea;
@@ -260,7 +260,7 @@ html.js [data-rise] {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  background: #f1f1f1;
+  background: var(--color-cream);
 }
 
 .service-overview::before {
@@ -278,7 +278,7 @@ html.js [data-rise] {
   mask-image: linear-gradient(110deg, transparent 15%, #000 65%);
 }
 
-/* White variant with grey (#f1f1f1) contour lines (consulting services). */
+/* White variant with off-white contour lines (consulting services). */
 .service-overview--orange {
   background: #fff;
 }
@@ -287,7 +287,7 @@ html.js [data-rise] {
   background: repeating-radial-gradient(
     ellipse at 100% -25%,
     transparent 0 7px,
-    #f1f1f1 8px 10px,
+    var(--color-cream) 8px 10px,
     transparent 10px 14px
   );
 }

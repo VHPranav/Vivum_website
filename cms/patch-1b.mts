@@ -17,6 +17,8 @@ const client = createClient({ projectId, dataset, token, apiVersion: "2025-02-19
 type Change = { doc: string; path: string; from: string; to: string };
 /** Remove an array member, but only if its label still matches (so an edited entry is left alone). */
 type Removal = { doc: string; path: string; labelPath: string; label: string };
+/** Append an array member, but only if no member with the same id exists yet. */
+type Insert = { doc: string; array: string; id: string; item: Record<string, unknown> };
 const changes: Change[] = [
   { doc: "section-partnersPage-en", path: 'items[_key=="k1"].website', from: "https://kinster.ae/", to: "https://kinstergroup.com/about-us/" },
   {
@@ -41,6 +43,10 @@ const changes: Change[] = [
   },
   // Education partner for the Indian market: Sandra's 3 Dec and 13 Dec emails both say "GT".
   { doc: "section-siteText-en", path: "education.partnerName", from: "ZT Group International", to: "GT Group International" },
+  // 16 Dec review 4.17: VIVUM programmes lead, AYUSH shown as partner clinics.
+  { doc: "section-siteText-en", path: "wellbeingPage.pathwaysTitle", from: "Choose your wellbeing pathway", to: "VIVUM Longevity & Wellbeing Programmes" },
+  { doc: "section-siteText-en", path: "wellbeingPage.clinicsTitle", from: "AYUSH clinics", to: "AYUSH Partner Clinics" },
+  { doc: "section-siteText-en", path: "wellbeingPage.clinicsMapLabel", from: "AYUSH locations", to: "AYUSH clinic locations" },
   // 16 Dec review, item 1.1: plain-language area cards with the actions Sandra named.
   { doc: "section-divisions-en", path: 'items[_key=="k0"].description', from: "Ayurveda consultations and treatments in Podgorica and London, and VIVUM wellbeing programmes in Podgorica.", to: "VIVUM longevity and wellbeing programmes in Podgorica, and Ayurveda treatments at our partner clinics in Podgorica and London." },
   { doc: "section-divisions-en", path: 'items[_key=="k1"].description', from: "Strategy, performance, process improvement and responsible AI, with digital solutions delivered alongside technology partners.", to: "Practical help with strategy, performance, processes and responsible AI, plus EU projects, marketing and data protection (GDPR)." },
@@ -56,6 +62,27 @@ const changes: Change[] = [
 const removals: Removal[] = [
   // University Mediteran partner profile: tuition is held back until the university confirms it.
   { doc: "section-partnersPage-en", path: 'items[_key=="k0"].profile.facts[_key=="k2"]', labelPath: 'items[_key=="k0"].profile.facts[_key=="k2"].k', label: "Tuition" },
+];
+
+const inserts: Insert[] = [
+  // 16 Dec review 4.17 / 2.8: AYUSH listed as a partner company.
+  {
+    doc: "section-partnersPage-en",
+    array: "items",
+    id: "ayush",
+    item: {
+      _key: "k3",
+      id: "ayush",
+      name: "AYUSH",
+      area: "wellbeing",
+      type: "Wellbeing",
+      location: "London, UK and Podgorica, Montenegro",
+      role: "Ayurveda partner clinics",
+      summary: "AYUSH is VIVUM’s partner company for Ayurveda consultations and treatments, with clinics in London and Podgorica.",
+      vivumRole: "VIVUM introduces guests and arranges VIVUM wellbeing programmes in Podgorica.",
+      partnerRole: "AYUSH provides Ayurveda consultations and treatments at its clinics.",
+    },
+  },
 ];
 
 const read = async (doc: string, path: string) => {
@@ -78,6 +105,13 @@ for (const r of removals) {
   if (current !== r.label) { console.log(`! SKIPPED (entry changed)   ${r.doc} ${r.path}`); continue; }
   console.log(`${apply ? "-" : "~"} ${apply ? "removing" : "would remove"}   ${r.doc} ${r.path}`);
   tx = tx.patch(r.doc, (p) => p.unset([r.path]));
+  n++;
+}
+for (const ins of inserts) {
+  const ids = await client.fetch<string[] | null>(`*[_id==$doc][0].${ins.array}[].id`, { doc: ins.doc });
+  if (ids?.includes(ins.id)) { console.log(`= already listed   ${ins.doc} ${ins.array} ${ins.id}`); continue; }
+  console.log(`${apply ? "+" : "~"} ${apply ? "adding" : "would add"}   ${ins.doc} ${ins.array} ${ins.id}`);
+  tx = tx.patch(ins.doc, (p) => p.setIfMissing({ [ins.array]: [] }).append(ins.array, [ins.item]));
   n++;
 }
 if (apply && n) { await tx.commit(); console.log(`Done: ${n} field(s) updated. Live pages refresh within about a minute.`); }

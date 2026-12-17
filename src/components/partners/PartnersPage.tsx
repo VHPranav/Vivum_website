@@ -22,24 +22,18 @@ export function PartnersPage({ p, divisions, locale, emptyText, noMatchText }: {
 
   return (
     <>
-      <section aria-labelledby="partners-title" className="bg-[#f1f1f1] px-5 pt-[calc(4.5rem+10vw)] md:px-6 md:pt-[calc(4.5rem+7vw)]">
-        <div className="grid gap-10 md:grid-cols-2">
-          <div className="order-2 flex flex-col justify-end md:order-1">
-            <SplitLines as="p" on="load" delay={0.3} className="max-w-[17rem] text-[1.125rem] leading-[1.25] font-medium text-ink">
-              {p.lede}
-            </SplitLines>
-          </div>
-          <h1 id="partners-title" className="order-1 text-[clamp(3rem,1rem+6vw,7.5rem)] leading-[0.92] font-medium tracking-[-0.035em] text-ink md:order-2">
-            <SplitLines as="span" on="load" delay={0.1} className="block">
-              {p.title[0]}
-            </SplitLines>
-            <SplitLines as="span" on="load" delay={0.2} className="block">
-              {p.title[1]}
-            </SplitLines>
-          </h1>
-        </div>
+      <section aria-labelledby="partners-title" className="bg-cream px-5 pt-[calc(4.5rem+5vw)] md:px-6 md:pt-[calc(4.5rem+3.5vw)]">
+        {/* Heading, then intro, then filters: one clear reading order (16 Dec review). */}
+        <h1 id="partners-title" className="text-[clamp(2.5rem,1rem+4vw,5rem)] leading-[0.95] font-medium tracking-[-0.035em] text-ink">
+          <SplitLines as="span" on="load" delay={0.1} className="block">
+            {p.title.join(" ")}
+          </SplitLines>
+        </h1>
+        <SplitLines as="p" on="load" delay={0.25} className="mt-5 max-w-[34rem] text-[1.125rem] leading-[1.35] font-medium text-ink/80">
+          {p.lede}
+        </SplitLines>
 
-        {p.items.length > 0 && <div className="mt-[4vw] pb-6">
+        {p.items.length > 0 && <div className="mt-10 pb-6">
           <p className="text-[0.675rem] text-ink/50">{p.filterLabel}</p>
           <div className="mt-2 grid grid-cols-2 gap-x-6 gap-y-3 md:w-1/2">
             <Select label={p.filters.area} value={area} onChange={setArea} all={p.all} options={divisions.map((d) => ({ v: d.id, l: d.name }))} />
@@ -54,7 +48,7 @@ export function PartnersPage({ p, divisions, locale, emptyText, noMatchText }: {
         )}
       </section>
 
-      <section aria-label={p.title.join(" ")} className="bg-[#f1f1f1] px-3 pb-3 md:pt-6">
+      <section aria-label={p.title.join(" ")} className="bg-cream px-3 pb-16 md:pt-2">
         <ul className="grid grid-cols-1 gap-[5.7px] sm:grid-cols-2 lg:grid-cols-3">
           <AnimatePresence mode="popLayout">
             {shown.map((item) => (
@@ -63,20 +57,24 @@ export function PartnersPage({ p, divisions, locale, emptyText, noMatchText }: {
                   type="button"
                   aria-haspopup="dialog"
                   onClick={(event) => setActive({ partner: item, opener: event.currentTarget })}
-                  className="group relative flex h-60 w-full cursor-pointer flex-col items-start justify-start rounded-[6px] bg-[#f7f7f7] p-9 text-left text-[#2b2b2b] transition-colors duration-[400ms] ease-[var(--ease-calm)] hover:bg-white motion-reduce:transition-none md:h-72"
+                  className="group relative flex h-52 w-full cursor-pointer flex-col items-start justify-between rounded-[6px] bg-[#f7f7f7] p-7 text-left text-[#2b2b2b] transition-colors duration-[400ms] ease-[var(--ease-calm)] hover:bg-white motion-reduce:transition-none md:h-56 md:p-8"
                 >
-                  <span className="block max-w-[14ch] text-2xl leading-[1.2] font-medium tracking-[-0.02em]">{item.name}</span>
-                  {item.logo && (
-                    <span aria-hidden="true" className="absolute bottom-9 left-9 block h-10 w-24 md:h-12 md:w-28">
-                      <Image src={item.logo} alt="" fill sizes="112px" className="object-contain object-left" />
-                    </span>
-                  )}
-                  <span aria-hidden="true" className="absolute right-[18px] bottom-[18px] grid size-9 place-items-center border border-[#d5d5d5] transition-colors duration-[400ms] ease-[var(--ease-calm)] group-hover:border-[#2b2b2b] group-hover:bg-[#2b2b2b] group-hover:text-white">
-                    <svg viewBox="0 0 14 14" className="size-[13px]" fill="none" stroke="currentColor" strokeWidth="1.2">
+                  <span>
+                    <span className="block text-[0.675rem] tracking-[0.02em] text-ink/50 uppercase">{areaName(item.area)}</span>
+                    <span className="mt-3 block text-2xl leading-[1.15] font-medium tracking-[-0.02em]">{item.name}</span>
+                    <span className="mt-1.5 block text-[0.9375rem] text-ink/70">{item.role}</span>
+                  </span>
+                  <span className="inline-flex items-center gap-2 text-[0.875rem] font-medium text-ink">
+                    <span className="link-u">{p.moreInfo}</span>
+                    <svg aria-hidden="true" viewBox="0 0 14 14" className="size-[13px] transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" strokeWidth="1.2">
                       <path d="M1 7h12m-4.5-4.5L13 7l-4.5 4.5" />
                     </svg>
                   </span>
-                  <span className="sr-only">{item.role}</span>
+                  {item.logo && (
+                    <span aria-hidden="true" className="absolute right-8 bottom-7 block h-8 w-20 md:h-10 md:w-24">
+                      <Image src={item.logo} alt="" fill sizes="96px" className="object-contain object-right" />
+                    </span>
+                  )}
                 </button>
               </motion.li>
             ))}

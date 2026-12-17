@@ -61,6 +61,7 @@ export const partnersPage = {
   all: "All",
   rows: { area: "Area", type: "Partner type", location: "Location", role: "Role" },
   contact: "Ask about this partnership",
+  moreInfo: "More information",
   panel: {
     vivumRole: "VIVUM’s role",
     partnerRole: "{partner}’s role",
@@ -136,5 +137,16 @@ export const partnersPage = {
       },
     },
     outRiftMediaPartner,
+    {
+      id: "ayush",
+      name: "AYUSH",
+      area: "wellbeing",
+      type: "Wellbeing",
+      location: "London, UK and Podgorica, Montenegro",
+      role: "Ayurveda partner clinics",
+      summary: "AYUSH is VIVUM’s partner company for Ayurveda consultations and treatments, with clinics in London and Podgorica.",
+      vivumRole: "VIVUM introduces guests and arranges VIVUM wellbeing programmes in Podgorica.",
+      partnerRole: "AYUSH provides Ayurveda consultations and treatments at its clinics.",
+    },
   ] satisfies Partner[],
 };

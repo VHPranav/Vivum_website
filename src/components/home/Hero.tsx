@@ -38,7 +38,8 @@ export function Hero({
 }: {
   locale: Locale;
   hero: HeroCopy;
-  about: StatementCopy;
+  /** Statement that fills in on the white below; leave out to show the opening only. */
+  about?: StatementCopy;
   ui: Content["ui"];
   /** Landscape behind the clouds (self-hosted). */
   image?: string;
@@ -128,6 +129,7 @@ export function Hero({
       </section>
 
       {/* About — centred statement over the white the clouds leave behind */}
+      {about && (
       <section id={statementId} aria-labelledby={`${statementId}-label`} className={`relative z-10 flex items-center justify-center ${compactIntro ? "py-20 md:py-28" : "min-h-[130svh] pt-[30svh] pb-[20svh]"}`}>
         <div className="container-page text-center">
           <h2 id={`${statementId}-label`} className="label">
@@ -141,6 +143,7 @@ export function Hero({
           </Link>
         </div>
       </section>
+      )}
     </div>
   );
 }

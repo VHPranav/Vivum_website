@@ -43,7 +43,28 @@ export async function AreaRoute({ lang, id, enquiryCategory, solution }: { lang:
     <AreaDetail page={page} others={others} locale={lang} audienceLabel={c.text.areaEnquiry.audience} otherLabel={c.text.wellbeingPage.otherAreas} afterHero={id === "consulting" ? <><ConsultingOffers content={c} /><CatalogueIndex c={c} locale={lang} /></> : id === "wellbeing" && (
       <section id="pathways" aria-labelledby="pathways-title" className="container-page scroll-mt-24 py-16 md:py-24">
         <h2 id="pathways-title" className="display-m text-navy">{c.text.wellbeingPage.pathwaysTitle}</h2>
-        <h3 className="mt-10 text-xl font-medium text-navy">{c.text.wellbeingPage.clinicsTitle}</h3>
+        {/* 16 Dec review: VIVUM programmes first, with a short intro and a primary button. */}
+        <p className="mt-4 max-w-[40rem] text-base leading-relaxed text-navy/75">{c.text.wellbeingPage.programmesLede}</p>
+        {wellbeingPathways.filter((entry) => entry.slug === "programmes").map((entry) => (
+          <div key={entry.slug} className="mx-auto mt-8 grid max-w-4xl overflow-hidden rounded-xl border border-line bg-white text-navy shadow-sm sm:grid-cols-[18rem_1fr]">
+            <span className="relative block aspect-[16/9] sm:aspect-auto sm:min-h-[15rem]">
+              <Image src={entry.image} alt="" fill sizes="(max-width: 639px) 100vw, 288px" className="object-cover" />
+            </span>
+            <div className="flex flex-col justify-center gap-6 p-6 md:p-8">
+              <div>
+                <h3 className="text-2xl leading-tight">{entry.name}</h3>
+                <p className="mt-2 text-base leading-relaxed text-navy/75">{entry.description}</p>
+              </div>
+              <Link href={localePath(lang, `/wellbeing/${entry.slug}`)} className="inline-flex min-h-12 items-center gap-3 self-start bg-navy px-6 text-sm font-medium text-white transition-colors hover:bg-navy-deep">
+                {c.text.wellbeingPage.exploreProgrammes}
+                <Arrow className="h-3 w-4" />
+              </Link>
+            </div>
+          </div>
+        ))}
+        {/* AYUSH, a partner company: its clinics follow, with the map below the programmes. */}
+        <h3 className="mt-16 text-xl font-medium text-navy">{c.text.wellbeingPage.clinicsTitle}</h3>
+        <p className="mt-2 max-w-[40rem] text-base leading-relaxed text-navy/75">{c.text.wellbeingPage.clinicsLede}</p>
         <div className="relative mx-auto mt-6 max-w-6xl pt-32 pb-40 min-[900px]:py-0">
           <div className="relative aspect-[2400/1120]">
           <Image src="/images/europe-dots.svg" alt="" fill unoptimized className="pointer-events-none object-contain brightness-[.62] saturate-125" />
@@ -54,40 +75,30 @@ export async function AreaRoute({ lang, id, enquiryCategory, solution }: { lang:
                 <li key={entry.slug} className="absolute" style={entry.mapPosition}>
                   <Link
                     href={localePath(lang, `/wellbeing/${entry.slug}`)}
-                    className="group absolute -inset-[22px] h-11 w-11 rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-navy"
+                    aria-label={entry.name}
+                    className="absolute -inset-[22px] h-11 w-11 rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-navy"
                   >
                     <span aria-hidden="true" className="absolute top-1/2 left-1/2 h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white bg-green-deep shadow-sm" />
-                    <span className={`absolute left-1/2 block w-[min(14rem,70vw)] -translate-x-1/2 overflow-hidden rounded-xl border border-line bg-white text-navy shadow-md transition-colors group-hover:border-navy group-focus-visible:outline-2 group-focus-visible:outline-offset-2 group-focus-visible:outline-navy min-[900px]:top-1/2 min-[900px]:bottom-auto min-[900px]:w-64 min-[900px]:translate-x-0 min-[900px]:-translate-y-1/2 ${isLondon ? "bottom-9 min-[900px]:right-12 min-[900px]:left-auto" : "top-9 min-[900px]:left-12"}`}>
-                      <span className="relative block aspect-[3/1]">
-                        <Image src={entry.image} alt="" fill sizes="256px" className="object-cover object-[65%_58%]" />
-                      </span>
-                      <span className="block p-3">
-                        <span className="flex items-center justify-between gap-2 text-base font-medium">{entry.name}<Arrow className="h-4 w-4 shrink-0" /></span>
-                        <span className="mt-1 block text-sm leading-snug">{entry.description}</span>
-                      </span>
-                    </span>
                   </Link>
+                  <div className={`absolute left-1/2 block w-[min(19rem,86vw)] -translate-x-1/2 overflow-hidden rounded-xl border border-line bg-white text-navy shadow-md min-[900px]:top-1/2 min-[900px]:bottom-auto min-[900px]:w-80 min-[900px]:translate-x-0 min-[900px]:-translate-y-1/2 ${isLondon ? "bottom-9 min-[900px]:right-9 min-[900px]:left-auto" : "top-9 min-[900px]:left-9"}`}>
+                    <span className="relative block aspect-[3/1]">
+                      <Image src={entry.image} alt="" fill sizes="288px" className="object-cover object-[65%_58%]" />
+                    </span>
+                    <div className="p-4">
+                      <p className="text-base font-medium">{entry.name}</p>
+                      <p className="mt-1 text-sm leading-snug text-navy/75">{entry.description}</p>
+                      <Link href={localePath(lang, `/wellbeing/${entry.slug}`)} className="mt-4 flex min-h-10 items-center justify-center gap-2 bg-navy px-3 text-[0.8125rem] font-medium text-white transition-colors hover:bg-navy-deep">
+                        {c.text.wellbeingPage.viewClinic}
+                        <Arrow className="h-3 w-4" />
+                      </Link>
+                    </div>
+                  </div>
                 </li>
               );
             })}
           </ul>
           </div>
         </div>
-        <h3 className="mt-10 text-xl font-medium text-navy">{c.text.wellbeingPage.programmesTitle}</h3>
-        {wellbeingPathways.filter((entry) => entry.slug === "programmes").map((entry) => (
-          <Link key={entry.slug} href={localePath(lang, `/wellbeing/${entry.slug}`)} className="mx-auto mt-6 grid max-w-2xl overflow-hidden rounded-xl border border-line bg-white text-navy shadow-sm hover:border-navy sm:grid-cols-[12rem_1fr]">
-            <span className="relative block aspect-[3/1] sm:aspect-auto">
-              <Image src={entry.image} alt="" fill sizes="(max-width: 639px) 100vw, 192px" className="object-cover" />
-            </span>
-            <span className="flex items-center justify-between gap-4 p-5">
-              <span>
-                <span className="block text-lg font-medium">{entry.name}</span>
-                <span className="mt-1 block text-sm">{entry.description}</span>
-              </span>
-              <Arrow className="h-5 w-5 shrink-0" />
-            </span>
-          </Link>
-        ))}
       </section>
     )}>
       {id === "wellbeing" && <AyurvedaIntroduction content={c} />}
