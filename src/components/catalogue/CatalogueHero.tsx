@@ -2,6 +2,7 @@ import Link from "next/link";
 import { localePath, type Locale } from "@/i18n/config";
 import type { Content } from "@/content";
 import { SplitLines } from "@/components/motion/Text";
+import { EnquiryAnchor } from "@/components/forms/EnquiryAnchor";
 
 /** The six catalogue destinations as one ruled strip; the current one is inverted. */
 export function CatalogueTabs({ c, locale, current }: { c: Content; locale: Locale; current: string }) {
@@ -34,17 +35,24 @@ export function CatalogueTabs({ c, locale, current }: { c: Content; locale: Loca
 }
 
 /** Editorial page opening: kicker, very large title, lead at the side, then the catalogue strip. */
-export function CatalogueHero({ c, locale, kicker, title, lead, current }: { c: Content; locale: Locale; kicker?: string; title: string; lead?: string; current: string }) {
+export function CatalogueHero({ c, locale, kicker, title, lead, current, enquiryLabel }: { c: Content; locale: Locale; kicker?: string; title: string; lead?: string; current: string; enquiryLabel?: string }) {
   return (
-    <header className="px-5 pt-[calc(4.5rem+7vw)] pb-10 text-navy md:px-[2.4vw] md:pb-14">
-      <div className="grid gap-6 lg:grid-cols-12 lg:gap-x-10">
+    <header className={`px-5 text-navy md:px-[2.4vw] ${enquiryLabel ? "pt-[6rem] pb-8 md:pt-[clamp(7rem,10vw,10rem)] md:pb-12" : "pt-[calc(4.5rem+7vw)] pb-10 md:pb-14"}`}>
+      <div className={`grid lg:grid-cols-12 lg:gap-x-10 ${enquiryLabel ? "gap-4 md:gap-6" : "gap-6"}`}>
         <div className="lg:col-span-8">
           {kicker && <p className="label flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full bg-green" aria-hidden />{kicker}</p>}
-          <SplitLines as="h1" className="mt-6 text-[clamp(2.5rem,1rem+5.4vw,6rem)] leading-[0.95] font-normal tracking-[-0.045em]">{title}</SplitLines>
+          <SplitLines as="h1" className={`text-[clamp(2.5rem,1rem+5.4vw,6rem)] leading-[0.95] font-normal tracking-[-0.045em] ${enquiryLabel ? "mt-4 md:mt-6" : "mt-6"}`}>{title}</SplitLines>
         </div>
-        {lead && <p className="max-w-[28rem] self-end text-[1.0625rem] leading-relaxed text-navy/80 lg:col-span-4">{lead}</p>}
+        {(lead || enquiryLabel) && <div className="max-w-[28rem] self-end lg:col-span-4">
+          {lead && <p className="text-[1.0625rem] leading-relaxed text-navy/80">{lead}</p>}
+          {enquiryLabel && (
+            <EnquiryAnchor target="contact" className="mt-5 inline-flex min-h-12 items-center bg-navy px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-green-deep focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-navy">
+              {enquiryLabel}
+            </EnquiryAnchor>
+          )}
+        </div>}
       </div>
-      <div className="mt-12 md:mt-16"><CatalogueTabs c={c} locale={locale} current={current} /></div>
+      {!enquiryLabel && <div className="mt-12 md:mt-16"><CatalogueTabs c={c} locale={locale} current={current} /></div>}
     </header>
   );
 }

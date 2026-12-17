@@ -40,7 +40,7 @@ export async function AreaRoute({ lang, id, enquiryCategory, solution }: { lang:
   const partner = reviewMode && id !== "consulting" ? c.partnersPage.items.find((item) => item.area === id) : undefined;
   return (
     <div className="service-page bg-white">
-    <AreaDetail page={page} others={others} locale={lang} otherLabel={c.text.wellbeingPage.otherAreas} afterHero={id === "consulting" ? <><ConsultingOffers content={c} /><CatalogueIndex c={c} locale={lang} /></> : id === "wellbeing" && (
+    <AreaDetail page={page} others={others} locale={lang} audienceLabel={c.text.areaEnquiry.audience} otherLabel={c.text.wellbeingPage.otherAreas} afterHero={id === "consulting" ? <><ConsultingOffers content={c} /><CatalogueIndex c={c} locale={lang} /></> : id === "wellbeing" && (
       <section id="pathways" aria-labelledby="pathways-title" className="container-page scroll-mt-24 py-16 md:py-24">
         <h2 id="pathways-title" className="display-m text-navy">{c.text.wellbeingPage.pathwaysTitle}</h2>
         <h3 className="mt-10 text-xl font-medium text-navy">{c.text.wellbeingPage.clinicsTitle}</h3>

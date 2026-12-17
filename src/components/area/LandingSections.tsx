@@ -9,7 +9,6 @@ export function LandingSections({ content, workforce, text: t }: { content: Land
           <div className="lg:col-span-4">
             <p className="label">{t.howLabel}</p>
             <h2 id="process-title" className="heading-section mt-4 text-navy">{workforce ? t.workforceProcessTitle : t.processTitle}</h2>
-            <p className="mt-5 leading-relaxed text-navy/70">{content.audience}</p>
           </div>
           <ol className="border-t border-navy/15 lg:col-span-7 lg:col-start-6">
             {content.process.map((step, i) => (

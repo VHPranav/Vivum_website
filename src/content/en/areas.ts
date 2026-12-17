@@ -13,6 +13,7 @@ export type AreaPage = {
   /** Title split over two lines, as in the reference. */
   title: [string, string];
   lede: string;
+  intro: { offer: string; audience: string; enquiryLabel: string };
   facts: AreaFact[];
   gallery: { heading: string; text: string; images: string[] };
   table?: { heading: [string, string]; intro: string; columns: string[]; groups: AreaTableGroup[]; note?: string };
@@ -24,6 +25,11 @@ export const areaPages = {
   wellbeing: {
     title: ["Longevity &", "Wellbeing"],
     lede: wellbeingOverview,
+    intro: {
+      offer: "Explore VIVUM wellbeing programmes and Ayurveda consultations and treatments at AYUSH clinics in Podgorica and London.",
+      audience: "If you’re exploring a wellbeing programme in Podgorica or are interested in an Ayurveda consultation or treatment in Podgorica or London, we can help you choose a starting point.",
+      enquiryLabel: "Enquire about wellbeing",
+    },
     facts: [
       { k: "Pathways", v: "Podgorica · London · VIVUM programmes" },
       { k: "Focus", v: "Ayurveda · Wellbeing · Longevity" },
@@ -59,6 +65,11 @@ export const areaPages = {
   consulting: {
     title: ["Business Transformation", "& Executive Advisory"],
     lede: consulting.hero.value,
+    intro: {
+      offer: "We help businesses improve strategy, performance and day-to-day operations, and identify where AI can help.",
+      audience: "We work with business owners, executives and management teams who want to set a clearer direction, improve how their company runs or assess where digital tools and AI can help.",
+      enquiryLabel: "Discuss your business needs",
+    },
     facts: [
       { k: "Led by", v: "Dr Sandra Kordić" },
       { k: "Service areas", v: "5" },
@@ -78,6 +89,11 @@ export const areaPages = {
   workforce: {
     title: ["International", "Workforce Solutions"],
     lede: workforceIntroduction,
+    intro: {
+      offer: "We introduce employers to Kinster, our recruitment partner, and help coordinate communication during the hiring process.",
+      audience: "This service is for employers looking to hire internationally. You can start by sharing the roles you need to fill, how many people you need and when you expect them to start.",
+      enquiryLabel: "Submit a staffing enquiry",
+    },
     facts: [
       { k: "For", v: "Employers" },
       { k: "Introduction", v: "VIVUM" },
@@ -95,6 +111,11 @@ export const areaPages = {
   education: {
     title: ["International", "Education"],
     lede: "We present programmes from institutions we are authorised to represent and help prospective international students understand requirements and organise their application documents.",
+    intro: {
+      offer: "We help students explore study programmes from our authorised partners, understand entry requirements and prepare their application documents.",
+      audience: "We support prospective international students who are comparing study options or preparing to apply. Tell us what you’d like to study and when you hope to start.",
+      enquiryLabel: "Enquire about studying",
+    },
     facts: [
       { k: "For", v: "International students" },
       { k: "Institutions", v: "Authorised partners only" },
