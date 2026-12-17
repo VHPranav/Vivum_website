@@ -234,7 +234,7 @@ function Showcase({ w, t, locale }: { w: Wellness; t: WellnessText; locale: Loca
                   <p className="text-[0.8125rem] font-medium tracking-wide text-lime transition-opacity duration-700" style={{ opacity: on ? 1 : 0, transitionDelay: on ? "200ms" : "0ms" }}>
                     {pad(p.number)} / {pad(count)} · {p.subtitle}
                   </p>
-                  <h3 className="mt-4 font-serif text-[clamp(3rem,6.2vw,8rem)] leading-[0.96] font-light tracking-[-0.02em]">
+                  <h3 className="mt-4 font-serif text-[clamp(3rem,6.2vw,8rem)] leading-[0.96] font-medium tracking-[-0.02em]">
                     {p.name.split(" ").map((word, k) => (
                       <span key={k} className="-my-[0.2em] inline-block overflow-hidden py-[0.2em] align-bottom">
                         <span className="inline-block motion-reduce:transition-none" style={{ transform: on ? "none" : "translateY(135%)", transition: `transform 950ms ${ease} ${on ? 250 + k * 70 : 0}ms` }}>
@@ -274,7 +274,7 @@ function Showcase({ w, t, locale }: { w: Wellness; t: WellnessText; locale: Loca
                   <div aria-hidden className="absolute inset-0 bg-[linear-gradient(0deg,rgba(11,29,58,0.94),rgba(11,29,58,0.72)_45%,rgba(11,29,58,0.4))]" />
                   <div className="absolute inset-x-0 bottom-0 p-5">
                     <p className="text-[0.75rem] font-medium tracking-wide text-lime">{pad(p.number)} / {pad(count)} · {p.subtitle}</p>
-                    <h3 className="mt-2 font-serif text-[clamp(2.4rem,10vw,3.4rem)] leading-[0.98] font-light">{p.name}</h3>
+                    <h3 className="mt-2 font-serif text-[clamp(2.4rem,10vw,3.4rem)] leading-[0.98] font-medium">{p.name}</h3>
                     <p className="mt-3 text-base text-white/85">{p.tagline}</p>
                   </div>
                 </div>
@@ -353,7 +353,7 @@ export function WellnessExperience({ w, t, locale }: { w: Wellness; t: WellnessT
       <section aria-labelledby="wellness-title" className="bg-paper py-24 md:py-40">
         <div className="container-page">
           <p className="label flex items-center gap-2">{dot}{w.tagline}</p>
-          <SplitLines as="h2" id="wellness-title" className="mt-6 max-w-[14ch] font-serif text-[clamp(3.1rem,0.9rem+7.6vw,9.5rem)] leading-[0.95] font-light tracking-[-0.02em] text-navy">
+          <SplitLines as="h2" id="wellness-title" className="mt-6 max-w-[14ch] font-serif text-[clamp(3.1rem,0.9rem+7.6vw,9.5rem)] leading-[0.95] font-medium tracking-[-0.02em] text-navy">
             {w.title}
           </SplitLines>
           <FillText as="p" className="mt-14 max-w-5xl font-serif text-[clamp(1.5rem,0.9rem+1.9vw,2.9rem)] leading-[1.18] font-light text-navy">

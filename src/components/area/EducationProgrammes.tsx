@@ -22,7 +22,7 @@ export function EducationProgrammes({ content }: { content: Content }) {
               <span className="h-1.5 w-1.5 rounded-full bg-green" aria-hidden />
               {t.label}
             </p>
-            <h2 id="programmes-title" className="mt-6 text-[clamp(2.75rem,1rem+6vw,7rem)] leading-[0.92] font-normal tracking-[-0.045em]">
+            <h2 id="programmes-title" className="mt-6 text-[clamp(2.75rem,1rem+6vw,7rem)] leading-[0.92] font-medium tracking-[-0.045em]">
               {t.titleTop}<br />{t.titleBottom}
             </h2>
           </div>
@@ -58,7 +58,7 @@ export function EducationProgrammes({ content }: { content: Content }) {
                 <li key={`${programme.institution}:${programme.name}:${programme.level}`} className="grid gap-10 border-b border-line py-12 lg:grid-cols-12 lg:gap-x-10 lg:py-16">
                   <div className="lg:col-span-5">
                     <p className="text-[0.675rem] font-medium tracking-[0.02em] uppercase">{[programme.institution, programme.location, programme.faculty].filter(Boolean).join(" · ")}</p>
-                    <h3 className="mt-6 text-[clamp(2rem,1rem+2.6vw,3.75rem)] leading-[0.98] font-normal tracking-[-0.04em]">{programme.name}</h3>
+                    <h3 className="mt-6 text-[clamp(2rem,1rem+2.6vw,3.75rem)] leading-[0.98] font-medium tracking-[-0.04em]">{programme.name}</h3>
                     <p className="mt-6 max-w-[30rem] text-[1.0625rem] leading-relaxed text-navy/80">{programme.overview}</p>
                     <div className="mt-8 flex flex-col items-start gap-3 text-sm font-medium">
                       <EnquiryAnchor className="link-u group inline-flex items-center gap-3">
@@ -93,7 +93,7 @@ export function EducationProgrammes({ content }: { content: Content }) {
               <li id="india-partner" className="grid scroll-mt-24 gap-6 py-12 lg:grid-cols-12 lg:gap-x-10 lg:py-14">
                 <div className="lg:col-span-5">
                   <p className="text-[0.675rem] font-medium tracking-[0.02em] uppercase">{t.partnerLabel}</p>
-                  <h3 id="india-partner-title" className="mt-6 text-[clamp(1.75rem,1rem+1.8vw,2.75rem)] leading-[1] font-normal tracking-[-0.035em]">{t.partnerName}</h3>
+                  <h3 id="india-partner-title" className="mt-6 text-[clamp(1.75rem,1rem+1.8vw,2.75rem)] leading-[1] font-medium tracking-[-0.035em]">{t.partnerName}</h3>
                 </div>
                 <div className="flex flex-col gap-6 lg:col-span-6 lg:col-start-7">
                   <p className="max-w-[30rem] text-[1.0625rem] leading-relaxed text-navy/80">{t.partnerBody}</p>

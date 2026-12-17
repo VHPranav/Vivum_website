@@ -4,7 +4,7 @@ import { Inline } from "./Inline";
 import { splitBlocks } from "./sections";
 
 const cap = "text-[0.675rem] font-medium tracking-[0.02em] uppercase";
-const heading = "text-[clamp(1.75rem,1rem+2.2vw,3rem)] leading-[1.02] font-normal tracking-[-0.035em] text-navy";
+const heading = "text-[clamp(1.75rem,1rem+2.2vw,3rem)] leading-[1.02] font-medium tracking-[-0.035em] text-navy";
 const TERM = /^\*\*(.+?)\*\*\s*[—–-]\s*(.*)$/;
 
 function Block({ b, t }: { b: CatalogueBlock; t: (s: string) => string }) {

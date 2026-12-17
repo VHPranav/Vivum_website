@@ -34,7 +34,7 @@ export default async function LegalPage({ params }: PageProps<"/[lang]/[legal]">
             <span className="h-1.5 w-1.5 rounded-full bg-green" aria-hidden />
             {text.legal.legal}
           </p>
-          <h1 className="mt-6 text-[clamp(2.75rem,1rem+6vw,6.5rem)] leading-[0.92] font-normal tracking-[-0.045em] text-balance">{page.title}</h1>
+          <h1 className="mt-6 text-[clamp(2.75rem,1rem+6vw,6.5rem)] leading-[0.92] font-medium tracking-[-0.045em] text-balance">{page.title}</h1>
           <p className="mt-8 max-w-[28rem] text-[1.0625rem] leading-relaxed text-navy/80">{page.body}</p>
           <Link href={localePath(lang, "/contact")} className="link-u mt-8 inline-block text-sm font-medium">{text.legal.contactLink}</Link>
         </div>

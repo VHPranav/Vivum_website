@@ -47,7 +47,7 @@ export function ServiceExplorer({ items, labels }: { items: ServiceItem[]; label
       <article key={cur.n} id="service-detail" aria-live="polite" className="fade-rise mt-px border border-t-0 border-line bg-white p-6 text-navy md:p-10 lg:grid lg:grid-cols-12 lg:gap-x-10">
         <div className="lg:col-span-5">
           <p className={`${cap} text-navy/50`}>{labels.services}</p>
-          <h3 className="mt-4 text-[clamp(1.75rem,1rem+2.4vw,3.25rem)] leading-[1.02] font-normal tracking-[-0.035em]">{cur.title}</h3>
+          <h3 className="mt-4 text-[clamp(1.75rem,1rem+2.4vw,3.25rem)] leading-[1.02] font-medium tracking-[-0.035em]">{cur.title}</h3>
         </div>
         <div className="mt-8 lg:col-span-7 lg:mt-0">
           {cur.paras.map((p, k) => <p key={k} className="max-w-2xl text-[1.0625rem] leading-relaxed text-navy/80 [&:not(:first-child)]:mt-4"><Inline text={p} /></p>)}

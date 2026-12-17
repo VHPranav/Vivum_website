@@ -10,16 +10,17 @@ import { Rise } from "@/components/motion/Rise";
 import { FillText } from "@/components/motion/Text";
 
 /**
- * Facts (Tresmares "grid numbers — vertical"): sticky intro text on the left, two staggered
- * columns of outlined cards with large serif figures on the right, rising in as they arrive.
+ * Facts: sticky intro text on the left, two staggered columns of outlined cards on the right,
+ * each with a large embossed symbol (no decorative numbers, 16 Dec review).
  */
 export function FactsGrid({ locale, facts, text }: { locale: Locale; facts: Content["home"]["facts"]; text: Content["text"]["home"] }) {
   const colA = facts.items.filter((_, i) => i % 2 === 0);
   const colB = facts.items.filter((_, i) => i % 2 === 1);
+  const order = facts.items.map((f) => f.v);
   const card = (f: { k: string; v: string }) => (
-    <li key={f.v} data-rise className="-mt-px flex aspect-[4/5] flex-col justify-between border border-line bg-paper p-5 md:p-6">
-      <span className="font-serif text-[clamp(2.4rem,1.2rem+3vw,4.5rem)] leading-none font-light tracking-[-0.02em] text-green-deep">{f.k}</span>
-      <span className="text-base leading-snug text-ink md:text-lg">{f.v}</span>
+    <li key={f.v} data-rise className="relative -mt-px flex aspect-[4/5] flex-col justify-end overflow-hidden border border-line bg-paper p-5 md:p-6">
+      <Emboss>{factIcon(f.v, order.indexOf(f.v))}</Emboss>
+      <span className="relative text-base leading-snug text-ink md:text-lg">{f.v}</span>
     </li>
   );
   return (
@@ -35,7 +36,7 @@ export function FactsGrid({ locale, facts, text }: { locale: Locale; facts: Cont
         </div>
         <Rise className="grid grid-cols-2 lg:col-span-5 lg:col-start-6">
           <ul className="flex flex-col">{colA.map(card)}</ul>
-          <ul className="-ml-px flex flex-col pt-[62.5%]">{colB.map(card)}</ul>
+          <ul className="-ml-px flex flex-col justify-center">{colB.map(card)}</ul>
         </Rise>
       </div>
     </section>
@@ -51,10 +52,7 @@ export function WhyGrid({ label, title, items }: { label: string; title: string;
   const cards = items.map((it, i) => ({ ...it, icon: whyIcon(it.title, i) }));
   const card = (c: (typeof cards)[number]) => (
     <li key={c.title} data-rise className="relative -mt-px flex min-h-[11rem] flex-col justify-end gap-8 overflow-hidden border border-line bg-paper p-5 md:min-h-[15rem] md:p-6">
-      {/* Large embossed line icon (same colour as the card, raised by light and shadow), half of it running off the top-right corner. */}
-      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.4} strokeLinecap="round" strokeLinejoin="round" className="pointer-events-none absolute -top-[2.75rem] -right-[2.75rem] h-[10rem] w-[10rem] text-paper [filter:drop-shadow(-1px_-1px_1px_rgba(255,255,255,0.95))_drop-shadow(2px_2px_2px_rgba(20,32,54,0.2))] md:-top-[3.75rem] md:-right-[3.75rem] md:h-[14rem] md:w-[14rem]">
-        {c.icon}
-      </svg>
+      <Emboss>{c.icon}</Emboss>
       <div className="relative">
         <h3 className="text-base leading-snug font-medium text-ink md:text-lg">{c.title}</h3>
         <p className="mt-2 text-sm leading-relaxed text-muted">{c.body}</p>
@@ -273,5 +271,57 @@ function whyIcon(title: string, i: number) {
   };
   const t = title.toLowerCase();
   const key = t.includes("leader") ? "lead" : t.includes("understand") || t.includes("need") ? "listen" : t.includes("partner") ? "partners" : t.includes("support") ? "support" : t.includes("scope") || t.includes("fee") ? "scope" : (["lead", "listen", "partners", "support", "scope"] as const)[i % 5];
+  return icons[key as keyof typeof icons];
+}
+
+/** A large line symbol in the card's own colour, raised by light and shadow, half off the top-right corner. */
+function Emboss({ children }: { children: React.ReactNode }) {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.4}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="pointer-events-none absolute -top-[2.75rem] -right-[2.75rem] h-[10rem] w-[10rem] text-paper [filter:drop-shadow(-1px_-1px_1px_rgba(255,255,255,0.95))_drop-shadow(2px_2px_2px_rgba(20,32,54,0.2))] md:-top-[3.75rem] md:-right-[3.75rem] md:h-[14rem] md:w-[14rem]"
+    >
+      {children}
+    </svg>
+  );
+}
+
+/** A symbol per About-page fact, chosen by its wording (falls back by position). */
+function factIcon(text: string, i: number) {
+  const icons = {
+    // Point of contact: a single person
+    contact: (
+      <>
+        <circle cx="12" cy="8" r="3.5" />
+        <path d="M5 20c.8-3.6 3.6-6 7-6s6.2 2.4 7 6" />
+      </>
+    ),
+    // Enquiry steps: a staircase
+    steps: <path d="M3 20h5v-5h5v-5h5V5h3" />,
+    // Areas of activity: four tiles
+    areas: (
+      <>
+        <rect x="4" y="4" width="7" height="7" />
+        <rect x="13" y="4" width="7" height="7" />
+        <rect x="4" y="13" width="7" height="7" />
+        <rect x="13" y="13" width="7" height="7" />
+      </>
+    ),
+    // Consulting service areas: a compass
+    consulting: (
+      <>
+        <circle cx="12" cy="12" r="9" />
+        <path d="m15.5 8.5-2 5-5 2 2-5z" />
+      </>
+    ),
+  };
+  const t = text.toLowerCase();
+  const key = t.includes("contact") ? "contact" : t.includes("step") ? "steps" : t.includes("consult") ? "consulting" : t.includes("area") ? "areas" : (["contact", "steps", "areas", "consulting"] as const)[i % 4];
   return icons[key as keyof typeof icons];
 }

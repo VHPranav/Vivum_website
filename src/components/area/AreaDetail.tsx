@@ -66,7 +66,7 @@ function AreaHero({ page, image }: { page: AreaPage; image: string }) {
           <h1
             id="area-title"
             style={{ "--title-size": `${Math.min(8.5, 70 / (0.52 * Math.max(page.title[0].length, page.title[1].length))).toFixed(2)}vw` } as React.CSSProperties}
-            className="relative mx-auto max-w-full text-center text-[clamp(2.5rem,1rem+7vw,4.5rem)] leading-[0.98] font-normal tracking-[-0.04em] text-navy md:text-[length:var(--title-size)] md:leading-[0.9]"
+            className="relative mx-auto max-w-full text-center text-[clamp(2.5rem,1rem+7vw,4.5rem)] leading-[0.98] font-medium tracking-[-0.04em] text-navy md:text-[length:var(--title-size)] md:leading-[0.9]"
           >
             <SplitLines as="span" on="load" delay={0.1} className="block">
               {page.title[0]}
@@ -184,7 +184,7 @@ function Table({ table, cta, locale }: { table: NonNullable<AreaPage["table"]>; 
   );
 }
 
-/** "Other solutions": big two-line names that open to show facts over a faint symbol. */
+/** "Other solutions": big two-line names that open to show facts over an embossed (raised, colourless) symbol. */
 function OtherAreas({ others, locale, label }: { others: Other[]; locale: Locale; label: string }) {
   const [open, setOpen] = useState(0);
   return (
@@ -208,7 +208,7 @@ function OtherAreas({ others, locale, label }: { others: Other[]; locale: Locale
                       transition={{ duration: 0.8, ease }}
                       className="pointer-events-none absolute inset-y-[8%] left-[30%] hidden w-[34%] md:block"
                     >
-                      <AreaSymbol id={o.id} mono className="h-full w-full text-navy/[0.05]" />
+                      <AreaSymbol id={o.id} mono className="h-full w-full text-white [filter:drop-shadow(-2px_-2px_2px_rgba(255,255,255,1))_drop-shadow(4px_5px_7px_rgba(20,32,54,0.13))]" />
                     </motion.div>
                   )}
                 </AnimatePresence>

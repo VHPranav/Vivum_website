@@ -46,6 +46,8 @@ body {
 @layer base {
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-sans);
+    /* One heading weight across the site (16 Dec review); a heading's own class can still override. */
+    font-weight: 500;
   }
 }
 
@@ -79,7 +81,7 @@ body {
 /* Editorial display heading with tight leading and a fluid size. */
 @utility heading-display {
   font-family: var(--font-serif);
-  font-weight: 300;
+  font-weight: 500;
   letter-spacing: -0.015em;
   font-size: clamp(2.35rem, 1.6rem + 3.2vw, 4.75rem);
   line-height: 1.04;
@@ -87,7 +89,7 @@ body {
 
 @utility heading-section {
   font-family: var(--font-serif);
-  font-weight: 300;
+  font-weight: 500;
   letter-spacing: -0.01em;
   font-size: clamp(2rem, 1.45rem + 2.2vw, 3.5rem);
   line-height: 1.08;
@@ -107,21 +109,21 @@ body {
 /* Display type scale from hero to section titles. */
 @utility display-xl {
   font-family: var(--font-serif);
-  font-weight: 300;
+  font-weight: 500;
   font-size: clamp(3.1rem, 0.9rem + 7.6vw, 10rem);
   line-height: 0.94;
   letter-spacing: -0.015em;
 }
 @utility display-l {
   font-family: var(--font-serif);
-  font-weight: 300;
+  font-weight: 500;
   font-size: clamp(2.1rem, 1.05rem + 3.5vw, 4.6rem);
   line-height: 1.04;
   letter-spacing: -0.015em;
 }
 @utility display-m {
   font-family: var(--font-serif);
-  font-weight: 300;
+  font-weight: 500;
   font-size: clamp(1.85rem, 1.2rem + 2.1vw, 3.3rem);
   line-height: 1.06;
   letter-spacing: -0.015em;

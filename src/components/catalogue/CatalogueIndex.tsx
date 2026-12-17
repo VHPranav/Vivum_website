@@ -21,7 +21,7 @@ export function CatalogueIndex({ c, locale }: { c: Content; locale: Locale }) {
   return (
     <section aria-labelledby="catalogue-title" className="bg-white py-24 text-navy md:py-36">
       <div className="container-page">
-        <SplitLines as="h2" id="catalogue-title" className="font-serif text-[clamp(3.1rem,0.9rem+7.6vw,9.5rem)] leading-[0.95] font-light tracking-[-0.02em] text-navy">{c.text.catalogue.categoriesLabel}</SplitLines>
+        <SplitLines as="h2" id="catalogue-title" className="font-serif text-[clamp(3.1rem,0.9rem+7.6vw,9.5rem)] leading-[0.95] font-medium tracking-[-0.02em] text-navy">{c.text.catalogue.categoriesLabel}</SplitLines>
 
         <p className="mt-14 text-[0.8125rem] font-medium text-navy/60">{c.text.catalogue.allCategories}</p>
         <ul className="mt-4 flex flex-col gap-3 lg:h-[24rem] lg:flex-row">
@@ -46,7 +46,7 @@ export function CatalogueIndex({ c, locale }: { c: Content; locale: Locale }) {
           })}
         </ul>
 
-        <h3 className="mt-20 font-serif text-[clamp(1.75rem,1rem+2vw,3rem)] leading-tight font-light">{here.name}</h3>
+        <h3 className="mt-20 font-serif text-[clamp(1.75rem,1rem+2vw,3rem)] leading-tight font-medium">{here.name}</h3>
         <ul className="mt-8 grid gap-x-16 border-t border-navy lg:grid-cols-2">
           {own.map((p) => (
             <li key={p.slug}>

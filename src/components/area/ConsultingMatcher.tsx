@@ -14,7 +14,7 @@ export function ConsultingMatcher({ content }: { content: Content }) {
         <div className="grid gap-6 lg:grid-cols-12 lg:gap-x-10">
           <div className="lg:col-span-7">
             <p className="label flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full bg-green" aria-hidden />{L.matcherLabel}</p>
-            <h2 id="which-solution-title" className="mt-6 text-[clamp(2.5rem,1rem+5vw,5.5rem)] leading-[0.95] font-normal tracking-[-0.045em] text-balance">{m.title}</h2>
+            <h2 id="which-solution-title" className="mt-6 text-[clamp(2.5rem,1rem+5vw,5.5rem)] leading-[0.95] font-medium tracking-[-0.045em] text-balance">{m.title}</h2>
           </div>
           <p className="max-w-[24rem] self-end text-[1.0625rem] leading-relaxed text-navy/80 lg:col-span-4 lg:col-start-9">{L.matcherLede}</p>
         </div>

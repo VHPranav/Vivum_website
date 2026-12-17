@@ -23,7 +23,7 @@ export function PartnerFeature({ partner, id }: { partner: Partner; id?: string 
                 <Image src={partner.logo} alt="" fill sizes="64px" className="object-contain object-left" />
               </span>
             )}
-            <h2 id={`${partner.id}-title`} className="text-[clamp(3.25rem,1rem+7vw,8rem)] leading-[0.9] font-normal tracking-[-0.045em]">{partner.name}</h2>
+            <h2 id={`${partner.id}-title`} className="text-[clamp(3.25rem,1rem+7vw,8rem)] leading-[0.9] font-medium tracking-[-0.045em]">{partner.name}</h2>
             <p className="mt-8 max-w-[30rem] text-[1.375rem] leading-[1.25] font-medium tracking-[-0.015em]">{partner.summary}</p>
             <p className="mt-4 max-w-[30rem] text-[0.9375rem] leading-relaxed text-navy/75">{partner.vivumRole} {partner.partnerRole}</p>
           </div>

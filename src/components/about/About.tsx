@@ -77,7 +77,7 @@ export function Journey({ journey, locale }: { journey: A["journey"]; locale: Lo
     <section ref={root} id="journey" aria-label={journey.title} className="relative scroll-mt-20 bg-paper lg:h-[var(--journey-height)] lg:scroll-mt-0" style={{ "--journey-height": `${n * 90 + 40}svh` } as React.CSSProperties}>
       <div className="container-page py-16 lg:hidden">
         <p className="label">{journey.label}</p>
-        <h2 id="journey-mobile-title" className="mt-3 text-3xl leading-tight font-light text-navy">{journey.title}</h2>
+        <h2 id="journey-mobile-title" className="mt-3 text-3xl leading-tight font-medium text-navy">{journey.title}</h2>
         <ol className="mt-10 space-y-12">
           {journey.steps.map((s) => (
             <li key={s.n}>
@@ -97,7 +97,7 @@ export function Journey({ journey, locale }: { journey: A["journey"]; locale: Lo
         <div className="container-page flex items-end justify-between gap-6">
           <div>
             <p className="label">{journey.label}</p>
-            <h2 id="journey-title" className="mt-3 font-serif text-[clamp(2rem,1rem+2.4vw,3.4rem)] leading-[1.02] font-light tracking-[-0.02em] text-navy">
+            <h2 id="journey-title" className="mt-3 font-serif text-[clamp(2rem,1rem+2.4vw,3.4rem)] leading-[1.02] font-medium tracking-[-0.02em] text-navy">
               {journey.title}
             </h2>
           </div>

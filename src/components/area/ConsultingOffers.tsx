@@ -123,7 +123,7 @@ export function ConsultingOffers({ content }: { content: Content }) {
                   <div className="grid gap-8 lg:grid-cols-12 lg:gap-x-10">
                     <div className="lg:col-span-5">
                       <p className={cap}>{L.processLed}</p>
-                      <h3 id="process-led-ai-title" className="mt-6 text-[clamp(1.75rem,1rem+1.8vw,2.75rem)] leading-[1] font-normal tracking-[-0.035em]">{processLedAiOffer.name}</h3>
+                      <h3 id="process-led-ai-title" className="mt-6 text-[clamp(1.75rem,1rem+1.8vw,2.75rem)] leading-[1] font-medium tracking-[-0.035em]">{processLedAiOffer.name}</h3>
                     </div>
                     <div className="lg:col-span-6 lg:col-start-7">
                       <p className="max-w-[34rem] text-[1.0625rem] leading-relaxed text-navy/80">{processLedAiOffer.description}</p>
@@ -160,7 +160,7 @@ export function ConsultingOffers({ content }: { content: Content }) {
                 <section id="fractional-ai-transformation-officer" aria-labelledby="fractional-ai-title" className="mt-10 grid scroll-mt-24 gap-8 border-t border-line pt-10 lg:grid-cols-12 lg:gap-x-10">
                   <div className="lg:col-span-5">
                     <p className={cap}>{L.ongoing}</p>
-                    <h3 id="fractional-ai-title" className="mt-6 text-[clamp(1.75rem,1rem+1.8vw,2.75rem)] leading-[1] font-normal tracking-[-0.035em]">{fractionalLeadershipOffer.name}</h3>
+                    <h3 id="fractional-ai-title" className="mt-6 text-[clamp(1.75rem,1rem+1.8vw,2.75rem)] leading-[1] font-medium tracking-[-0.035em]">{fractionalLeadershipOffer.name}</h3>
                     <p className="mt-5 max-w-[30rem] text-[1.0625rem] leading-relaxed text-navy/80">{fractionalLeadershipOffer.audience}</p>
                   </div>
                   <div className="lg:col-span-6 lg:col-start-7">
@@ -195,7 +195,7 @@ export function ConsultingOffers({ content }: { content: Content }) {
           </div>
           <div className="lg:col-span-5">
             <p className={cap}>{consulting.people.eyebrow}</p>
-            <h3 id="lead-consultant-title" className="mt-6 text-[clamp(1.875rem,1rem+2.2vw,3.25rem)] leading-[1] font-normal tracking-[-0.04em]">{consulting.people.name}</h3>
+            <h3 id="lead-consultant-title" className="mt-6 text-[clamp(1.875rem,1rem+2.2vw,3.25rem)] leading-[1] font-medium tracking-[-0.04em]">{consulting.people.name}</h3>
             <p className="mt-3 text-sm font-medium">{consulting.people.role}</p>
           </div>
           <div className="lg:col-span-4">

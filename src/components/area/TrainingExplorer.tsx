@@ -91,7 +91,7 @@ export function TrainingExplorer({ courses, labels, terms }: { courses: readonly
             className="border border-t-0 border-line"
           >
             <div className="grid gap-6 border-b border-line p-6 md:p-10 lg:grid-cols-12 lg:gap-10">
-              <h3 className="text-[clamp(1.6rem,1rem+2vw,3rem)] leading-[1.05] font-normal tracking-[-0.04em] text-navy lg:col-span-8">{c.headline}</h3>
+              <h3 className="text-[clamp(1.6rem,1rem+2vw,3rem)] leading-[1.05] font-medium tracking-[-0.04em] text-navy lg:col-span-8">{c.headline}</h3>
               <p className="self-end text-[0.8125rem] leading-relaxed text-navy/70 lg:col-span-4">
                 <span className={`${cap} block text-navy/55`}>{labels.format}</span>
                 {c.format}

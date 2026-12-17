@@ -43,7 +43,7 @@ export function ExamplesGrid({ items, labels }: { items: readonly Example[]; lab
       <div className="grid gap-6 lg:grid-cols-12 lg:gap-x-10">
         <div className="lg:col-span-6">
           <p className="label flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full bg-green" aria-hidden />{labels.label}</p>
-          <SplitLines as="h2" id="in-practice-title" className="mt-6 text-[clamp(2.5rem,1rem+5vw,5.5rem)] leading-[0.95] font-normal tracking-[-0.045em]">{labels.title}</SplitLines>
+          <SplitLines as="h2" id="in-practice-title" className="mt-6 text-[clamp(2.5rem,1rem+5vw,5.5rem)] leading-[0.95] font-medium tracking-[-0.045em]">{labels.title}</SplitLines>
         </div>
         <p className="max-w-[26rem] self-end text-[1.0625rem] leading-relaxed text-navy/80 lg:col-span-4 lg:col-start-9">{labels.lede}</p>
       </div>

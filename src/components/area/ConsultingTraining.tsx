@@ -11,7 +11,7 @@ export function ConsultingTraining({ content }: { content: Content }) {
       <div className="grid gap-6 lg:grid-cols-12 lg:gap-x-10">
         <div className="lg:col-span-6">
           <p className="label flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full bg-green" aria-hidden />{t.label}</p>
-          <SplitLines as="h2" id="training-title" className="mt-6 text-[clamp(2.5rem,1rem+5vw,5.5rem)] leading-[0.95] font-normal tracking-[-0.045em]">{t.title}</SplitLines>
+          <SplitLines as="h2" id="training-title" className="mt-6 text-[clamp(2.5rem,1rem+5vw,5.5rem)] leading-[0.95] font-medium tracking-[-0.045em]">{t.title}</SplitLines>
         </div>
         <div className="self-end lg:col-span-5 lg:col-start-8">
           <p className="text-[1.0625rem] leading-relaxed text-navy/80">{t.intro}</p>

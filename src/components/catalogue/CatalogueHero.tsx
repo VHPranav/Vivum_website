@@ -40,7 +40,7 @@ export function CatalogueHero({ c, locale, kicker, title, lead, current, enquiry
       <div className={`grid lg:grid-cols-12 lg:gap-x-10 ${enquiryLabel ? "gap-4 md:gap-6" : "gap-6"}`}>
         <div className="lg:col-span-8">
           {kicker && <p className="label flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full bg-green" aria-hidden />{kicker}</p>}
-          <SplitLines as="h1" className={`text-[clamp(2.5rem,1rem+5.4vw,6rem)] leading-[0.95] font-normal tracking-[-0.045em] ${enquiryLabel ? "mt-4 md:mt-6" : "mt-6"}`}>{title}</SplitLines>
+          <SplitLines as="h1" className={`text-[clamp(2.5rem,1rem+5.4vw,6rem)] leading-[0.95] font-medium tracking-[-0.045em] ${enquiryLabel ? "mt-4 md:mt-6" : "mt-6"}`}>{title}</SplitLines>
         </div>
         {(lead || enquiryLabel) && <div className="max-w-[28rem] self-end lg:col-span-4">
           {lead && <p className="text-[1.0625rem] leading-relaxed text-navy/80">{lead}</p>}
