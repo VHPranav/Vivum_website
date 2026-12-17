@@ -38,8 +38,8 @@ export function FooterCarousel({ items }: { items: CarouselItem[] }) {
 
   const row = (copy: number) =>
     items.map((it, k) => (
-      <li key={`${copy}-${k}`} className="shrink-0 pr-[4vw]" aria-hidden={copy === 1}>
-        <Link href={it.href} tabIndex={copy === 1 ? -1 : 0} className="group block w-[clamp(13rem,22vw,26rem)]">
+      <li key={`${copy}-${k}`} className="shrink-0 pr-[2vw]" aria-hidden={copy === 1}>
+        <Link href={it.href} tabIndex={copy === 1 ? -1 : 0} className="group block w-[clamp(9rem,13vw,15rem)]">
           <div className="relative aspect-square overflow-hidden bg-mist">
             <Image
               src={it.src}
@@ -50,7 +50,7 @@ export function FooterCarousel({ items }: { items: CarouselItem[] }) {
               className="object-cover transition-transform duration-[1.2s] ease-[var(--ease-calm)] group-hover:scale-[1.04]"
             />
           </div>
-          <p className="mt-4 text-sm text-ink/70 transition-colors group-hover:text-navy">{it.caption}</p>
+          <p className="mt-2.5 text-[0.8125rem] text-ink/70 transition-colors group-hover:text-navy">{it.caption}</p>
         </Link>
       </li>
     ));

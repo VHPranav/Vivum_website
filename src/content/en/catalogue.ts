@@ -7,8 +7,8 @@ export const catalogue = {
     {
       "id": "business-transformation",
       "segment": "01",
-      "name": "Business Transformation & Advisory",
-      "navLabel": "Business Transformation & Advisory",
+      "name": "Business Transformation & Executive Advisory",
+      "navLabel": "Business Transformation & Executive Advisory",
       "path": "/consulting",
       "interest": "consulting"
     },
@@ -24,7 +24,7 @@ export const catalogue = {
       "id": "marketing-communications",
       "segment": "03",
       "name": "Marketing, Communications & Digital Solutions",
-      "navLabel": "Marketing & Digital Solutions",
+      "navLabel": "Marketing, Communications & Digital Solutions",
       "path": "/marketing-communications",
       "interest": "marketing"
     },
@@ -32,7 +32,7 @@ export const catalogue = {
       "id": "data-protection",
       "segment": "04",
       "name": "Personal Data Protection (GDPR)",
-      "navLabel": "Data Protection (GDPR)",
+      "navLabel": "Personal Data Protection (GDPR)",
       "path": "/data-protection",
       "interest": "gdpr"
     }
@@ -72,7 +72,7 @@ export const catalogue = {
       "id": "business-transformation",
       "slug": "business-transformation",
       "category": "business-transformation",
-      "title": "Business Transformation & Advisory",
+      "title": "Business Transformation & Executive Advisory",
       "order": 1,
       "group": "",
       "blocks": [
@@ -82,7 +82,7 @@ export const catalogue = {
         },
         {
           "type": "h1",
-          "text": "Business Transformation & Advisory"
+          "text": "Business Transformation & Executive Advisory"
         },
         {
           "type": "lead",
@@ -173,7 +173,7 @@ export const catalogue = {
       "blocks": [
         {
           "type": "kicker",
-          "text": "Business Transformation & Advisory · steps 01–03"
+          "text": "Business Transformation & Executive Advisory · steps 01–03"
         },
         {
           "type": "h1",
@@ -244,7 +244,7 @@ export const catalogue = {
       "blocks": [
         {
           "type": "kicker",
-          "text": "Business Transformation & Advisory · step 03"
+          "text": "Business Transformation & Executive Advisory · step 03"
         },
         {
           "type": "h1",
@@ -318,7 +318,7 @@ export const catalogue = {
       "blocks": [
         {
           "type": "kicker",
-          "text": "Business Transformation & Advisory · step 02"
+          "text": "Business Transformation & Executive Advisory · step 02"
         },
         {
           "type": "h1",
@@ -414,7 +414,7 @@ export const catalogue = {
       "blocks": [
         {
           "type": "kicker",
-          "text": "Business Transformation & Advisory · step 02"
+          "text": "Business Transformation & Executive Advisory · step 02"
         },
         {
           "type": "h1",
@@ -511,7 +511,7 @@ export const catalogue = {
       "blocks": [
         {
           "type": "kicker",
-          "text": "Business Transformation & Advisory · steps 04–06"
+          "text": "Business Transformation & Executive Advisory · steps 04–06"
         },
         {
           "type": "h1",
@@ -594,7 +594,7 @@ export const catalogue = {
       "blocks": [
         {
           "type": "kicker",
-          "text": "Business Transformation & Advisory · step 04"
+          "text": "Business Transformation & Executive Advisory · step 04"
         },
         {
           "type": "h1",
@@ -667,7 +667,7 @@ export const catalogue = {
       "blocks": [
         {
           "type": "kicker",
-          "text": "Business Transformation & Advisory · step 05"
+          "text": "Business Transformation & Executive Advisory · step 05"
         },
         {
           "type": "h1",
@@ -750,7 +750,7 @@ export const catalogue = {
       "blocks": [
         {
           "type": "kicker",
-          "text": "Business Transformation & Advisory · step 05"
+          "text": "Business Transformation & Executive Advisory · step 05"
         },
         {
           "type": "h1",
@@ -851,7 +851,7 @@ export const catalogue = {
       "blocks": [
         {
           "type": "kicker",
-          "text": "Business Transformation & Advisory · steps 07–09"
+          "text": "Business Transformation & Executive Advisory · steps 07–09"
         },
         {
           "type": "h1",
@@ -919,7 +919,7 @@ export const catalogue = {
       "blocks": [
         {
           "type": "kicker",
-          "text": "Business Transformation & Advisory · step 07"
+          "text": "Business Transformation & Executive Advisory · step 07"
         },
         {
           "type": "h1",
@@ -993,7 +993,7 @@ export const catalogue = {
       "blocks": [
         {
           "type": "kicker",
-          "text": "Business Transformation & Advisory · step 09"
+          "text": "Business Transformation & Executive Advisory · step 09"
         },
         {
           "type": "h1",
@@ -1439,7 +1439,7 @@ export const catalogue = {
       "id": "pricing",
       "slug": "pricing",
       "category": "pricing",
-      "title": "Indicative price list",
+      "title": "Pricing & Quotations",
       "order": 24,
       "group": "",
       "blocks": [
@@ -1449,7 +1449,7 @@ export const catalogue = {
         },
         {
           "type": "h1",
-          "text": "Indicative price list"
+          "text": "Pricing & Quotations"
         },
         {
           "type": "lead",
@@ -1483,7 +1483,7 @@ export const catalogue = {
 };
 
 export const aiSolutions = {
-  "title": "AI solutions catalogue",
+  "title": "AI Solutions",
   "lead": "Solutions are grouped by area and described the same way — code, name, what it does and benefits. The catalogue is open: new solutions and sectors are added as they emerge.",
   "intro": [
     {
@@ -1863,7 +1863,7 @@ export const aiSolutions = {
 };
 
 export const prices = {
-  "title": "Indicative price list",
+  "title": "Pricing & Quotations",
   "note": "Every proposal is tailor-made",
   "items": [
     {

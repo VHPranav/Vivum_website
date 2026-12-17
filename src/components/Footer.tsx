@@ -13,65 +13,173 @@ import { AnalyticsPreferencesButton } from "./AnalyticsPreferencesButton";
  * in as you scroll, a "Contact us" link, a row of square images (here: the four areas), small
  * square contact icons, and a thin bottom bar with legal links and the copyright line.
  */
-export function Footer({ locale, footer, text, carousel }: { locale: Locale; footer: Content["footer"]; text: Content["text"]; carousel: CarouselItem[] }) {
+type FooterLink = { label: string; href: string };
+
+export function Footer({
+  locale,
+  footer,
+  text,
+  carousel,
+  services,
+  groupLabel,
+  groupLinks,
+}: {
+  locale: Locale;
+  footer: Content["footer"];
+  text: Content["text"];
+  carousel: CarouselItem[];
+  /** The four business areas, named exactly as in the menu and on their pages. */
+  services: FooterLink[];
+  /** The consulting catalogue, grouped under Business Transformation & Executive Advisory as in the menu. */
+  groupLabel: string;
+  groupLinks: FooterLink[];
+}) {
   const L = (href: string) => localePath(locale, href);
   const email = displayEmail("general", text.contactDetails.email);
   return (
     <footer className="bg-[#f1f0ec] text-ink">
-      <div className="container-page pt-28 md:pt-40">
+      <div className="container-page pt-16 md:pt-24">
         <div className="text-center">
-          <Link href={L("/")} aria-label={text.site.homeLabel} className="mb-10 inline-flex">
+          <Link
+            href={L("/")}
+            aria-label={text.site.homeLabel}
+            className="mb-6 inline-flex"
+          >
             <Wordmark />
           </Link>
-          <FillText as="p" className="mx-auto max-w-[20ch] font-serif text-[clamp(2rem,1rem+2.9vw,3.6rem)] leading-[1.05] font-light tracking-[-0.02em] text-navy">
+          <FillText
+            as="p"
+            className="mx-auto max-w-[20ch] font-serif text-[clamp(2rem,1rem+2.9vw,3.6rem)] leading-[1.05] font-light tracking-[-0.02em] text-navy"
+          >
             {footer.statement}
           </FillText>
-          <Link href={L("/contact")} className="link-u mt-8 inline-block text-[0.875rem] font-medium text-navy-ink">
+          <Link
+            href={L("/contact")}
+            className="link-u mt-5 inline-block text-[0.875rem] font-medium text-navy-ink"
+          >
             {footer.cta}
           </Link>
         </div>
-
       </div>
 
       {/* Full-width image carousel, as in the Tresmares footer. */}
-      <div className="mt-20 md:mt-28">
-        <FooterCarousel items={carousel.map((it) => ({ ...it, href: L(it.href) }))} />
+      <div className="mt-12 md:mt-16">
+        <FooterCarousel
+          items={carousel.map((it) => ({ ...it, href: L(it.href) }))}
+        />
       </div>
 
+      {/* Link columns: small bold headings, light links, one list per group (service names match the menu). */}
       <div className="container-page">
-        <div className="mt-16 flex justify-center gap-4 md:mt-24">
-          <a href={email ? `mailto:${email}` : L("/contact")} aria-label={`${text.site.contactEmailLabel}${email ? ` ${email}` : ""}`} className="flex h-10 w-10 items-center justify-center border border-ink/15 text-ink transition-colors hover:border-navy hover:text-navy">
-            <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth={1.2} aria-hidden>
-              <rect x="1.5" y="3" width="13" height="10" />
-              <path d="m2 3.5 6 5 6-5" />
-            </svg>
-          </a>
-          <a href={text.contactDetails.phoneHref} className="link-u self-center text-sm">{text.contactDetails.phone}</a>
-          {whatsappNumber && (
-            <a href={`https://wa.me/${whatsappNumber.replace(/\D/g, "")}`} aria-label={text.site.whatsappShort} className="flex h-10 w-10 items-center justify-center border border-ink/15 text-ink hover:border-navy hover:text-navy">
-              <WhatsAppIcon />
-            </a>
-          )}
-        </div>
+        <nav
+          aria-label={footer.groups[0]?.title ?? "Footer"}
+          className="mx-auto mt-12 grid max-w-7xl grid-cols-2 gap-x-8 gap-y-8 md:mt-16 md:grid-cols-3 lg:grid-cols-[repeat(5,auto)] lg:justify-between lg:gap-x-12"
+        >
+          <Column title={footer.groups[0]?.title ?? ""}>
+            {services.map((l) => (
+              <FooterLink key={l.href} href={L(l.href)} label={l.label} />
+            ))}
+          </Column>
+          <Column title={groupLabel}>
+            {groupLinks.map((l) => (
+              <FooterLink key={l.href} href={L(l.href)} label={l.label} />
+            ))}
+          </Column>
+          {footer.groups
+            .filter((g) => g !== footer.groups[0])
+            .map((g, i, rest) => (
+              <Column key={g.title} title={g.title}>
+                {g.links.map((l) => (
+                  <FooterLink key={l.href} href={L(l.href)} label={l.label} />
+                ))}
+                {/* The analytics control sits with the legal links. */}
+                {i === rest.length - 1 && (
+                  <li className="text-ink/60">
+                    <AnalyticsPreferencesButton
+                      label={text.site.analyticsPreferences}
+                    />
+                  </li>
+                )}
+              </Column>
+            ))}
+          <Column title={text.site.footerContactHeading}>
+            <li>
+              <a
+                href={email ? `mailto:${email}` : L("/contact")}
+                className="text-ink/60 transition-colors hover:text-navy"
+              >
+                {email ?? text.site.contactEmailLabel}
+              </a>
+            </li>
+            <li>
+              <a
+                href={text.contactDetails.phoneHref}
+                className="text-ink/60 transition-colors hover:text-navy"
+              >
+                {text.contactDetails.phone}
+              </a>
+            </li>
+            {whatsappNumber && (
+              <li>
+                <a
+                  href={`https://wa.me/${whatsappNumber.replace(/\D/g, "")}`}
+                  className="inline-flex items-center gap-2 text-ink/60 transition-colors hover:text-navy"
+                >
+                  <WhatsAppIcon />
+                  {text.site.whatsappShort}
+                </a>
+              </li>
+            )}
+          </Column>
+        </nav>
       </div>
 
-      <div className="mt-12 border-t border-ink/10 md:mt-16">
-        <div className="container-page flex flex-col gap-4 py-6 text-xs text-ink/70 md:flex-row md:items-center md:justify-between">
-          <ul className="flex flex-wrap gap-x-8 gap-y-2">
-            {footer.groups.flatMap((g) => (g.title === "Our services" ? [] : g.links)).map((l) => (
-              <li key={l.href}>
-                <Link href={L(l.href)} className="hover:text-navy">
-                  {l.label}
-                </Link>
-              </li>
-            ))}
-            <li><AnalyticsPreferencesButton label={text.site.analyticsPreferences} /></li>
-          </ul>
-          <p className="text-ink/45">
-            © {new Date().getFullYear()} {text.contactDetails.legalName} · {text.site.footerLanguages}
+      {/* Bottom row: wordmark, languages, copyright. */}
+      <div className="container-page">
+        <div className="mx-auto mt-12 flex max-w-7xl flex-col gap-4 border-t border-ink/10 py-6 text-xs text-ink/50 md:mt-16 md:flex-row md:items-center md:justify-between">
+          <Link
+            href={L("/")}
+            aria-label={text.site.homeLabel}
+            className="inline-flex"
+          >
+            <Wordmark />
+          </Link>
+          <p>{text.site.footerLanguages}</p>
+          <p>
+            © {new Date().getFullYear()} {text.contactDetails.legalName}
           </p>
         </div>
       </div>
     </footer>
+  );
+}
+
+function Column({
+  title,
+  children,
+}: {
+  title: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <div>
+      <p className="max-w-[16rem] text-[0.8125rem] font-semibold text-ink">{title}</p>
+      <ul className="mt-3.5 space-y-2.5 text-[0.8125rem] leading-snug">
+        {children}
+      </ul>
+    </div>
+  );
+}
+
+function FooterLink({ href, label }: { href: string; label: string }) {
+  return (
+    <li>
+      <Link
+        href={href}
+        className="text-ink/60 transition-colors hover:text-navy"
+      >
+        {label}
+      </Link>
+    </li>
   );
 }

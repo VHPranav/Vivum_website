@@ -24,7 +24,22 @@ const sans = DM_Sans({
 const introScript = `document.documentElement.classList.add("js");`;
 
 // Which area page each network photo links to (same order as home.network.items).
-const carouselArea = ["/wellbeing", "/wellbeing", "/wellbeing", "/consulting", "/consulting", "/consulting", "/consulting", "/consulting", "/workforce", "/workforce", "/education", "/education"];
+// Footer image links go straight to the page or section each caption names (Sandra, 16 Dec, item 1.2).
+// Order matches home.network.items.
+const carouselHref = [
+  "/wellbeing#pathways", // Ayurveda treatments
+  "/wellbeing/programmes", // Wellbeing programmes
+  "/wellbeing", // Partner hotels
+  "/consulting/performance-kpi-bonus", // Strategy & performance
+  "/consulting/bpm-digitalisation", // Process improvement
+  "/consulting/training", // Change & training
+  "/consulting/ai-readiness-assessment", // AI readiness
+  "/consulting#digital", // Digital solutions
+  "/workforce#enquiry", // Employers
+  "/workforce#recruitment-process", // International talent
+  "/education#programmes", // Study programmes
+  "/education#enquiry", // Application support
+];
 
 export const dynamicParams = false;
 
@@ -54,7 +69,8 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
   const c = await getContent(lang);
 
   const catalogueLinks = [
-    ...c.catalogue.categories.map((x) => ({ label: x.navLabel, href: x.path, n: x.segment })),
+    // Grouped under Business Transformation & Executive Advisory, whose own page is the division tile above.
+    ...c.catalogue.categories.filter((x) => x.path !== "/consulting").map((x) => ({ label: x.navLabel, href: x.path, n: x.segment })),
     { label: c.text.catalogue.aiSolutions, href: "/consulting/ai-solutions" },
     { label: c.text.catalogue.priceList, href: "/consulting/pricing" },
   ];
@@ -67,13 +83,16 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
       </head>
       <body>
         <SmoothScroll>
-          <Header locale={lang} nav={c.nav} ui={c.ui} divisions={c.divisions} catalogueLabel={c.text.catalogue.categoriesLabel} catalogueLinks={catalogueLinks} />
+          <Header locale={lang} nav={c.nav} ui={c.ui} divisions={c.divisions} catalogueLabel={c.text.catalogue.groupLabel} catalogueLinks={catalogueLinks} />
           <main id="main">{children}</main>
           <Footer
             locale={lang}
             footer={c.footer}
             text={c.text}
-            carousel={c.home.network.items.map((it, k) => ({ src: it.src, caption: it.name, href: carouselArea[k] ?? "/" }))}
+            carousel={c.home.network.items.map((it, k) => ({ src: it.src, caption: it.name, href: carouselHref[k] ?? "/" }))}
+            services={c.divisions.map((d) => ({ label: d.name, href: d.href }))}
+            groupLabel={c.text.catalogue.groupLabel}
+            groupLinks={catalogueLinks}
           />
           <FloatingWhatsApp text={c.text.site} />
           <Analytics containerId={!reviewMode && containerId && /^GTM-[A-Z0-9]+$/.test(containerId) ? containerId : null} text={c.text.site} />
