@@ -45,8 +45,8 @@ export function ConsultingDetail({ area, content }: { area: "strategy" | "proces
             <p className={cap}>{d.label}</p>
             <p className="mt-4 max-w-[30rem] text-[1.0625rem] leading-relaxed text-navy/80">{d.intro}</p>
             <ol className="mt-8 border-t border-navy">
-              {d.documents.map(([k, v], i) => (
-                <li key={k} className="grid grid-cols-[2rem_minmax(0,1fr)] border-b border-line py-3 text-[0.875rem] leading-snug"><span className="text-navy/50 tabular-nums">{String(i + 1).padStart(2, "0")}</span><span><strong className="font-medium">{k}.</strong> {v}</span></li>
+              {d.documents.map(([k, v]) => (
+                <li key={k} className="border-b border-line py-3 text-[0.875rem] leading-snug"><span><strong className="font-medium">{k}.</strong> {v}</span></li>
               ))}
             </ol>
             <p className="mt-6 text-[0.8125rem] leading-relaxed text-navy/70">{d.note}</p>

@@ -20,7 +20,6 @@ export type ExamplesLabels = {
   open: string;
 };
 
-const pad = (n: number) => String(n).padStart(2, "0");
 const cap = "text-[0.675rem] font-medium tracking-[0.02em] uppercase";
 const sectorOf = (x: Example) => x.context.split(" · ")[0];
 
@@ -69,7 +68,6 @@ export function ExamplesGrid({ items, labels }: { items: readonly Example[]; lab
 
       <ol key={sector} className="fade-rise mt-6 grid gap-px border border-line bg-line md:grid-cols-2 lg:grid-cols-3">
         {shown.map((x) => {
-          const k = items.indexOf(x);
           const on = open === x.title;
           return (
             <li key={x.title} className={`bg-white ${on ? "md:col-span-2 lg:col-span-3" : ""}`}>
@@ -77,7 +75,7 @@ export function ExamplesGrid({ items, labels }: { items: readonly Example[]; lab
                 <article className="bg-navy p-6 text-white md:p-10">
                   <button type="button" aria-expanded onClick={() => setOpen(null)} aria-label={`${labels.open}: ${x.title}`} className="flex w-full items-start justify-between gap-6 text-left">
                     <span>
-                      <span className={`block ${cap} text-white/70`}>{pad(k + 1)} / {x.context}</span>
+                      <span className={`block ${cap} text-white/70`}>{x.context}</span>
                       <span className="mt-5 block max-w-3xl text-[clamp(1.6rem,1rem+2vw,3rem)] leading-[1.05] font-normal tracking-[-0.04em]">{x.title}</span>
                     </span>
                     <span aria-hidden className="flex size-6 shrink-0 rotate-45 items-center justify-center border border-white/50 text-base leading-none">+</span>
@@ -96,7 +94,7 @@ export function ExamplesGrid({ items, labels }: { items: readonly Example[]; lab
                 </article>
               ) : (
                 <button type="button" aria-expanded={false} onClick={() => setOpen(x.title)} aria-label={`${labels.open}: ${x.title}`} className="group flex h-full min-h-[13rem] w-full flex-col md:min-h-[18rem] p-5 text-left transition-colors duration-500 hover:bg-mist focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-navy md:p-6">
-                  <span className={`block ${cap} text-navy/55`}>{pad(k + 1)} / {x.context}</span>
+                  <span className={`block ${cap} text-navy/55`}>{x.context}</span>
                   <span className="mt-8 block text-[clamp(1.35rem,1rem+0.75vw,1.75rem)] leading-[1.1] font-normal tracking-[-0.03em]">{x.title}</span>
                   <span className="mt-4 line-clamp-3 text-[0.875rem] leading-snug text-navy/70">{x.problem}</span>
                   <span aria-hidden className="mt-auto flex size-6 items-center justify-center self-start border border-navy/30 pt-0 text-base leading-none transition-colors group-hover:border-navy">+</span>

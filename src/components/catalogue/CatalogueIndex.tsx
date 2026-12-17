@@ -48,10 +48,9 @@ export function CatalogueIndex({ c, locale }: { c: Content; locale: Locale }) {
 
         <h3 className="mt-20 font-serif text-[clamp(1.75rem,1rem+2vw,3rem)] leading-tight font-light">{here.name}</h3>
         <ul className="mt-8 grid gap-x-16 border-t border-navy lg:grid-cols-2">
-          {own.map((p, k) => (
+          {own.map((p) => (
             <li key={p.slug}>
               <Link href={localePath(locale, `/consulting/${p.slug}`)} className={row}>
-                <span className="w-8 shrink-0 font-serif text-sm text-navy/45">{String(k + 1).padStart(2, "0")}</span>
                 <span className="flex-1 text-[1.0625rem] leading-snug md:text-[1.1875rem]">{p.title}</span>
                 <Arrow className="h-3 w-4 shrink-0 text-navy/50 transition-transform duration-500 group-hover/row:translate-x-1 group-hover/row:text-navy" />
                 <span aria-hidden className="absolute inset-x-0 bottom-[-1px] h-px origin-left scale-x-0 bg-green transition-transform duration-700 group-hover/row:scale-x-100" />

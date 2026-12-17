@@ -269,7 +269,6 @@ export function Header({ locale, nav, ui, divisions, catalogueLabel, catalogueLi
                 {divisions.map((d, i) => (
                   <motion.li key={d.id} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.12 + 0.05 * i, duration: 0.5, ease }}>
                     <Link href={L(d.href)} onClick={closeMenus} className="block rounded-2xl border border-line bg-white px-4 py-3.5">
-                      <span className="block text-[0.6875rem] text-gold">{d.n}</span>
                       <span className="block font-serif text-lg leading-snug text-navy">{d.name}</span>
                     </Link>
                   </motion.li>

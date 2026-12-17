@@ -55,14 +55,14 @@ export function AiSolutionsBrowser({ solutions, areas, groups, labels, enquiryHr
       </p>
       {shown.length === 0 && <p className="py-12 text-base text-navy/60">{labels.noResults}</p>}
 
-      {groups.map((g, gi) => {
+      {groups.map((g) => {
         const items = shown.filter((s) => s.group === g.id);
         if (!items.length) return null;
         return (
           <div key={g.id} className="mt-12 md:mt-16">
             <div className="grid gap-4 border-t border-navy pt-6 lg:grid-cols-12 lg:gap-x-10">
               <div className="lg:col-span-5">
-                <p className={`${cap} text-navy/50`}>{String(gi + 1).padStart(2, "0")} · {items.length}</p>
+                <p className={`${cap} text-navy/50`}>{items.length}</p>
                 <h3 className="mt-3 text-[clamp(1.5rem,1rem+1.6vw,2.5rem)] leading-[1.05] font-normal tracking-[-0.03em]">{g.title}</h3>
               </div>
               {g.lead && <p className="max-w-xl text-[0.9375rem] leading-relaxed text-navy/70 lg:col-span-6 lg:col-start-7">{g.lead}</p>}

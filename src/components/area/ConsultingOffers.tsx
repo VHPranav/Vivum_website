@@ -54,12 +54,12 @@ export function ConsultingOffers({ content }: { content: Content }) {
           <span className="col-span-5">{L.colArea}</span>
           <span className="col-span-7">{L.colOffer}</span>
         </div>
-        {consulting.services.categories.map((category, index) => {
+        {consulting.services.categories.map((category) => {
           const offer = featuredConsultingOffers.find((item) => item.category === category.id);
           return (
             <article key={category.id} id={category.id} className="scroll-mt-24 border-b border-line py-8 md:py-10">
               <div className="grid grid-cols-1 gap-4 md:grid-cols-12 md:gap-x-10">
-                <h3 className="text-[1.75rem] leading-[1.05] font-medium tracking-[-0.015em] md:col-span-5 md:max-w-[14ch] md:text-[clamp(1.5rem,0.6rem+1.6vw,2.25rem)]"><span className="mb-3 block text-[0.675rem] font-medium tracking-[0.02em] text-navy/50 tabular-nums">{String(index + 1).padStart(2, "0")}</span>{category.name}</h3>
+                <h3 className="text-[1.75rem] leading-[1.05] font-medium tracking-[-0.015em] md:col-span-5 md:max-w-[14ch] md:text-[clamp(1.5rem,0.6rem+1.6vw,2.25rem)]">{category.name}</h3>
                 {offer && (
                   <div className="md:col-span-7">
                     <h4 className="text-[1.25rem] leading-tight font-medium tracking-[-0.01em]">{offer.name}</h4>

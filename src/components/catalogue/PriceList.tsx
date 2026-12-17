@@ -12,12 +12,11 @@ export function PriceList({ c }: { c: Content }) {
           <p className="mt-6 max-w-sm text-[1.0625rem] leading-relaxed text-navy/75">{c.text.catalogue.pricesNote}</p>
         </div>
         <ul className="border-t border-navy lg:col-span-7">
-          {c.prices.items.map((i, k) => {
+          {c.prices.items.map((i) => {
             const price = priceOf(c, i.id);
             const set = price !== PRICE_ON_REQUEST;
             return (
-              <li key={i.id} className="group grid grid-cols-[auto_minmax(0,1fr)_auto] items-baseline gap-x-5 border-b border-line py-5 transition-colors hover:bg-mist md:px-3">
-                <span className="text-[0.675rem] font-medium tracking-[0.02em] text-navy/45 tabular-nums">{String(k + 1).padStart(2, "0")}</span>
+              <li key={i.id} className="group grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-5 border-b border-line py-5 transition-colors hover:bg-mist md:px-3">
                 <span className="text-[1.0625rem] leading-snug">{i.label}</span>
                 <span className={set ? "text-[1.25rem] font-medium tabular-nums" : "text-[0.8125rem] text-navy/55"}>{price}</span>
               </li>

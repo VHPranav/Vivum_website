@@ -6,7 +6,6 @@ import { Arrow } from "@/components/ui/Kit";
 import { Inline } from "./Inline";
 
 export type ServiceItem = { n: number; title: string; paras: string[]; bullets: string[] };
-const pad = (n: number) => String(n).padStart(2, "0");
 const cap = "text-[0.675rem] font-medium tracking-[0.02em] uppercase";
 
 /**
@@ -34,8 +33,7 @@ export function ServiceExplorer({ items, labels }: { items: ServiceItem[]; label
                 className={`flex h-full min-h-[11rem] w-full flex-col justify-between gap-6 p-5 text-left transition-colors md:p-7 ${on ? "bg-navy text-white" : "text-navy hover:bg-mist"}`}
               >
                 <span>
-                  <span className={`block ${cap} ${on ? "text-white/70" : "text-navy/50"}`}>{pad(it.n)}</span>
-                  <span className="mt-5 block text-[clamp(1.25rem,1rem+0.8vw,1.75rem)] leading-tight tracking-[-0.02em]">{it.title}</span>
+                  <span className="block text-[clamp(1.25rem,1rem+0.8vw,1.75rem)] leading-tight tracking-[-0.02em]">{it.title}</span>
                 </span>
                 <span aria-hidden className={`grid h-7 w-7 place-items-center border text-base leading-none transition-transform ${on ? "rotate-45 border-white/50" : "border-navy/30"}`}>+</span>
               </button>
@@ -48,7 +46,7 @@ export function ServiceExplorer({ items, labels }: { items: ServiceItem[]; label
 
       <article key={cur.n} id="service-detail" aria-live="polite" className="fade-rise mt-px border border-t-0 border-line bg-white p-6 text-navy md:p-10 lg:grid lg:grid-cols-12 lg:gap-x-10">
         <div className="lg:col-span-5">
-          <p className={`${cap} text-navy/50`}>{pad(cur.n)} / {labels.services}</p>
+          <p className={`${cap} text-navy/50`}>{labels.services}</p>
           <h3 className="mt-4 text-[clamp(1.75rem,1rem+2.4vw,3.25rem)] leading-[1.02] font-normal tracking-[-0.035em]">{cur.title}</h3>
         </div>
         <div className="mt-8 lg:col-span-7 lg:mt-0">

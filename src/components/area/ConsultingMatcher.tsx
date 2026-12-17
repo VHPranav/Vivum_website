@@ -30,7 +30,7 @@ export function ConsultingMatcher({ content }: { content: Content }) {
                   className="group flex h-full min-h-[12rem] flex-col gap-8 p-6 transition-colors hover:bg-navy hover:text-white focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-navy md:min-h-[14rem] md:p-8"
                 >
                   <span className="flex items-center justify-between text-[0.675rem] font-medium tracking-[0.02em] uppercase">
-                    <span><span className="text-navy/50 tabular-nums group-hover:text-white/60">{String(i + 1).padStart(2, "0")}</span><span className="mx-3 text-navy/30 group-hover:text-white/40">/</span>{row.group}</span>
+                    <span>{row.group}</span>
                   </span>
                   <span className={`block max-w-[28ch] flex-1 leading-[1.08] font-normal tracking-[-0.025em] ${wide ? "text-[clamp(1.5rem,1rem+1.4vw,2.25rem)]" : "text-[1.25rem] md:text-[1.375rem]"}`}>{row.problem}</span>
                   <span className="flex items-end justify-between gap-4 border-t border-line pt-4 text-[0.875rem] leading-snug font-medium group-hover:border-white/25">

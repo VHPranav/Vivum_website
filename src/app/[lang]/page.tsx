@@ -31,7 +31,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
       <WhyGrid label={h.why.label} title={h.why.title} items={h.why.items} />
       <NetworkWheel network={h.network} text={c.text.home} />
       <UpcomingEvents events={events} title={c.text.home.eventsTitle} />
-      <ContactSection c={c} locale={lang} head={{ label: c.text.home.contactLabel, title: c.text.home.contactTitle, lede: c.text.home.contactLede }} />
+      <ContactSection c={c} locale={lang} medium head={{ label: c.text.home.contactLabel, title: c.text.home.contactTitle, lede: c.text.home.contactLede }} />
     </>
   );
 }

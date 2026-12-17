@@ -44,16 +44,19 @@ export function FactsGrid({ locale, facts, text }: { locale: Locale; facts: Cont
 
 /**
  * Why work with us (Tresmares "grid numbers — vertical"): sticky label and heading on the left,
- * two staggered columns of outlined cards on the right, each with a large serif numeral, the
- * benefit title and a short line of detail. Cards rise in as they arrive; on phones they stack.
+ * two staggered columns of outlined cards on the right, each with a small line icon (no
+ * decorative numbering, 16 Dec review), the benefit title and a short line of detail.
  */
 export function WhyGrid({ label, title, items }: { label: string; title: string; items: { title: string; body: string }[] }) {
-  const cards = items.map((it, i) => ({ ...it, n: String(i + 1).padStart(2, "0") }));
+  const cards = items.map((it, i) => ({ ...it, icon: whyIcon(it.title, i) }));
   const card = (c: (typeof cards)[number]) => (
-    <li key={c.title} data-rise className="-mt-px flex min-h-[13rem] flex-col justify-between gap-8 border border-line bg-paper p-5 md:aspect-[4/5] md:min-h-0 md:p-6">
-      <span aria-hidden="true" className="font-serif text-[clamp(2.4rem,1.2rem+3vw,4.5rem)] leading-none font-light tracking-[-0.02em] text-green-deep">{c.n}</span>
-      <div>
-        <h3 className="text-base leading-snug font-semibold text-ink md:text-lg">{c.title}</h3>
+    <li key={c.title} data-rise className="relative -mt-px flex min-h-[11rem] flex-col justify-end gap-8 overflow-hidden border border-line bg-paper p-5 md:min-h-[15rem] md:p-6">
+      {/* Large embossed line icon (same colour as the card, raised by light and shadow), half of it running off the top-right corner. */}
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.4} strokeLinecap="round" strokeLinejoin="round" className="pointer-events-none absolute -top-[2.75rem] -right-[2.75rem] h-[10rem] w-[10rem] text-paper [filter:drop-shadow(-1px_-1px_1px_rgba(255,255,255,0.95))_drop-shadow(2px_2px_2px_rgba(20,32,54,0.2))] md:-top-[3.75rem] md:-right-[3.75rem] md:h-[14rem] md:w-[14rem]">
+        {c.icon}
+      </svg>
+      <div className="relative">
+        <h3 className="text-base leading-snug font-medium text-ink md:text-lg">{c.title}</h3>
         <p className="mt-2 text-sm leading-relaxed text-muted">{c.body}</p>
       </div>
     </li>
@@ -67,14 +70,14 @@ export function WhyGrid({ label, title, items }: { label: string; title: string;
               <span className="h-1.5 w-1.5 rounded-full bg-green" aria-hidden />
               {label}
             </p>
-            <h2 id="why-title" className="display-m mt-5 text-balance text-navy">{title}</h2>
+            <h2 id="why-title" className="display-m mt-5 text-balance !font-medium text-navy">{title}</h2>
           </div>
         </div>
         <Rise className="lg:col-span-6 lg:col-start-7">
           <ul className="grid grid-cols-1 md:hidden">{cards.map(card)}</ul>
           <div className="hidden grid-cols-2 md:grid">
             <ul className="flex flex-col">{cards.filter((_, i) => i % 2 === 0).map(card)}</ul>
-            <ul className="-ml-px flex flex-col pt-[62.5%]">{cards.filter((_, i) => i % 2 === 1).map(card)}</ul>
+            <ul className="-ml-px flex flex-col justify-center">{cards.filter((_, i) => i % 2 === 1).map(card)}</ul>
           </div>
         </Rise>
       </div>
@@ -192,7 +195,7 @@ export function PeopleRow({ people }: { people: Content["home"]["people"] }) {
   return (
     <section id="team" aria-labelledby="people-statement" className="scroll-mt-20 bg-paper pt-[13.333vw] pb-[0.417vw]">
       <div className="container-page text-center">
-        <FillText as="h2" id="people-statement" className="mx-auto max-w-[24ch] font-serif text-[clamp(2rem,1rem+2.9vw,3.6rem)] leading-[1.05] font-light tracking-[-0.02em] text-navy">
+        <FillText as="h2" id="people-statement" className="mx-auto max-w-[24ch] font-serif text-[clamp(2rem,1rem+2.9vw,3.6rem)] leading-[1.05] font-medium tracking-[-0.02em] text-navy">
           {people.statement}
         </FillText>
         <span aria-hidden className="mx-auto mt-[4vw] block h-1.5 w-1.5 rounded-full bg-green" />
@@ -222,4 +225,53 @@ export function PeopleRow({ people }: { people: Content["home"]["people"] }) {
       </div>
     </section>
   );
+}
+
+/** A line icon per benefit, chosen by its title (falls back by position if the wording changes). */
+function whyIcon(title: string, i: number) {
+  const icons = {
+    // Experienced leadership: a summit with a flag
+    lead: (
+      <>
+        <path d="M2.5 20 9 9l3.5 5.5L15 11l6.5 9z" />
+        <path d="M9 9V3.5l4 1.5-4 1.5" />
+      </>
+    ),
+    // Understanding of client needs: two overlapping circles (shared view)
+    listen: (
+      <>
+        <circle cx="9" cy="12" r="6" />
+        <circle cx="15" cy="12" r="6" />
+      </>
+    ),
+    // Access to relevant partners: a hub joined to four partners
+    partners: (
+      <>
+        <circle cx="12" cy="12" r="2.5" />
+        <circle cx="4.5" cy="4.5" r="1.8" />
+        <circle cx="19.5" cy="4.5" r="1.8" />
+        <circle cx="4.5" cy="19.5" r="1.8" />
+        <circle cx="19.5" cy="19.5" r="1.8" />
+        <path d="m6 6 4.2 4.2M18 6l-4.2 4.2M6 18l4.2-4.2M18 18l-4.2-4.2" />
+      </>
+    ),
+    // Practical support throughout: a lifebuoy
+    support: (
+      <>
+        <circle cx="12" cy="12" r="9" />
+        <circle cx="12" cy="12" r="4" />
+        <path d="m5.6 5.6 3.6 3.6M18.4 5.6l-3.6 3.6M5.6 18.4l3.6-3.6M18.4 18.4l-3.6-3.6" />
+      </>
+    ),
+    // Transparent scope and fees: a magnifying glass
+    scope: (
+      <>
+        <circle cx="10.5" cy="10.5" r="6.5" />
+        <path d="m15.5 15.5 5 5" />
+      </>
+    ),
+  };
+  const t = title.toLowerCase();
+  const key = t.includes("leader") ? "lead" : t.includes("understand") || t.includes("need") ? "listen" : t.includes("partner") ? "partners" : t.includes("support") ? "support" : t.includes("scope") || t.includes("fee") ? "scope" : (["lead", "listen", "partners", "support", "scope"] as const)[i % 5];
+  return icons[key as keyof typeof icons];
 }

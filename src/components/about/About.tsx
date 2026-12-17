@@ -84,8 +84,7 @@ export function Journey({ journey, locale }: { journey: A["journey"]; locale: Lo
               <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
                 <Image src={s.image} alt="" fill sizes="(min-width: 768px) 90vw, 100vw" quality={90} className="object-cover" />
               </div>
-              <p className="mt-5 text-sm text-green-deep">{s.n}</p>
-              <h3 className="mt-2 text-2xl leading-tight text-navy">{s.name}</h3>
+              <h3 className="mt-5 text-2xl leading-tight text-navy">{s.name}</h3>
               <ul className="mt-4 space-y-3 text-base leading-relaxed text-ink">
                 {s.points.map((p) => <li key={p}>{p}</li>)}
               </ul>
@@ -107,20 +106,6 @@ export function Journey({ journey, locale }: { journey: A["journey"]; locale: Lo
 
         <div className="container-page mt-[4svh] grid min-h-0 flex-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-5">
-            <div className="relative h-[clamp(5rem,2rem+9vw,11rem)] overflow-hidden">
-              <AnimatePresence mode="popLayout" initial={false}>
-                <motion.p
-                  key={step.n}
-                  initial={{ y: "100%" }}
-                  animate={{ y: "0%" }}
-                  exit={{ y: "-100%" }}
-                  transition={{ duration: 0.8, ease }}
-                  className="absolute inset-0 font-serif text-[clamp(5rem,2rem+9vw,11rem)] leading-none font-light tracking-[-0.02em] text-green-deep"
-                >
-                  {step.n}
-                </motion.p>
-              </AnimatePresence>
-            </div>
             <AnimatePresence mode="wait" initial={false}>
               <motion.div key={step.n} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.5, ease }}>
                 <h3 className="mt-4 font-serif text-[clamp(1.6rem,1rem+1.4vw,2.4rem)] leading-tight text-navy">{step.name}</h3>
@@ -156,7 +141,6 @@ export function Journey({ journey, locale }: { journey: A["journey"]; locale: Lo
                   <span data-bar className="block h-full w-full origin-left scale-x-0 bg-green-deep" />
                 </span>
                 <span className={`mt-3 flex items-baseline gap-2 text-[0.8125rem] transition-colors duration-500 md:text-sm ${k === i ? "text-navy" : "text-ink/45 group-hover:text-ink/75"}`}>
-                  <span className="font-serif text-xs text-gold">{s.n}</span>
                   {s.tab}
                 </span>
               </button>

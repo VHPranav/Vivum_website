@@ -37,7 +37,7 @@ export function EducationProgrammes({ content }: { content: Content }) {
 
         {programmes.length > 0 && (
           <ol className="mt-16 border-t border-navy md:mt-24">
-            {programmes.map((programme, i) => {
+            {programmes.map((programme) => {
               const facts = Object.entries({
                 [t.facts.level]: programme.level,
                 [t.facts.duration]: programme.duration,
@@ -57,7 +57,7 @@ export function EducationProgrammes({ content }: { content: Content }) {
               return (
                 <li key={`${programme.institution}:${programme.name}:${programme.level}`} className="grid gap-10 border-b border-line py-12 lg:grid-cols-12 lg:gap-x-10 lg:py-16">
                   <div className="lg:col-span-5">
-                    <p className="text-[0.675rem] font-medium tracking-[0.02em] uppercase"><span className="text-navy/50 tabular-nums">{String(i + 1).padStart(2, "0")}</span><span className="mx-3 text-navy/30">/</span>{[programme.institution, programme.location, programme.faculty].filter(Boolean).join(" · ")}</p>
+                    <p className="text-[0.675rem] font-medium tracking-[0.02em] uppercase">{[programme.institution, programme.location, programme.faculty].filter(Boolean).join(" · ")}</p>
                     <h3 className="mt-6 text-[clamp(2rem,1rem+2.6vw,3.75rem)] leading-[0.98] font-normal tracking-[-0.04em]">{programme.name}</h3>
                     <p className="mt-6 max-w-[30rem] text-[1.0625rem] leading-relaxed text-navy/80">{programme.overview}</p>
                     <div className="mt-8 flex flex-col items-start gap-3 text-sm font-medium">
@@ -92,7 +92,7 @@ export function EducationProgrammes({ content }: { content: Content }) {
             {reviewMode && (
               <li id="india-partner" className="grid scroll-mt-24 gap-6 py-12 lg:grid-cols-12 lg:gap-x-10 lg:py-14">
                 <div className="lg:col-span-5">
-                  <p className="text-[0.675rem] font-medium tracking-[0.02em] uppercase"><span className="text-navy/50 tabular-nums">{String(programmes.length + 1).padStart(2, "0")}</span><span className="mx-3 text-navy/30">/</span>{t.partnerLabel}</p>
+                  <p className="text-[0.675rem] font-medium tracking-[0.02em] uppercase">{t.partnerLabel}</p>
                   <h3 id="india-partner-title" className="mt-6 text-[clamp(1.75rem,1rem+1.8vw,2.75rem)] leading-[1] font-normal tracking-[-0.035em]">{t.partnerName}</h3>
                 </div>
                 <div className="flex flex-col gap-6 lg:col-span-6 lg:col-start-7">

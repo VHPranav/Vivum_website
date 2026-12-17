@@ -31,10 +31,9 @@ export function LandingSections({ content, workforce, text: t }: { content: Land
           </div>
           <div className="lg:col-span-8">
             <div className={`grid gap-8 ${content.responsibilities.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3"}`}>
-              {content.responsibilities.map((item, index) => (
+              {content.responsibilities.map((item) => (
                 <div key={item.title} className="min-w-0 border-t border-navy/20 pt-5 md:pt-6">
-                  <span aria-hidden className="text-xs tabular-nums text-navy/40">0{index + 1}</span>
-                  <h3 className="mt-5 text-2xl leading-tight tracking-[-0.025em] text-navy">{item.title}</h3>
+                  <h3 className="text-2xl leading-tight tracking-[-0.025em] text-navy">{item.title}</h3>
                   <p className="mt-4 max-w-[34ch] text-base leading-relaxed text-navy/70">{item.body}</p>
                 </div>
               ))}

@@ -98,8 +98,8 @@ export function ModernBlocks({ blocks, c, skipSections = false }: { blocks: Cata
       {!skipSections && sections.map((s, i) => (
         <section key={i} aria-labelledby={`sec-${i}`} className="grid gap-6 border-t border-navy py-10 lg:grid-cols-12 lg:gap-x-10 md:py-14">
           <div className="lg:col-span-4">
-            <p className={`${cap} text-navy/50`}>{String(s.numbered ? s.n : i + 1).padStart(2, "0")}</p>
-            <h2 id={`sec-${i}`} className={`mt-4 ${heading}`}>{s.title}</h2>
+            {s.numbered && <p className={`${cap} mb-4 text-navy/50`}>{String(s.n).padStart(2, "0")}</p>}
+            <h2 id={`sec-${i}`} className={heading}>{s.title}</h2>
           </div>
           <div className="space-y-6 lg:col-span-8">{s.blocks.map((b, j) => <Block key={j} b={b} t={t} />)}</div>
         </section>

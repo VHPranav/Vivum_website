@@ -65,7 +65,7 @@ export function TrainingExplorer({ courses, labels, terms }: { courses: readonly
                 onClick={() => choose(k)}
                 className={`group flex h-full min-h-[10rem] w-full flex-col sm:min-h-[13rem] justify-between p-5 text-left transition-colors duration-500 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-navy md:p-6 ${on ? "bg-navy text-white" : "hover:bg-mist"}`}
               >
-                <span className={`block ${cap} ${on ? "text-white/70" : "text-navy/55"}`}>{pad(k + 1)} / {x.duration}</span>
+                <span className={`block ${cap} ${on ? "text-white/70" : "text-navy/55"}`}>{x.duration}</span>
                 <span className="mt-8 block text-[clamp(1.35rem,1rem+0.75vw,1.75rem)] leading-[1.1] font-normal tracking-[-0.03em]">{x.name}</span>
                 <span aria-hidden className={`mt-6 flex size-6 items-center justify-center border text-base leading-none transition-transform duration-500 ${on ? "rotate-45 border-white/50" : "border-navy/30 group-hover:border-navy"}`}>+</span>
               </button>

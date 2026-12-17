@@ -23,7 +23,6 @@ export function CatalogueTabs({ c, locale, current }: { c: Content; locale: Loca
                 aria-current={on ? "page" : undefined}
                 className={`flex h-full min-h-[6.5rem] flex-col justify-between gap-5 p-4 transition-colors md:p-5 ${on ? "bg-navy text-white" : "text-navy hover:bg-mist"}`}
               >
-                <span className={`text-[0.675rem] font-medium tracking-[0.02em] uppercase ${on ? "text-white/70" : "text-navy/50"}`}>{it.n}</span>
                 <span className="text-[0.9375rem] leading-snug font-medium">{it.label}</span>
               </Link>
             </li>

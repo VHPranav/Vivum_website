@@ -39,9 +39,8 @@ export default async function LegalPage({ params }: PageProps<"/[lang]/[legal]">
           <Link href={localePath(lang, "/contact")} className="link-u mt-8 inline-block text-sm font-medium">{text.legal.contactLink}</Link>
         </div>
         <ol className="border-t border-navy lg:col-span-6 lg:col-start-7">
-          {page.sections.map(({ title, body }, i) => (
-            <li key={title} className="grid gap-2 border-b border-line py-6 md:grid-cols-[3rem_minmax(0,1fr)] md:gap-x-4">
-              <span className="text-[0.675rem] font-medium text-navy/50 tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+          {page.sections.map(({ title, body }) => (
+            <li key={title} className="grid gap-2 border-b border-line py-6 ">
               <section>
                 <h2 className="text-[1.125rem] leading-tight font-medium tracking-[-0.01em]">{title}</h2>
                 <p className="mt-3 text-[0.9375rem] leading-relaxed text-navy/80">{body}</p>

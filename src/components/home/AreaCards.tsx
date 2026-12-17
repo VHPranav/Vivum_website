@@ -40,7 +40,7 @@ export function AreaCards({
     >
       <div className="container-page mb-10 md:mb-14">
         <div className="max-w-3xl">
-          <h2 id="services-title" className="heading-section text-navy">
+          <h2 id="services-title" className="heading-section !font-medium text-navy">
             {label}
           </h2>
           <p className="mt-4 text-base leading-relaxed text-muted md:text-lg">
@@ -75,7 +75,7 @@ export function AreaCards({
               </div>
               {/* Text below the image; the panel turns navy on hover. */}
               <div className="flex flex-1 flex-col border-b border-line p-6 md:p-7">
-                <h3 className="font-serif text-[1.5rem] leading-[1.15] font-normal transition-colors duration-500 group-hover:text-white group-focus-visible:text-white md:text-[1.5rem]">
+                <h3 className="font-serif text-[1.5rem] leading-[1.15] font-medium transition-colors duration-500 group-hover:text-white group-focus-visible:text-white md:text-[1.5rem]">
                   {d.name}
                 </h3>
                 <p className="mt-3 max-w-[40ch] text-[0.9375rem] leading-relaxed text-ink/80 transition-colors duration-500 group-hover:text-white/85 group-focus-visible:text-white/85">

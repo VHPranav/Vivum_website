@@ -57,12 +57,11 @@ export function ModernPageView({ c, locale, page, categoryId, currentNav, enquir
           <section aria-labelledby="more" className="mt-16 md:mt-24">
             <h2 id="more" className="text-[0.675rem] font-medium tracking-[0.02em] text-navy/50 uppercase">{c.text.catalogue.moreIn} {category?.name}</h2>
             <ul className="mt-5 grid gap-px border border-line bg-line sm:grid-cols-2">
-              {siblings.map((p, k) => (
+              {siblings.map((p) => (
                 <li key={p.slug} className="bg-white">
                   <Link href={localePath(locale, p.slug === category?.id ? category.path : `${category?.path}/${p.slug}`)} className="group flex min-h-[9rem] items-end justify-between gap-6 p-6 text-navy transition-colors hover:bg-navy hover:text-white md:p-8">
                     <span>
-                      <span className="block text-[0.675rem] font-medium tracking-[0.02em] uppercase opacity-60">{String(k + 1).padStart(2, "0")}</span>
-                      <span className="mt-3 block text-[1.375rem] leading-tight tracking-[-0.02em]">{p.title}</span>
+                      <span className="block text-[1.375rem] leading-tight tracking-[-0.02em]">{p.title}</span>
                     </span>
                     <Arrow className="h-3 w-5 shrink-0 transition-transform group-hover:translate-x-1" />
                   </Link>

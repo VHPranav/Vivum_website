@@ -25,6 +25,7 @@ export function ContactSection({
   defaultDuration,
   marquee,
   as = "h2",
+  medium = false,
 }: {
   c: Content;
   locale: Locale;
@@ -37,6 +38,8 @@ export function ContactSection({
   defaultDuration?: string;
   marquee?: string;
   as?: "h1" | "h2";
+  /** Medium-weight heading, as on the homepage. */
+  medium?: boolean;
 }) {
   const id = kind === "general" ? "contact" : "enquiry";
   const titleId = `${id}-title`;
@@ -54,7 +57,7 @@ export function ContactSection({
             <span className="h-1.5 w-1.5 rounded-full bg-navy" aria-hidden />
             {head.label}
           </p>
-          <SplitLines as={as} id={titleId} tabIndex={-1} className={`${as === "h1" ? "display-l" : "display-m"} mt-5 text-navy`}>
+          <SplitLines as={as} id={titleId} tabIndex={-1} className={`${as === "h1" ? "display-l" : "display-m"} mt-5 text-navy ${medium ? "!font-medium" : ""}`}>
             {head.title}
           </SplitLines>
           <p className="mt-5 text-base leading-relaxed text-muted">{head.lede}</p>
