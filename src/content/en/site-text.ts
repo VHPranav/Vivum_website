@@ -64,6 +64,7 @@ export const siteText = {
   },
   areaEnquiry: {
     defaultTitle: "Let’s discuss your next step.",
+    audience: "Who is it for?",
   },
   wellness: {
     idealFor: "Ideal for",
@@ -84,6 +85,26 @@ export const siteText = {
     readMore: "More about this programme",
   },
   catalogue: {
+    serviceIntros: [
+      {
+        id: "eu-projects",
+        offer: "We help you find suitable EU and other funding calls, prepare applications and manage funded projects through to completion.",
+        audience: "Organisations and project teams looking for funding, preparing an application or managing a funded project.",
+        enquiryLabel: "Discuss your project",
+      },
+      {
+        id: "marketing-communications",
+        offer: "We develop marketing strategies, create content and run campaigns. We also help teams communicate project results.",
+        audience: "Businesses and project teams that need help reaching their audience, building their brand or communicating the results of a funded project.",
+        enquiryLabel: "Discuss your marketing needs",
+      },
+      {
+        id: "data-protection",
+        offer: "We review how you handle personal data, identify gaps and help your team put data protection measures into practice.",
+        audience: "Organisations operating in Montenegro that handle personal data and need help assessing gaps, reviewing an action plan or implementing it.",
+        enquiryLabel: "Discuss data protection",
+      },
+    ],
     categoriesLabel: "Service catalogue",
     /** Heading of the consulting catalogue group in the menu and footer (Sandra, 16 Dec, item 1.2). */
     groupLabel: "Business Transformation & Executive Advisory",
@@ -227,6 +248,13 @@ export const siteText = {
   forms: {
     selectOption: "Select an option",
     stepsLabel: "Steps",
+    questionOf: "Question {n} of {total}",
+    moreDetails: "A few more details",
+    continue: "Continue",
+    skip: "Skip",
+    yourSelection: "Your selection:",
+    back: "Back",
+    restored: "We kept the answers you started earlier.",
     steps: ["Area", "Your details", "Your message"],
     chooseArea: "Please choose an area.",
     emailInvalid: "Please enter a valid email address.",
