@@ -7,6 +7,8 @@ import type { Locale } from "@/i18n/config";
 import { localePath } from "@/i18n/config";
 import type { SearchEntry } from "@/lib/search-index";
 import type { Content } from "@/content";
+import { Orb } from "./Orb";
+import { orbLabel } from "./orb-style";
 
 type Text = Content["text"]["search"];
 
@@ -44,7 +46,13 @@ function Glass({ className = "h-[18px] w-[18px]" }: { className?: string }) {
 }
 
 /** Search button plus a full-screen search panel (16 Dec review 1.5). `variant="menu"` is the mobile-menu row. */
-export function Search({ locale, index, text, variant = "header", onNavigate }: { locale: Locale; index: SearchEntry[]; text: Text; variant?: "header" | "menu"; onNavigate?: () => void }) {
+type Props = { locale: Locale; index: SearchEntry[]; text: Text; variant?: "header" | "menu" | "orb"; onNavigate?: () => void };
+
+export function Search(props: Props) {
+  return props.variant === "orb" ? <OrbSearch locale={props.locale} index={props.index} text={props.text} /> : <SearchPanel {...props} />;
+}
+
+function SearchPanel({ locale, index, text, variant = "header", onNavigate }: Props) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const input = useRef<HTMLInputElement>(null);
@@ -70,7 +78,7 @@ export function Search({ locale, index, text, variant = "header", onNavigate }: 
 
   // Ctrl/Cmd + K opens search from anywhere (header instance only, so it is registered once).
   useEffect(() => {
-    if (variant !== "header") return;
+    if (variant === "menu") return;
     const onKey = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
@@ -160,5 +168,120 @@ export function Search({ locale, index, text, variant = "header", onNavigate }: 
           document.body,
         )}
     </>
+  );
+}
+
+/**
+ * The floating orb: click (or Ctrl/Cmd + K) and it stretches into a search box in place,
+ * with results opening just above it. No separate page or overlay.
+ */
+function OrbSearch({ locale, index, text }: { locale: Locale; index: SearchEntry[]; text: Text }) {
+  const [open, setOpen] = useState(false);
+  const [query, setQuery] = useState("");
+  const box = useRef<HTMLDivElement>(null);
+  const input = useRef<HTMLInputElement>(null);
+  const listId = useId();
+  const results = useMemo(() => find(index, query), [index, query]);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setOpen(true);
+      }
+      if (e.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    const t = window.setTimeout(() => input.current?.focus(), 60);
+    const onDown = (e: PointerEvent) => {
+      if (box.current && !box.current.contains(e.target as Node)) setOpen(false);
+    };
+    document.addEventListener("pointerdown", onDown);
+    return () => {
+      window.clearTimeout(t);
+      document.removeEventListener("pointerdown", onDown);
+    };
+  }, [open]);
+
+  const done = () => {
+    setOpen(false);
+    setQuery("");
+  };
+  const showPanel = open && query.trim().length > 0;
+
+  return (
+    <div ref={box} className="pointer-events-auto relative">
+      {showPanel && (
+        <div id={listId} className="absolute right-0 bottom-full mb-3 max-h-[min(60vh,32rem)] w-[min(26rem,calc(100vw-2rem))] overflow-y-auto border border-navy/10 bg-white shadow-[0_12px_40px_rgba(11,29,58,0.18)]" data-lenis-prevent aria-live="polite">
+          {results.length === 0 ? (
+            <p className="p-4 text-[0.875rem] text-ink/70">{text.noResults}</p>
+          ) : (
+            <ul>
+              {results.map((r) => (
+                <li key={`${r.href}|${r.title}`} className="border-b border-line last:border-b-0">
+                  <Link href={localePath(locale, r.href)} onClick={done} className="group block px-4 py-3 transition-colors hover:bg-cream/70 focus-visible:bg-cream/70">
+                    <span className="block text-[0.625rem] tracking-[0.02em] text-ink/50 uppercase">{r.section}</span>
+                    <span className="mt-0.5 flex items-center gap-2 text-[0.9375rem] font-medium text-ink">
+                      {r.title}
+                      <svg aria-hidden="true" viewBox="0 0 14 14" className="size-3 shrink-0 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" strokeWidth={1.3}>
+                        <path d="M1 7h12m-4.5-4.5L13 7l-4.5 4.5" />
+                      </svg>
+                    </span>
+                    {r.description && <span className="mt-0.5 block text-[0.8125rem] leading-snug text-ink/65">{r.description}</span>}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      )}
+      {open && !query.trim() && (
+        <p className="absolute right-0 bottom-full mb-3 w-[min(26rem,calc(100vw-2rem))] border border-navy/10 bg-white px-4 py-3 text-[0.8125rem] text-ink/60 shadow-[0_12px_40px_rgba(11,29,58,0.12)]">{text.hint}</p>
+      )}
+
+      <div
+        className={`flex h-14 items-center justify-end overflow-hidden rounded-full border border-navy/10 bg-white pr-[5px] shadow-[0_6px_20px_rgba(11,29,58,0.18)] motion-safe:transition-[width] motion-safe:duration-300 ${open ? "w-[min(26rem,calc(100vw-2rem))]" : "group w-14 hover:w-40"}`}
+      >
+        {open ? (
+          <label className="flex min-w-0 flex-1 items-center pl-5">
+            <span className="sr-only">{text.title}</span>
+            <input
+              ref={input}
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder={text.placeholder}
+              autoComplete="off"
+              aria-controls={listId}
+              className="w-full bg-transparent text-[0.9375rem] text-ink outline-none placeholder:text-ink/40"
+            />
+          </label>
+        ) : (
+          <span aria-hidden className={orbLabel}>{text.open}</span>
+        )}
+        <button
+          type="button"
+          onClick={() => (open ? (query ? setQuery("") : setOpen(false)) : setOpen(true))}
+          aria-label={open ? text.close : text.open}
+          aria-expanded={open}
+          title={open ? text.close : text.open}
+          className="relative grid h-11 w-11 shrink-0 place-items-center rounded-full"
+        >
+          <Orb size={40} />
+          {open ? (
+            <svg aria-hidden="true" viewBox="0 0 24 24" className="absolute h-3.5 w-3.5 text-navy" fill="none" stroke="currentColor" strokeWidth={2}>
+              <path d="M6 6l12 12M18 6 6 18" />
+            </svg>
+          ) : (
+            <Glass className="absolute h-3.5 w-3.5 text-navy" />
+          )}
+        </button>
+      </div>
+    </div>
   );
 }

@@ -156,9 +156,6 @@ export function Header({ locale, nav, ui, divisions, catalogueLabel, catalogueLi
           </nav>
 
           <div className="flex items-stretch">
-            <div className="flex items-center border-l border-line px-3 text-navy sm:px-5">
-              <Search locale={locale} index={searchIndex} text={searchText} />
-            </div>
             <LanguageSwitch locale={locale} pathname={pathname} ui={ui} className="hidden items-center border-l border-line px-9 xl:flex" />
             <Link
               href={L("/contact")}

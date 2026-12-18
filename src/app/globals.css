@@ -69,6 +69,14 @@ body {
   outline-offset: 3px;
   border-radius: 4px;
 }
+/* No blue box around text fields when typing: the field's own border shows where you are.
+   (Browsers treat every focused text field as focus-visible, even after a mouse click.) */
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+[contenteditable]:focus-visible {
+  outline: none;
+}
 
 @utility eyebrow {
   font-family: var(--font-sans);

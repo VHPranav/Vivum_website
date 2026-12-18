@@ -1,5 +1,5 @@
 import { buildSearchIndex } from "@/lib/search-index";
-import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
+import { FloatingOrbs } from "@/components/FloatingWhatsApp";
 import { Analytics } from "@/components/Analytics";
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
@@ -69,6 +69,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
   if (!isLocale(lang)) notFound();
   const c = await getContent(lang);
 
+  const searchIndex = buildSearchIndex(c);
   const catalogueLinks = [
     // Grouped under Business Transformation & Executive Advisory, whose own page is the division tile above.
     ...c.catalogue.categories.filter((x) => x.path !== "/consulting").map((x) => ({ label: x.navLabel, href: x.path, n: x.segment })),
@@ -84,7 +85,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
       </head>
       <body>
         <SmoothScroll>
-          <Header locale={lang} nav={c.nav} ui={c.ui} divisions={c.divisions} catalogueLabel={c.text.catalogue.groupLabel} catalogueLinks={catalogueLinks} searchIndex={buildSearchIndex(c)} searchText={c.text.search} />
+          <Header locale={lang} nav={c.nav} ui={c.ui} divisions={c.divisions} catalogueLabel={c.text.catalogue.groupLabel} catalogueLinks={catalogueLinks} searchIndex={searchIndex} searchText={c.text.search} />
           <main id="main">{children}</main>
           <Footer
             locale={lang}
@@ -95,7 +96,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
             groupLabel={c.text.catalogue.groupLabel}
             groupLinks={catalogueLinks}
           />
-          <FloatingWhatsApp text={c.text.site} />
+          <FloatingOrbs text={c.text.site} locale={lang} searchIndex={searchIndex} searchText={c.text.search} />
           <Analytics containerId={!reviewMode && containerId && /^GTM-[A-Z0-9]+$/.test(containerId) ? containerId : null} text={c.text.site} />
         </SmoothScroll>
       </body>
