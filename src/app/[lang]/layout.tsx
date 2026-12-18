@@ -1,3 +1,4 @@
+import { buildSearchIndex } from "@/lib/search-index";
 import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
 import { Analytics } from "@/components/Analytics";
 import type { Metadata, Viewport } from "next";
@@ -83,7 +84,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
       </head>
       <body>
         <SmoothScroll>
-          <Header locale={lang} nav={c.nav} ui={c.ui} divisions={c.divisions} catalogueLabel={c.text.catalogue.groupLabel} catalogueLinks={catalogueLinks} />
+          <Header locale={lang} nav={c.nav} ui={c.ui} divisions={c.divisions} catalogueLabel={c.text.catalogue.groupLabel} catalogueLinks={catalogueLinks} searchIndex={buildSearchIndex(c)} searchText={c.text.search} />
           <main id="main">{children}</main>
           <Footer
             locale={lang}

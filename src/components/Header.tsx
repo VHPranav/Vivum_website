@@ -5,6 +5,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
+import { Search } from "./Search";
+import type { SearchEntry } from "@/lib/search-index";
 import { localeLabels, localePath, locales, plannedLocales, switchLocalePath, type Locale } from "@/i18n/config";
 import type { Content } from "@/content";
 import { useLenis } from "./SmoothScroll";
@@ -14,10 +16,10 @@ import { AreaSymbol } from "./AreaSymbol";
 
 /** A catalogue entry in the menu: categories carry their segment (used only to style them apart from the extras, AI Solutions and Pricing; never shown). */
 type CatalogueLink = { label: string; href: string; n?: string };
-type Props = { locale: Locale; nav: Content["nav"]; ui: Content["ui"]; divisions: Content["divisions"]; catalogueLabel: string; catalogueLinks: CatalogueLink[] };
+type Props = { locale: Locale; nav: Content["nav"]; ui: Content["ui"]; divisions: Content["divisions"]; catalogueLabel: string; catalogueLinks: CatalogueLink[]; searchIndex: SearchEntry[]; searchText: Content["text"]["search"] };
 const ease = [0.22, 1, 0.36, 1] as const;
 
-export function Header({ locale, nav, ui, divisions, catalogueLabel, catalogueLinks }: Props) {
+export function Header({ locale, nav, ui, divisions, catalogueLabel, catalogueLinks, searchIndex, searchText }: Props) {
   const pathname = usePathname();
   const lenis = useLenis();
   const [scrolled, setScrolled] = useState(false);
@@ -154,6 +156,9 @@ export function Header({ locale, nav, ui, divisions, catalogueLabel, catalogueLi
           </nav>
 
           <div className="flex items-stretch">
+            <div className="flex items-center border-l border-line px-3 text-navy sm:px-5">
+              <Search locale={locale} index={searchIndex} text={searchText} />
+            </div>
             <LanguageSwitch locale={locale} pathname={pathname} ui={ui} className="hidden items-center border-l border-line px-9 xl:flex" />
             <Link
               href={L("/contact")}
@@ -259,6 +264,9 @@ export function Header({ locale, nav, ui, divisions, catalogueLabel, catalogueLi
             data-lenis-prevent
           >
             <nav aria-label={ui.mobileNavLabel} className="container-page">
+              <div className="mb-6">
+                <Search locale={locale} index={searchIndex} text={searchText} variant="menu" onNavigate={closeMenus} />
+              </div>
               <ul>
                 {[nav.home, nav.about].map((item, i) => (
                   <MobileItem key={item.href} i={i} href={L(item.href)} label={item.label} active={isActive(item.href)} onSelect={closeMenus} />

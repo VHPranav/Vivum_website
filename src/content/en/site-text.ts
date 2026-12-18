@@ -336,6 +336,17 @@ export const siteText = {
     analyticsClose: "Close",
     contactEmailLabel: "Email",
   },
+  search: {
+    open: "Search",
+    title: "Search the VIVUM website",
+    placeholder: "Search services, programmes, partners…",
+    close: "Close search",
+    hint: "Try “AI readiness”, “tuition” or “AYUSH London”.",
+    noResults: "No results. Try a different word, or use the enquiry form and we will point you in the right direction.",
+    results: "results",
+    tuitionDescription: "Tuition depends on the programme and payment plan. Ask us through the Education enquiry form.",
+    sections: { pages: "Pages", areas: "Business areas", catalogue: "Service Catalogue", wellbeing: "Longevity & Wellbeing", education: "International Education", partners: "Partners" },
+  },
   contactDetails: {
     legalName: "VIVUM Group d.o.o.",
     phone: "+382 69 567 200",
