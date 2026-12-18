@@ -29,9 +29,9 @@ export function CatalogueIndex({ c, locale }: { c: Content; locale: Locale }) {
             const current = x.id === here.id;
             return (
               <li key={x.id} className="lg:flex-1 lg:transition-[flex] lg:duration-700 lg:ease-[cubic-bezier(0.22,1,0.36,1)] lg:hover:flex-[2.4] lg:focus-within:flex-[2.4]">
-                <Link href={localePath(locale, x.path)} aria-current={current ? "page" : undefined} className={`group relative flex h-full min-h-36 flex-col justify-between overflow-hidden rounded-2xl border border-line p-6 transition-colors duration-500 hover:border-navy md:p-7 ${tints[x.id] ?? "bg-white"} focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy`}>
-                  <span aria-hidden className="pointer-events-none absolute -right-4 -bottom-10 font-serif text-[11rem] leading-none font-light text-navy/[0.07] transition-transform duration-700 group-hover:-translate-y-3">{x.segment}</span>
-                  <span className="relative font-serif text-lg text-navy/60">{x.segment}</span>
+                <Link href={localePath(locale, x.path)} aria-current={current ? "page" : undefined} className={`group relative flex h-full min-h-36 flex-col justify-between overflow-hidden border border-line p-6 transition-colors duration-500 hover:border-navy md:p-7 ${tints[x.id] ?? "bg-white"} focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy`}>
+                  {/* 16 Dec review: no decorative 01–04 numbers on the category cards. */}
+                  <span aria-hidden />
                   <span className="relative">
                     <span className="block font-serif text-[clamp(1.5rem,1rem+1vw,2.25rem)] leading-[1.08] font-light">{x.name}</span>
                     <span className="mt-4 flex items-center gap-3 text-[0.8125rem] font-medium">
@@ -64,7 +64,7 @@ export function CatalogueIndex({ c, locale }: { c: Content; locale: Locale }) {
             { href: "/consulting/ai-solutions", label: c.aiSolutions.title },
             { href: "/consulting/pricing", label: c.prices.title },
           ].map((x) => (
-            <Link key={x.href} href={localePath(locale, x.href)} className="group flex items-center justify-between gap-6 rounded-2xl bg-navy p-7 text-white transition-colors duration-500 hover:bg-navy-deep md:p-9">
+            <Link key={x.href} href={localePath(locale, x.href)} className="group flex items-center justify-between gap-6 bg-navy p-7 text-white transition-colors duration-500 hover:bg-navy-deep md:p-9">
               <span className="font-serif text-[clamp(1.5rem,1rem+1.2vw,2.5rem)] leading-tight font-light">{x.label}</span>
               <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-white text-navy transition-transform duration-500 group-hover:translate-x-1"><Arrow className="h-3 w-4" /></span>
             </Link>

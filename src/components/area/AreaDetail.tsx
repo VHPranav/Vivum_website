@@ -65,8 +65,7 @@ function AreaHero({ page, image }: { page: AreaPage; image: string }) {
           </div>
           <h1
             id="area-title"
-            style={{ "--title-size": `${Math.min(8.5, 70 / (0.52 * Math.max(page.title[0].length, page.title[1].length))).toFixed(2)}vw` } as React.CSSProperties}
-            className="relative mx-auto max-w-full text-center text-[clamp(2.5rem,1rem+7vw,4.5rem)] leading-[0.98] font-medium tracking-[-0.04em] text-navy md:text-[length:var(--title-size)] md:leading-[0.9]"
+            className="relative mx-auto max-w-full text-center text-[clamp(2.5rem,1rem+5.4vw,6rem)] leading-[0.95] font-medium tracking-[-0.04em] text-navy"
           >
             <SplitLines as="span" on="load" delay={0.1} className="block">
               {page.title[0]}

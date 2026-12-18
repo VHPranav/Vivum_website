@@ -385,7 +385,7 @@ export function WellnessExperience({ w, t, locale }: { w: Wellness; t: WellnessT
         <div className="container-page">
           <SplitLines as="h2" id="wellness-cta-title" className="display-xl max-w-[12ch] text-navy">{w.ctaTitle}</SplitLines>
           <p className="mt-8 max-w-2xl text-xl leading-snug text-ink/80">{w.ctaLead}</p>
-          <a href="#enquiry" className="group/cta mt-10 inline-flex min-h-12 items-center gap-3 rounded-full bg-navy px-7 text-base font-medium text-white transition-colors hover:bg-navy-deep">
+          <a href="#enquiry" className="group/cta mt-10 inline-flex min-h-12 items-center gap-3 bg-navy px-7 text-base font-medium text-white transition-colors hover:bg-navy-deep">
             {t.cta}
             <Arrow className="h-3 w-4 transition-transform group-hover/cta:translate-x-1" />
           </a>

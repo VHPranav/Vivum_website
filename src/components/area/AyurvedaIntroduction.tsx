@@ -32,7 +32,7 @@ export function AyurvedaIntroduction({ content }: { content: Content }) {
             </div>
 
             <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm font-medium">
-              <a href="#pathways" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-navy px-5 py-2 text-white transition-colors hover:bg-navy-deep">
+              <a href="#pathways" className="inline-flex min-h-12 items-center gap-2 bg-navy px-6 py-2 text-white transition-colors hover:bg-navy-deep">
                 {t.clinicsLink} <Arrow className="h-4 w-4 shrink-0" />
               </a>
               <a href={t.overviewHref} className="link-u">
