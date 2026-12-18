@@ -5,10 +5,10 @@ export const consultingTraining = {
   intro: "Seven in-house courses, built on real situations from your company.",
   terms: [
     "In-house, up to 15 participants, including materials and follow-up",
-    "Open seminar: EUR 150–250 per participant per day",
+    "Open seminar: price on request",
     "Bundle of 3 trainings: 10% discount",
   ],
-  termsNote: "Indicative prices in EUR, excluding VAT, are in the price list. The final price is confirmed after an initial conversation.",
+  termsNote: "Prices are on request and confirmed in a written quotation after an initial conversation. See Pricing & Quotations.",
   courses: [
     {
       name: "Business Process Management (BPM)", duration: "2 days", interest: "process",

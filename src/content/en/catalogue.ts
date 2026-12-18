@@ -736,7 +736,7 @@ export const catalogue = {
         },
         {
           "type": "note",
-          "text": "Each programme is adapted to your organisation; the final proposal is prepared after an initial conversation. See the indicative price list."
+          "text": "Each programme is adapted to your organisation; the final proposal is prepared after an initial conversation. Prices are on Pricing & Quotations."
         }
       ]
     },
@@ -837,7 +837,7 @@ export const catalogue = {
         },
         {
           "type": "p",
-          "text": "**Customisation:** case studies from your industry, your tools and terminology, coaching during roll-out. Price: {price:extended-programme} — see the indicative price list."
+          "text": "**Customisation:** case studies from your industry, your tools and terminology, coaching during roll-out. Price: {price:extended-programme} — see Pricing & Quotations."
         }
       ]
     },

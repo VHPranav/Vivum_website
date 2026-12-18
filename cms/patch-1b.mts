@@ -47,6 +47,9 @@ const changes: Change[] = [
   { doc: "section-studyProgrammes-en", path: 'items[_key=="k0"].tuition', from: "Pending approval: the university’s Faculty of Tourism lists bachelor tuition of €1,500 a year if paid once, €1,600 in two instalments or €1,650 in multiple instalments.", to: "Tuition fees on request" },
   { doc: "section-partnersPage-en", path: 'items[_key=="k0"].profile.facts[_key=="k2"].v', from: "€1,500–1,650 a year", to: "Tuition fees on request" },
   { doc: "section-partnersPage-en", path: 'items[_key=="k0"].profile.facts[_key=="k2"].sub', from: "Depends on the payment plan. From the university’s website, pending approval", to: "Ask us through the enquiry form" },
+  // 16 Dec review 4.16: bespoke services are priced on request.
+  { doc: "section-consultingTraining-en", path: "terms[1]", from: "Open seminar: EUR 150–250 per participant per day", to: "Open seminar: price on request" },
+  { doc: "section-consultingTraining-en", path: "termsNote", from: "Indicative prices in EUR, excluding VAT, are in the price list. The final price is confirmed after an initial conversation.", to: "Prices are on request and confirmed in a written quotation after an initial conversation. See Pricing & Quotations." },
   // 16 Dec review 3.12: one public address.
   { doc: "section-siteText-en", path: "contactDetails.email", from: "sandrakordic8@gmail.com", to: "info@vivumgroup.me" },
   // 16 Dec review 4.17: VIVUM programmes lead, AYUSH shown as partner clinics.

@@ -140,7 +140,7 @@ export const siteText = {
     enquireSolution: "Enquire about",
     priceHeading: "Price",
     priceLabel: "Service",
-    pricesNote: "Indicative reference prices (EUR, excl. VAT) are published once VIVUM has confirmed them.",
+    pricesNote: "Each service shows Price on request until VIVUM publishes a reference price. Your final price is confirmed in a written quotation.",
   },
   landing: {
     howLabel: "How it works",
