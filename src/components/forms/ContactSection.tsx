@@ -1,3 +1,4 @@
+import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { localePath, type Locale } from "@/i18n/config";
 import Link from "next/link";
 import type { Content } from "@/content";
@@ -68,6 +69,7 @@ export function ContactSection({
                 <Link href={localePath(locale, "/workforce#enquiry")} className="link-u">{c.extras.workforceCta}</Link>
                 <Link href={localePath(locale, "/education#enquiry")} className="link-u">{c.text.contact.studyLink}</Link>
               </div>
+              <WhatsAppButton label={c.text.site.chatOnWhatsapp} className="mt-6" />
               <dl className="mt-10 divide-y divide-line border-y border-line text-sm">
                 {directRoutes.map((rid) => {
                   const email = displayEmail(rid, c.text.contactDetails.email);

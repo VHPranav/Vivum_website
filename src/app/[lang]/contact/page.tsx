@@ -1,3 +1,4 @@
+import { WhatsAppButton } from "@/components/WhatsAppButton";
 import type { Metadata } from "next";
 import { Hero } from "@/components/home/Hero";
 import { notFound } from "next/navigation";
@@ -80,6 +81,7 @@ export default async function ContactPage({
                 what you need. Your message goes straight to the right team, and
                 we reply in English or Montenegrin.
               </p>
+              <WhatsAppButton label={c.text.site.chatOnWhatsapp} className="mt-8" />
             </div>
           </div>
           <div className="min-w-0 lg:col-span-6 lg:col-start-6">

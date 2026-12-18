@@ -96,7 +96,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
             groupLabel={c.text.catalogue.groupLabel}
             groupLinks={catalogueLinks}
           />
-          <FloatingOrbs text={c.text.site} locale={lang} searchIndex={searchIndex} searchText={c.text.search} />
+          <FloatingOrbs text={c.text.site} />
           <Analytics containerId={!reviewMode && containerId && /^GTM-[A-Z0-9]+$/.test(containerId) ? containerId : null} text={c.text.site} />
         </SmoothScroll>
       </body>
