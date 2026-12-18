@@ -60,12 +60,19 @@ export async function submitEnquiry(_prev: FormState, formData: FormData): Promi
   if (Object.keys(errors).length) return { status: "error", errors, values };
 
   const route = routeFor(kind, values);
-  const summary = fields
-    .filter((f) => values[f.name])
-    .map((f) => ({ label: f.label, value: f.options?.find((o) => o.value === values[f.name])?.label ?? values[f.name] }));
+  // 16 Dec review 3.14: a readable source label leads the success message, email and database row.
+  const source = c.text.contactDetails.routes[route]?.team ?? route;
+  const page = String(formData.get("_page") ?? "").slice(0, 200);
+  const summary = [
+    { label: c.text.forms.submittedFrom, value: source },
+    ...(page.startsWith("/") ? [{ label: c.text.forms.page, value: page }] : []),
+    ...fields
+      .filter((f) => values[f.name])
+      .map((f) => ({ label: f.label, value: f.options?.find((o) => o.value === values[f.name])?.label ?? values[f.name] })),
+  ];
 
   try {
-    const result = await deliverEnquiry({ area: route, locale: lang, email: values.email, summary }, reviewMode);
+    const result = await deliverEnquiry({ area: route, locale: lang, email: values.email, source, summary }, reviewMode);
     return { status: "success", route, summary, preview: result.status === "preview", reference: result.status === "received" ? result.reference : undefined };
   } catch {
     return { status: "error", errors: { _form: "We could not receive your enquiry. Your details have not been submitted. Please try again or use a confirmed contact option." }, values };

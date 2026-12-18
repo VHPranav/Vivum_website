@@ -87,7 +87,8 @@ export function EnquiryForm({ kind, locale, fields, copy, submitLabel, routes, t
   }, [fields, text.moreDetails, text.aboutYou]);
 
   // One draft per page and form, so a wellbeing draft does not leak into a clinic page.
-  const draftKey = `vivum-enquiry:${usePathname()}:${kind}`;
+  const pathname = usePathname();
+  const draftKey = `vivum-enquiry:${pathname}:${kind}`;
   const [values, setValues] = useState<Record<string, string>>(preset);
   const [consent, setConsent] = useState(false);
   const [restored, setRestored] = useState(false);
@@ -186,7 +187,6 @@ export function EnquiryForm({ kind, locale, fields, copy, submitLabel, routes, t
         <p className="mt-4 text-sm text-ink">
           {copy.routedTo}: <strong className="font-medium">{r.team}</strong>
         </p>
-        {state.reference && <p className="mt-4 text-sm text-muted">Reference: {state.reference}</p>}
         <dl className="mt-6 text-sm">
           {state.summary.map((s) => (
             <div key={s.label} className="grid gap-1 py-3 sm:grid-cols-3">
@@ -256,6 +256,7 @@ export function EnquiryForm({ kind, locale, fields, copy, submitLabel, routes, t
     >
       <input type="hidden" name="_kind" value={kind} />
       <input type="hidden" name="_lang" value={locale} />
+      <input type="hidden" name="_page" value={pathname} />
       <input type="hidden" name="_t" defaultValue="0" />
       {/* Honeypot: hidden from people, tempting for bots. */}
       <div aria-hidden className="absolute -left-[9999px] h-px w-px overflow-hidden">

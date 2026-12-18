@@ -308,6 +308,8 @@ export const siteText = {
       supports: ["Choosing a programme", "Understanding entry requirements", "Preparing application documents", "Other or not sure yet"],
       messageHint: "Please do not include identity documents or document numbers.",
     },
+    submittedFrom: "Enquiry submitted from",
+    page: "Page",
     errors: {
       email: "Please enter a valid email address.",
       date: "Please enter a valid date.",

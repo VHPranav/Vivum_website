@@ -3,6 +3,8 @@ type Enquiry = {
   area: string;
   locale: string;
   email: string;
+  /** Readable origin, e.g. "International Education" (16 Dec review 3.14). */
+  source?: string;
   summary: { label: string; value: string }[];
 };
 
@@ -40,7 +42,14 @@ export async function deliverEnquiry(enquiry: Enquiry, review: boolean): Promise
       const email = await fetch("https://api.resend.com/emails", {
         method: "POST",
         headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json", "Idempotency-Key": `enquiry/${reference}` },
-        body: JSON.stringify({ from, to: [to], reply_to: enquiry.email, subject: `VIVUM ${enquiry.area} enquiry · ${reference}`, text: `Reference: ${reference}\n\n${enquiry.summary.map((f) => `${f.label}: ${f.value}`).join("\n\n")}` }),
+        body: JSON.stringify({
+          from,
+          to: [to],
+          reply_to: enquiry.email,
+          // Readable source first; the technical id stays at the bottom for internal look-up only.
+          subject: `VIVUM enquiry · ${enquiry.source ?? enquiry.area}`,
+          text: `${enquiry.summary.map((f) => `${f.label}: ${f.value}`).join("\n\n")}\n\n—\nInternal reference: ${reference}`,
+        }),
         signal: AbortSignal.timeout(10000),
         cache: "no-store",
       });
@@ -66,7 +75,7 @@ export async function deliverEnquiry(enquiry: Enquiry, review: boolean): Promise
           from,
           to: [enquiry.email],
           subject: "VIVUM Group received your enquiry",
-          text: `Thank you for contacting VIVUM Group. Your enquiry reference is ${reference}. Please keep it for any follow-up.`,
+          text: `Thank you for contacting VIVUM Group. We have received your enquiry${enquiry.source ? ` about ${enquiry.source}` : ""} and will reply by email.`,
         }),
         signal: AbortSignal.timeout(5000),
         cache: "no-store",

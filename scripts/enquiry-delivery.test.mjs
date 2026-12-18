@@ -6,7 +6,7 @@ import ts from 'typescript';
 const source = await readFile(new URL('../src/lib/enquiry-delivery.ts', import.meta.url), 'utf8');
 const js = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 } }).outputText;
 const { deliverEnquiry } = await import(`data:text/javascript;base64,${Buffer.from(js).toString('base64')}`);
-const payload = { area: 'workforce', locale: 'en', email: 'visitor@example.test', summary: [{ label: 'Roles needed', value: 'Cooks' }] };
+const payload = { area: 'workforce', locale: 'en', email: 'visitor@example.test', source: 'International Workforce Solutions', summary: [{ label: 'Enquiry submitted from', value: 'International Workforce Solutions' }, { label: 'Roles needed', value: 'Cooks' }] };
 const keys = ['SUPABASE_URL', 'SUPABASE_SERVICE_ROLE_KEY', 'RESEND_API_KEY', 'ENQUIRY_FROM_EMAIL', 'ENQUIRY_TO_WORKFORCE', 'ENQUIRY_TO_ALL'];
 
 async function isolated(run) {
@@ -54,6 +54,9 @@ test('successful notification uses the configured team and visitor reply address
   const email = JSON.parse(calls[1].init.body);
   assert.deepEqual(email.to, ['team@example.test']); assert.equal(email.reply_to, payload.email);
   assert.equal(calls[1].init.headers['Idempotency-Key'], `enquiry/${result.reference}`);
+  assert.equal(email.subject, 'VIVUM enquiry · International Workforce Solutions');
+  assert.ok(email.text.startsWith('Enquiry submitted from: International Workforce Solutions'));
+  assert.ok(email.text.endsWith(`Internal reference: ${result.reference}`));
   assert.equal(JSON.parse(calls[2].init.body).notification_status, 'sent');
 }));
 test('ENQUIRY_TO_ALL sends every form to the one shared inbox', () => isolated(async () => {
