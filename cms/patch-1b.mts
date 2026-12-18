@@ -43,6 +43,10 @@ const changes: Change[] = [
   },
   // Education partner for the Indian market: Sandra's 3 Dec and 13 Dec emails both say "GT".
   { doc: "section-siteText-en", path: "education.partnerName", from: "ZT Group International", to: "GT Group International" },
+  // 16 Dec review 4.15: no tuition figures on the site.
+  { doc: "section-studyProgrammes-en", path: 'items[_key=="k0"].tuition', from: "Pending approval: the university’s Faculty of Tourism lists bachelor tuition of €1,500 a year if paid once, €1,600 in two instalments or €1,650 in multiple instalments.", to: "Tuition fees on request" },
+  { doc: "section-partnersPage-en", path: 'items[_key=="k0"].profile.facts[_key=="k2"].v', from: "€1,500–1,650 a year", to: "Tuition fees on request" },
+  { doc: "section-partnersPage-en", path: 'items[_key=="k0"].profile.facts[_key=="k2"].sub', from: "Depends on the payment plan. From the university’s website, pending approval", to: "Ask us through the enquiry form" },
   // 16 Dec review 3.12: one public address.
   { doc: "section-siteText-en", path: "contactDetails.email", from: "sandrakordic8@gmail.com", to: "info@vivumgroup.me" },
   // 16 Dec review 4.17: VIVUM programmes lead, AYUSH shown as partner clinics.
@@ -62,8 +66,7 @@ const changes: Change[] = [
 ];
 
 const removals: Removal[] = [
-  // University Mediteran partner profile: tuition is held back until the university confirms it.
-  { doc: "section-partnersPage-en", path: 'items[_key=="k0"].profile.facts[_key=="k2"]', labelPath: 'items[_key=="k0"].profile.facts[_key=="k2"].k', label: "Tuition" },
+  // (16 Dec review 4.15: the Tuition fact now stays and reads "Tuition fees on request"; see changes above.)
 ];
 
 const inserts: Insert[] = [

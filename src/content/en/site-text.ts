@@ -18,6 +18,7 @@ export const siteText = {
       { title: "Plan your student budget", body: "Compare campuses and intake dates. Budget for tuition, housing, transport and everyday expenses together." },
     ],
     facts: { level: "Level", duration: "Duration", ects: "ECTS", language: "Language of instruction", intake: "Intake", deadline: "Application deadline" },
+    feesOnRequest: "Tuition fees on request",
     details: { tuition: "Tuition", admission: "Admission requirements", documents: "Required documents", process: "Application process" },
     enquiryHead: {
       label: "Student enquiries",

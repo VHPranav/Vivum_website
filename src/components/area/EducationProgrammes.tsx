@@ -49,7 +49,12 @@ export function EducationProgrammes({ content }: { content: Content }) {
               // Unapproved fees, admission rules and document lists stay in the CMS until confirmed.
               const held = programme.detailsApproved !== true;
               const details = Object.entries({
-                [t.details.tuition]: held ? undefined : programme.tuition,
+                // 16 Dec review 4.15: no fee figures on the site; tuition is always on request.
+                [t.details.tuition]: (
+                  <EnquiryAnchor key="fees" className="link-u font-medium text-navy">
+                    {t.feesOnRequest}
+                  </EnquiryAnchor>
+                ),
                 [t.details.admission]: held ? undefined : programme.admissionRequirements,
                 [t.details.documents]: held ? undefined : programme.documents,
                 [t.details.process]: programme.applicationProcess,
