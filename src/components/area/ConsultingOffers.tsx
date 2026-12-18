@@ -188,19 +188,18 @@ export function ConsultingOffers({ content }: { content: Content }) {
     <ConsultingExamples content={content} />
 
     {reviewMode && (
-      <section id="lead-consultant" aria-labelledby="lead-consultant-title" className="container-page scroll-mt-24 py-16 text-navy md:py-24">
-        <div className="grid gap-10 border-t border-navy pt-10 lg:grid-cols-12 lg:gap-x-10">
-          <div className="lg:col-span-3">
-            <Image src="/images/team-sandra-studio-hq.webp" alt="" width={192} height={240} className="aspect-[4/5] w-40 object-cover lg:w-full" />
+      <section id="lead-consultant" aria-labelledby="lead-consultant-title" className="container-page scroll-mt-24 py-12 text-navy md:py-16">
+        {/* Compact profile (16 Dec review 2.9): portrait and text side by side, stacked on mobile. */}
+        <div className="grid items-start gap-6 border-t border-navy pt-10 sm:grid-cols-[11rem_1fr] sm:gap-8 lg:grid-cols-[13rem_1fr]">
+          <div className="relative aspect-[4/5] w-36 overflow-hidden bg-cream sm:w-full">
+            <Image src="/images/team-sandra-studio-hq.webp" alt={`Portrait of ${consulting.people.name}`} fill sizes="(min-width: 1024px) 208px, (min-width: 640px) 176px, 144px" className="object-cover object-[50%_20%]" />
           </div>
-          <div className="lg:col-span-5">
+          <div className="max-w-2xl">
             <p className={cap}>{consulting.people.eyebrow}</p>
-            <h3 id="lead-consultant-title" className="mt-6 text-[clamp(1.875rem,1rem+2.2vw,3.25rem)] leading-[1] font-medium tracking-[-0.04em]">{consulting.people.name}</h3>
-            <p className="mt-3 text-sm font-medium">{consulting.people.role}</p>
-          </div>
-          <div className="lg:col-span-4">
-            <p className="text-[1.0625rem] leading-relaxed text-navy/80">{consulting.people.bio}</p>
-            <p className="mt-4 text-[0.9375rem] leading-relaxed text-navy/70">{consulting.people.advisory}</p>
+            <h3 id="lead-consultant-title" className="mt-3 text-[clamp(1.5rem,1rem+1.2vw,2.25rem)] leading-[1.1] font-medium tracking-[-0.03em] break-words">{consulting.people.name}</h3>
+            <p className="mt-1.5 text-sm font-medium text-navy/80">{consulting.people.role}</p>
+            <p className="mt-5 text-[1rem] leading-relaxed text-navy/80">{consulting.people.bio}</p>
+            <p className="mt-3 text-[0.9375rem] leading-relaxed text-navy/70">{consulting.people.advisory}</p>
           </div>
         </div>
       </section>

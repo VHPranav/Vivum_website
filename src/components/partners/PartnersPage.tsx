@@ -24,12 +24,12 @@ export function PartnersPage({ p, divisions, locale, emptyText, noMatchText }: {
     <>
       <section aria-labelledby="partners-title" className="bg-cream px-5 pt-[calc(4.5rem+5vw)] md:px-6 md:pt-[calc(4.5rem+3.5vw)]">
         {/* Heading, then intro, then filters: one clear reading order (16 Dec review). */}
-        <h1 id="partners-title" className="text-[clamp(2.5rem,1rem+4vw,5rem)] leading-[0.95] font-medium tracking-[-0.035em] text-ink">
+        <h1 id="partners-title" className="text-center text-[clamp(2.5rem,1rem+4vw,5rem)] leading-[0.95] font-medium tracking-[-0.035em] text-ink">
           <SplitLines as="span" on="load" delay={0.1} className="block">
             {p.title.join(" ")}
           </SplitLines>
         </h1>
-        <SplitLines as="p" on="load" delay={0.25} className="mt-5 max-w-[34rem] text-[1.125rem] leading-[1.35] font-medium text-ink/80">
+        <SplitLines as="p" on="load" delay={0.25} className="mx-auto mt-5 max-w-[34rem] text-center text-[1.125rem] leading-[1.35] font-medium text-ink/80">
           {p.lede}
         </SplitLines>
 
