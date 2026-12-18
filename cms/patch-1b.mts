@@ -43,6 +43,8 @@ const changes: Change[] = [
   },
   // Education partner for the Indian market: Sandra's 3 Dec and 13 Dec emails both say "GT".
   { doc: "section-siteText-en", path: "education.partnerName", from: "ZT Group International", to: "GT Group International" },
+  // 16 Dec review 3.12: one public address.
+  { doc: "section-siteText-en", path: "contactDetails.email", from: "sandrakordic8@gmail.com", to: "info@vivumgroup.me" },
   // 16 Dec review 4.17: VIVUM programmes lead, AYUSH shown as partner clinics.
   { doc: "section-siteText-en", path: "wellbeingPage.pathwaysTitle", from: "Choose your wellbeing pathway", to: "VIVUM Longevity & Wellbeing Programmes" },
   { doc: "section-siteText-en", path: "wellbeingPage.clinicsTitle", from: "AYUSH clinics", to: "AYUSH Partner Clinics" },

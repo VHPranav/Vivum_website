@@ -337,7 +337,7 @@ export const siteText = {
     legalName: "VIVUM Group d.o.o.",
     phone: "+382 69 567 200",
     phoneHref: "tel:+38269567200",
-    email: "sandrakordic8@gmail.com",
+    email: "info@vivumgroup.me",
     routes: {
       general: { team: "VIVUM Group" },
       wellbeing: { team: "Longevity & Wellbeing" },

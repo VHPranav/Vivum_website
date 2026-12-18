@@ -30,7 +30,7 @@ export const legalName = "VIVUM Group d.o.o.";
 export const interimContact = {
   phone: "+382 69 567 200",
   phoneHref: "tel:+38269567200",
-  email: "sandrakordic8@gmail.com",
+  email: "info@vivumgroup.me",
 };
 
 export function displayEmail(id: RouteId, fallbackEmail: string = interimContact.email): string | null {
