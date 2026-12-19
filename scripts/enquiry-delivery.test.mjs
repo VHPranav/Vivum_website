@@ -5,7 +5,7 @@ import ts from 'typescript';
 
 const source = await readFile(new URL('../src/lib/enquiry-delivery.ts', import.meta.url), 'utf8');
 const js = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 } }).outputText;
-const { deliverEnquiry } = await import(`data:text/javascript;base64,${Buffer.from(js).toString('base64')}`);
+const { deliverEnquiry, makeReference, formatSubmitted } = await import(`data:text/javascript;base64,${Buffer.from(js).toString('base64')}`);
 const payload = { area: 'workforce', locale: 'en', email: 'visitor@example.test', source: 'International Workforce Solutions', summary: [{ label: 'Enquiry submitted from', value: 'International Workforce Solutions' }, { label: 'Roles needed', value: 'Cooks' }] };
 const keys = ['SUPABASE_URL', 'SUPABASE_SERVICE_ROLE_KEY', 'RESEND_API_KEY', 'ENQUIRY_FROM_EMAIL', 'ENQUIRY_TO_WORKFORCE', 'ENQUIRY_TO_ALL'];
 
@@ -36,8 +36,9 @@ test('a stored enquiry remains received when email configuration is absent', () 
   configureStorage(); let row;
   globalThis.fetch = async (_url, init) => { row = JSON.parse(init.body); return new Response(null, { status: 201 }); };
   const result = await deliverEnquiry(payload, false);
-  assert.equal(result.status, 'received'); assert.equal(row.id, result.reference);
-  assert.equal(row.notification_status, 'pending'); assert.deepEqual(row.fields, payload.summary);
+  assert.equal(result.status, 'received'); assert.match(row.id, /^[0-9a-f-]{36}$/); assert.match(result.reference, /^VIV-WRK-\d{6}-[A-Z2-9]{4}$/);
+  assert.equal(row.notification_status, 'pending'); assert.deepEqual(row.fields.slice(2), payload.summary);
+  assert.deepEqual(row.fields[0], { label: 'Reference number', value: result.reference }); assert.equal(row.fields[1].label, 'Date and time'); assert.match(row.fields[1].value, /\(Montenegro time\)$/); assert.deepEqual(result.summary, row.fields);
   assert.ok(row.consent_at); assert.equal(row.email, payload.email);
 }));
 test('notification failure preserves the enquiry and records failed delivery', () => isolated(async () => {
@@ -53,10 +54,10 @@ test('successful notification uses the configured team and visitor reply address
   const result = await deliverEnquiry(payload, false);
   const email = JSON.parse(calls[1].init.body);
   assert.deepEqual(email.to, ['team@example.test']); assert.equal(email.reply_to, payload.email);
-  assert.equal(calls[1].init.headers['Idempotency-Key'], `enquiry/${result.reference}`);
-  assert.equal(email.subject, 'VIVUM enquiry · International Workforce Solutions');
-  assert.ok(email.text.startsWith('Enquiry submitted from: International Workforce Solutions'));
-  assert.ok(email.text.endsWith(`Internal reference: ${result.reference}`));
+  assert.match(calls[1].init.headers['Idempotency-Key'], /^enquiry\/[0-9a-f-]{36}$/);
+  assert.equal(email.subject, `VIVUM enquiry · International Workforce Solutions · ${result.reference}`);
+  assert.ok(email.text.startsWith(`Reference number: ${result.reference}\n\nDate and time: `));
+  assert.ok(email.text.includes('Enquiry submitted from: International Workforce Solutions'));
   assert.equal(JSON.parse(calls[2].init.body).notification_status, 'sent');
 }));
 test('ENQUIRY_TO_ALL sends every form to the one shared inbox', () => isolated(async () => {
@@ -67,3 +68,14 @@ test('ENQUIRY_TO_ALL sends every form to the one shared inbox', () => isolated(a
   const sent = calls.filter((c) => c.url.includes('resend.com')).map((c) => JSON.parse(c.init.body).to);
   assert.deepEqual(sent, [['info@example.test'], ['info@example.test']]);
 }));
+
+test('reference numbers are readable, carry the area and Montenegro date, and differ each time', () => {
+  const at = new Date('2026-12-19T13:32:00Z');
+  assert.match(makeReference('education', at), /^VIV-EDU-261219-[A-Z2-9]{4}$/);
+  assert.match(makeReference('ayushLondon', at), /^VIV-AYL-261219-/);
+  assert.match(makeReference('dataProtection', at), /^VIV-GDP-261219-/);
+  // 23:30 UTC on 31 Dec is already 1 Jan in Montenegro
+  assert.match(makeReference('general', new Date('2026-12-31T23:30:00Z')), /^VIV-GEN-270101-/);
+  assert.equal(new Set(Array.from({ length: 200 }, () => makeReference('general', at))).size, 200);
+  assert.equal(formatSubmitted(at), '19 Dec 2026, 14:32 (Montenegro time)');
+});

@@ -73,7 +73,9 @@ export async function submitEnquiry(_prev: FormState, formData: FormData): Promi
 
   try {
     const result = await deliverEnquiry({ area: route, locale: lang, email: values.email, source, summary }, reviewMode);
-    return { status: "success", route, summary, preview: result.status === "preview", reference: result.status === "received" ? result.reference : undefined };
+    return result.status === "received"
+      ? { status: "success", route, summary: result.summary, preview: false, reference: result.reference }
+      : { status: "success", route, summary, preview: true };
   } catch {
     return { status: "error", errors: { _form: "We could not receive your enquiry. Your details have not been submitted. Please try again or use a confirmed contact option." }, values };
   }

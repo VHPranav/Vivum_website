@@ -191,16 +191,21 @@ export function ConsultingOffers({ content }: { content: Content }) {
     {reviewMode && (
       <Frame id="lead-consultant" labelledBy="lead-consultant-title" innerClassName="px-5 py-12 text-navy md:px-8 md:py-16">
         {/* Compact profile (16 Dec review 2.9): portrait and text side by side, stacked on mobile. */}
-        <div className="grid items-start gap-6 sm:grid-cols-[11rem_1fr] sm:gap-8 lg:grid-cols-[13rem_1fr]">
-          <div className="relative aspect-[4/5] w-36 overflow-hidden bg-cream sm:w-full">
-            <Image src="/images/team-sandra-studio-hq.webp" alt={`Portrait of ${consulting.people.name}`} fill sizes="(min-width: 1024px) 208px, (min-width: 640px) 176px, 144px" className="object-cover object-[50%_20%]" />
+        <div className="grid items-center gap-8 md:grid-cols-[17rem_1fr] md:gap-12 lg:grid-cols-[20rem_1fr]">
+          <div className="relative mx-auto aspect-[4/5] w-full max-w-[17rem] overflow-hidden bg-cream md:max-w-none">
+            <Image src="/images/team-sandra-studio-hq.webp" alt={`Portrait of ${consulting.people.name}`} fill sizes="(min-width: 1024px) 320px, (min-width: 768px) 272px, 272px" className="object-cover object-[50%_20%]" />
           </div>
-          <div className="max-w-2xl">
+          <div>
             <p className={cap}>{consulting.people.eyebrow}</p>
             <h3 id="lead-consultant-title" className="mt-3 text-[clamp(1.5rem,1rem+1.2vw,2.25rem)] leading-[1.1] font-medium tracking-[-0.03em] break-words">{consulting.people.name}</h3>
             <p className="mt-1.5 text-sm font-medium text-navy/80">{consulting.people.role}</p>
             <p className="mt-5 text-[1rem] leading-relaxed text-navy/80">{consulting.people.bio}</p>
-            <p className="mt-3 text-[0.9375rem] leading-relaxed text-navy/70">{consulting.people.advisory}</p>
+            {consulting.people.highlights?.length > 0 && (
+              <ul className="mt-6 border-t border-line">
+                {consulting.people.highlights.map((h) => <li key={h} className="border-b border-line py-3.5 text-[0.9375rem] leading-relaxed text-navy/80">{h}</li>)}
+              </ul>
+            )}
+            <p className="mt-6 text-[0.9375rem] leading-relaxed text-navy/70">{consulting.people.advisory}</p>
           </div>
         </div>
       </Frame>

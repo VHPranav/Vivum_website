@@ -20,6 +20,10 @@ type Removal = { doc: string; path: string; labelPath: string; label: string };
 /** Append an array member, but only if no member with the same id exists yet. */
 type Insert = { doc: string; array: string; id: string; item: Record<string, unknown> };
 const changes: Change[] = [
+  // 18 Dec review, item 2: lead consultant profile (the nine-country / 40-country detail is the new `highlights` list in code).
+  { doc: "section-consulting-en", path: "people.bio", from: "Dr Sandra Kordić holds a PhD in Process Management and has around 20 years of banking experience. She served as Executive Director for Business and a Management Board member at CKB Banka, led the integration of Podgorička Banka and CKB, and gained international experience in process optimisation at Société Générale in Paris.", to: "Dr Sandra Kordić holds a PhD in Process Management and has around 20 years of banking experience. She served as Executive Director for Business and a Management Board member at CKB Banka (OTP Group), and led the integration of CKB and Podgorička Banka." },
+  // 18 Dec review, section 4: University Mediteran exclusivity (Sandra's own wording).
+  { doc: "section-partnersPage-en", path: 'items[_key=="k0"].summary', from: "University Mediteran in Podgorica is VIVUM’s academic partner for international education.", to: "University Mediteran in Podgorica is VIVUM’s academic partner for international education, and VIVUM works with it in exclusive cooperation, in accordance with our agreement." },
   { doc: "section-partnersPage-en", path: 'items[_key=="k1"].website', from: "https://kinster.ae/", to: "https://kinstergroup.com/about-us/" },
   {
     doc: "section-legalPages-en", path: "privacy.body",
@@ -89,6 +93,24 @@ const inserts: Insert[] = [
       summary: "AYUSH is VIVUM’s partner company for Ayurveda consultations and treatments, with clinics in London and Podgorica.",
       vivumRole: "VIVUM introduces guests and arranges VIVUM wellbeing programmes in Podgorica.",
       partnerRole: "AYUSH provides Ayurveda consultations and treatments at its clinics.",
+    },
+  },
+  // 18 Dec review, section 4: GT Group International on the Partners page (logo and website still to be supplied).
+  {
+    doc: "section-partnersPage-en",
+    array: "items",
+    id: "gt-group-international",
+    item: {
+      _key: "k-gt-group",
+      id: "gt-group-international",
+      name: "GT Group International",
+      area: "education",
+      type: "Education",
+      location: "India",
+      role: "Education partner for India",
+      summary: "GT Group International is VIVUM’s education partner for prospective students in India.",
+      vivumRole: "VIVUM helps prospective students explore study options in Montenegro and prepare their applications.",
+      partnerRole: "GT Group International supports prospective students in India who are interested in studying in Montenegro.",
     },
   },
 ];

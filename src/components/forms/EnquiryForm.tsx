@@ -187,6 +187,11 @@ export function EnquiryForm({ kind, locale, fields, copy, submitLabel, routes, t
         <p className="mt-4 text-sm text-ink">
           {copy.routedTo}: <strong className="font-medium">{r.team}</strong>
         </p>
+        {state.reference && (
+          <p className="mt-5 inline-block border border-[#e8e6e3] bg-white px-4 py-3 text-sm text-ink">
+            Your reference number <strong className="ml-2 font-mono text-base font-medium tracking-wide select-all">{state.reference}</strong>
+          </p>
+        )}
         <dl className="mt-6 text-sm">
           {state.summary.map((s) => (
             <div key={s.label} className="grid gap-1 py-3 sm:grid-cols-3">
@@ -336,7 +341,7 @@ export function EnquiryForm({ kind, locale, fields, copy, submitLabel, routes, t
                         setTimeout(() => setStep((cur) => (cur === i ? after(i) : cur)), 260);
                       }}
                       className={`flex min-h-[4.5rem] items-center justify-between gap-2 px-3.5 py-3 text-[0.875rem] ${(s.choice!.options?.length ?? 0) > 6 ? "sm:min-h-[5rem] sm:px-5 sm:py-4" : "sm:min-h-[7rem] sm:px-6 sm:py-6"} text-left leading-snug font-medium sm:text-[0.9375rem] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy md:text-base ${
-                        on ? "bg-navy text-white" : "bg-[#f1f0ec] text-navy hover:bg-[#e6e4dd]"
+                        on ? "border border-black bg-black text-white" : "border border-[#e8e6e3] bg-white text-[#111] hover:bg-neutral-50"
                       }`}
                     >
                       <span>

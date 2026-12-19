@@ -9,6 +9,14 @@ import { workforceCta, workforceIntroduction } from "./workforce";
 
 export type AreaFact = { k: string; v: string };
 export type AreaTableGroup = { name: string; rows: string[][] };
+/** Commercial summary shown under the audience section (18 Dec review, section 5). `draft` content is placeholder text, shown in review mode only until the partner confirms it. */
+export type AreaCommercial = {
+  heading: string;
+  intro: string;
+  lists: { title: string; items: string[] }[];
+  role: { title: string; body: string };
+  draft: boolean;
+};
 export type AreaPage = {
   /** Title split over two lines, as in the reference. */
   title: [string, string];
@@ -16,6 +24,7 @@ export type AreaPage = {
   intro: { offer: string; audience: string; enquiryLabel: string };
   facts: AreaFact[];
   gallery: { heading: string; text: string; images: string[] };
+  commercial?: AreaCommercial;
   table?: { heading: [string, string]; intro: string; columns: string[]; groups: AreaTableGroup[]; note?: string };
   cta: { label: string; href: string };
   approval: string;
@@ -104,6 +113,22 @@ export const areaPages = {
       heading: "International recruitment for employers",
       text: "VIVUM introduces you to Kinster and helps you communicate throughout the process. You agree the recruitment services directly with Kinster.",
       images: ["/images/vivum-workforce.webp", "/images/wheel-09.webp", "/images/wheel-10.webp", "/images/wheel-06.webp"],
+    },
+    // DUMMY CONTENT: placeholder lists for the review site. VIVUM and Kinster must confirm the industries, profiles and benefits before launch
+    // (see docs/REPLY-SANDRA-OPEN-ITEMS.md). Only the "role" wording comes from Sandra's 18 Dec review. Set `draft: false` once confirmed.
+    commercial: {
+      heading: "What employers can expect",
+      intro: "A summary of the sectors, profiles and support available through our recruitment partner Kinster.",
+      lists: [
+        { title: "Key industries and sectors", items: ["Hospitality and tourism", "Construction", "Healthcare and care services", "Logistics and warehousing", "Manufacturing", "Retail and services"] },
+        { title: "Professional profiles", items: ["Cooks, chefs and kitchen staff", "Hotel and restaurant staff", "Construction workers and site supervisors", "Drivers and warehouse operatives", "Nurses and care workers", "Technicians and skilled trades"] },
+        { title: "Benefits for employers", items: ["Candidates sourced and screened by the recruitment partner", "One agreement, directly with the recruitment partner", "A local contact in Montenegro throughout the process", "Clear stages from agreement to arrival", "Support with documents and communication"] },
+      ],
+      role: {
+        title: "VIVUM’s role",
+        body: "VIVUM is a local and regional business partner that facilitates international recruitment. We introduce employers to Kinster and support business communication between the employer and the recruitment partner.",
+      },
+      draft: true,
     },
     cta: { label: workforceCta, href: "#enquiry" },
     approval: "employer and sourcing markets, sectors and example roles",

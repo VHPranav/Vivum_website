@@ -281,7 +281,12 @@ export const consulting = {
     eyebrow: "People & independence",
     name: "Dr Sandra Kordić",
     role: "Lead, Business Transformation & Executive Advisory",
-    bio: "Dr Sandra Kordić holds a PhD in Process Management and has around 20 years of banking experience. She served as Executive Director for Business and a Management Board member at CKB Banka, led the integration of Podgorička Banka and CKB, and gained international experience in process optimisation at Société Générale in Paris.",
+    bio: "Dr Sandra Kordić holds a PhD in Process Management and has around 20 years of banking experience. She served as Executive Director for Business and a Management Board member at CKB Banka (OTP Group), and led the integration of CKB and Podgorička Banka.",
+    highlights: [
+      "International experience at Société Générale Group in Paris: Regional Transformation Management across nine countries and Delivery Program Management covering 40 countries.",
+      "Leadership of international transformation teams.",
+      "Expertise in strategic transformation, process management, digitalisation, AI governance, regulatory transformation and board-level governance.",
+    ],
     advisory: "Through VIVUM, she advises leadership teams on strategy execution, performance management, process improvement and AI governance.",
     approval: "Pending approval",
     independence: {

@@ -7,6 +7,7 @@ import type { AreaPage } from "@/content/en/areas";
 import { Hero } from "@/components/home/Hero";
 import type { Content } from "@/content";
 import { Frame, FrameHead } from "@/components/home/Frame";
+import { reviewMode } from "@/lib/site";
 
 type Other = { id: string; href: string; title: [string, string]; lede: string; facts: AreaPage["facts"] };
 const line = "border-[#e8e6e3]";
@@ -20,6 +21,7 @@ export function AreaDetail({ page, others, locale, audienceLabel, otherLabel, ui
     <>
       <AreaHero page={page} image={page.gallery.images[0]} locale={locale} ui={ui} />
       <Gallery images={page.gallery.images} heading={audienceLabel} text={page.intro.audience} />
+      {page.commercial && (reviewMode || !page.commercial.draft) && <Commercial data={page.commercial} />}
       {afterHero}
       {page.table && <Table table={page.table} cta={page.cta} locale={locale} />}
       {children}
@@ -59,6 +61,34 @@ function AreaHero({ page, image, locale, ui }: { page: AreaPage; image: string; 
         <Facts facts={page.facts.filter(({ k }) => k !== "For")} />
       </Frame>
     </>
+  );
+}
+
+/** Industries, profiles, benefits and VIVUM's role. Draft (placeholder) content is labelled and only shown on the review site. */
+function Commercial({ data }: { data: NonNullable<AreaPage["commercial"]> }) {
+  return (
+    <Frame labelledBy="area-commercial-title">
+      <FrameHead id="area-commercial-title" title={data.heading} body={data.intro} />
+      {data.draft && (
+        <p className={`border-t px-5 py-3 text-center text-xs text-[#666] md:px-8 ${line}`}>Draft content for review. Industries, profiles and benefits are to be confirmed with the recruitment partner.</p>
+      )}
+      <div className={`grid border-t md:grid-cols-3 ${line}`}>
+        {data.lists.map((list, i) => (
+          <div key={list.title} className={`px-5 py-10 md:px-8 ${line} max-md:border-b ${i ? "md:border-l" : ""}`}>
+            <h3 className="text-lg leading-snug font-medium">{list.title}</h3>
+            <ul className="mt-5 space-y-3 text-[0.9375rem] leading-snug text-[#444]">
+              {list.items.map((item) => (
+                <li key={item} className="flex gap-3"><span aria-hidden className="mt-[0.55em] h-1 w-1 shrink-0 rounded-full bg-black" />{item}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <div className={`border-t px-5 py-12 text-center md:px-8 ${line}`}>
+        <h3 className="text-sm text-[#666]">{data.role.title}</h3>
+        <p className="mx-auto mt-4 max-w-[40rem] text-lg leading-snug font-medium text-[#111]">{data.role.body}</p>
+      </div>
+    </Frame>
   );
 }
 

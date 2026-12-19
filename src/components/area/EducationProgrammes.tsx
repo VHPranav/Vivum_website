@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { EnquiryAnchor } from "@/components/forms/EnquiryAnchor";
 import { Arrow } from "@/components/ui/Kit";
 import { reviewMode } from "@/lib/site";
@@ -15,6 +16,28 @@ export function EducationProgrammes({ content }: { content: Content }) {
       <div aria-hidden className="relative h-[clamp(16rem,52svh,34rem)] w-full overflow-hidden bg-navy-deep">
         <Image src="/images/education-courtyard.webp" alt="" fill sizes="100vw" quality={90} className="object-cover object-[45%_55%]" />
       </div>
+
+      <Frame id="education-partners" labelledBy="education-partners-title">
+        <FrameHead id="education-partners-title" title="Our education partners" body="We present programmes from institutions we are authorised to represent, and work with a partner in India for prospective students there." />
+        <ul className="grid border-t border-[#e8e6e3] md:grid-cols-2">
+          <li className="flex flex-col px-5 py-10 md:px-8 md:py-12">
+            <div className="relative h-16 w-52">
+              <Image src="/images/partners/unimediteran-logo-full.png" alt="University Mediteran" fill sizes="208px" className="object-contain object-left" />
+            </div>
+            <p className="mt-6 text-sm text-[#666]">Academic partner · Podgorica, Montenegro</p>
+            <h3 className="mt-2 text-xl leading-snug font-medium">Exclusive cooperation with University Mediteran</h3>
+            <p className="mt-3 max-w-[34rem] text-[0.9375rem] leading-relaxed text-[#444]">VIVUM works in exclusive cooperation with University Mediteran, in accordance with our agreement. Admission and academic decisions remain with the university.</p>
+            <a href="https://unimediteran.net/?lang=en" rel="noopener noreferrer" className="link-u mt-5 inline-block text-sm font-medium">Visit University Mediteran</a>
+          </li>
+          <li id="india-partner" className="flex scroll-mt-24 flex-col border-t border-[#e8e6e3] px-5 py-10 md:border-t-0 md:border-l md:px-8 md:py-12">
+            <div aria-hidden className="h-16" />
+            <p className="mt-6 text-sm text-[#666]">{t.partnerLabel}</p>
+            <h3 id="india-partner-title" className="mt-2 text-xl leading-snug font-medium">{t.partnerName}</h3>
+            <p className="mt-3 max-w-[34rem] text-[0.9375rem] leading-relaxed text-[#444]">{t.partnerBody}</p>
+            <Link href="/partners" className="link-u mt-5 inline-block text-sm font-medium">See all partners</Link>
+          </li>
+        </ul>
+      </Frame>
 
       <Frame labelledBy="programmes-title">
         <FrameHead id="programmes-title" title={<>{t.titleTop} {t.titleBottom}</>} body={t.lede} />
@@ -82,17 +105,6 @@ export function EducationProgrammes({ content }: { content: Content }) {
                 </li>
               );
             })}
-            {reviewMode && (
-              <li id="india-partner" className="grid scroll-mt-24 gap-6 py-12 lg:grid-cols-12 lg:gap-x-10 lg:py-14">
-                <div className="lg:col-span-5">
-                  <p className="text-[0.675rem] font-medium tracking-[0.02em] uppercase">{t.partnerLabel}</p>
-                  <h3 id="india-partner-title" className="mt-6 text-[clamp(1.75rem,1rem+1.8vw,2.75rem)] leading-[1] font-medium tracking-[-0.035em]">{t.partnerName}</h3>
-                </div>
-                <div className="flex flex-col gap-6 lg:col-span-6 lg:col-start-7">
-                  <p className="max-w-[30rem] text-[1.0625rem] leading-relaxed text-navy/80">{t.partnerBody}</p>
-                </div>
-              </li>
-            )}
           </ol>
         )}
         </div>

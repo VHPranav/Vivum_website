@@ -79,7 +79,7 @@ export const partnersPage = {
       type: "Academic",
       location: "Podgorica, Montenegro",
       role: "International education",
-      summary: "University Mediteran in Podgorica is VIVUM’s academic partner for international education.",
+      summary: "University Mediteran in Podgorica is VIVUM’s academic partner for international education, and VIVUM works with it in exclusive cooperation, in accordance with our agreement.",
       vivumRole: "VIVUM helps prospective students explore study options, understand entry requirements and prepare their applications.",
       partnerRole: "The university manages formal applications and makes admission decisions.",
       website: "https://unimediteran.net/?lang=en",
@@ -101,6 +101,18 @@ export const partnersPage = {
         ],
         note: "Admission and academic decisions remain with the university. VIVUM does not guarantee admission, visas or residence permits.",
       },
+    },
+    {
+      id: "gt-group-international",
+      name: "GT Group International",
+      area: "education",
+      type: "Education",
+      location: "India",
+      role: "Education partner for India",
+      summary: "GT Group International is VIVUM’s education partner for prospective students in India.",
+      vivumRole: "VIVUM helps prospective students explore study options in Montenegro and prepare their applications.",
+      partnerRole: "GT Group International supports prospective students in India who are interested in studying in Montenegro.",
+      // Logo and website to be supplied by VIVUM (18 Dec review, section 4); see docs/REPLY-SANDRA-OPEN-ITEMS.md.
     },
     {
       id: "kinster",

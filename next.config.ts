@@ -1,13 +1,25 @@
 import type { NextConfig } from "next";
 import { defaultLocale } from "./src/i18n/config";
 
+const securityHeaders = [
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "X-Frame-Options", value: "SAMEORIGIN" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=()" },
+  { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains" },
+];
+
 const nextConfig: NextConfig = {
+  poweredByHeader: false,
   // Branded 404 for URLs outside the [lang] layout (src/app/global-not-found.tsx).
   experimental: { globalNotFound: true },
   images: {
     // All photography will be self-hosted in /public/images. Only 90 is allowed, so every image (even without a quality prop) is served at 90.
     qualities: [90],
     formats: ["image/avif", "image/webp"],
+  },
+  async headers() {
+    return [{ source: "/:path*", headers: securityHeaders }];
   },
   async rewrites() {
     return {

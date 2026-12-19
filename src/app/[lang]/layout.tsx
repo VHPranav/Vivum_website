@@ -54,6 +54,13 @@ const containerId = process.env.GTM_CONTAINER_ID;
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: { default: "VIVUM Group", template: "%s — VIVUM Group" },
+  openGraph: {
+    siteName: "VIVUM Group",
+    type: "website",
+    locale: "en_GB",
+    images: [{ url: "/images/vivum-hero.webp", alt: "VIVUM Group" }],
+  },
+  twitter: { card: "summary_large_image" },
   robots: reviewMode ? { index: false, follow: false } : undefined,
   verification: !reviewMode && googleVerification ? { google: googleVerification } : undefined,
   icons: {
