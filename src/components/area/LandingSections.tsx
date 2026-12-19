@@ -1,65 +1,52 @@
 import type { LandingContent } from "@/content/en/landing";
 import type { Content } from "@/content";
+import { Frame, FrameHead } from "@/components/home/Frame";
+
+const line = "border-[#e8e6e3]";
+const cols: Record<number, string> = { 2: "lg:grid-cols-2", 3: "lg:grid-cols-3", 4: "lg:grid-cols-4", 5: "lg:grid-cols-5", 6: "lg:grid-cols-6" };
 
 export function LandingSections({ content, workforce, text: t }: { content: LandingContent; workforce: boolean; text: Content["text"]["landing"] }) {
   return (
     <>
-      <section id={workforce ? "recruitment-process" : undefined} aria-labelledby="process-title" className="scroll-mt-24 bg-white py-16 md:py-24">
-        <div className="container-page grid gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            <p className="label">{t.howLabel}</p>
-            <h2 id="process-title" className="heading-section mt-4 text-navy">{workforce ? t.workforceProcessTitle : t.processTitle}</h2>
-          </div>
-          <ol className="border-t border-navy/15 lg:col-span-7 lg:col-start-6">
-            {content.process.map((step, i) => (
-              <li key={step.title} className="flex gap-4 border-b border-navy/15 py-6 md:gap-6">
-                <span aria-hidden className="pt-1 text-sm text-navy">{String(i + 1).padStart(2, "0")}</span>
-                <div className="min-w-0">
-                  <h3 className="text-xl leading-tight text-navy md:text-2xl">{step.title}</h3>
-                  <p className="mt-3 leading-relaxed text-navy/70">{step.body}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
+      <Frame id={workforce ? "recruitment-process" : undefined} labelledBy="process-title" innerClassName="text-[#111]">
+        <FrameHead id="process-title" title={workforce ? t.workforceProcessTitle : t.processTitle} body={t.howLabel} />
+        <ol className={`grid border-t md:grid-cols-2 ${cols[content.process.length] ?? "lg:grid-cols-4"} ${line}`}>
+          {content.process.map((step, i) => (
+            <li key={step.title} className={`px-5 py-8 md:px-6 md:py-10 ${line} border-b md:border-l lg:border-b-0 md:max-lg:nth-[2n]:border-r md:max-lg:last:border-r md:max-lg:last:odd:col-span-2 lg:last:border-r`}>
+              <span aria-hidden className="text-sm text-[#666]">{String(i + 1).padStart(2, "0")}</span>
+              <h3 className="mt-4 text-xl leading-tight font-medium">{step.title}</h3>
+              <p className="mt-3 text-sm leading-relaxed text-[#666]">{step.body}</p>
+            </li>
+          ))}
+        </ol>
+      </Frame>
+      <Frame labelledBy="responsibilities-title" innerClassName="text-[#111]">
+        <div className="px-5 py-12 text-center md:px-8 md:py-16">
+          <h2 id="responsibilities-title" className="heading-hero text-[#111]">{t.rolesTitle}</h2>
+          <p className="mx-auto mt-4 max-w-[34rem] text-[0.9375rem] leading-relaxed">{t.rolesLabel}</p>
         </div>
-      </section>
-      <section aria-labelledby="responsibilities-title" className="container-page py-16 md:py-24">
-        <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-4">
-            <p className="label">{t.rolesLabel}</p>
-            <h2 id="responsibilities-title" className="heading-section mt-4 text-navy">{t.rolesTitle}</h2>
-          </div>
-          <div className="lg:col-span-8">
-            <div className={`grid gap-8 ${content.responsibilities.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3"}`}>
-              {content.responsibilities.map((item) => (
-                <div key={item.title} className="min-w-0 border-t border-navy/20 pt-5 md:pt-6">
-                  <h3 className="text-2xl leading-tight tracking-[-0.025em] text-navy">{item.title}</h3>
-                  <p className="mt-4 max-w-[34ch] text-base leading-relaxed text-navy/70">{item.body}</p>
-                </div>
-              ))}
+        <div className={`grid border-t ${content.responsibilities.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3"} ${line}`}>
+          {content.responsibilities.map((item) => (
+            <div key={item.title} className={`px-5 py-8 text-center md:border-l md:px-6 md:py-10 md:last:border-r ${line} max-md:border-b`}>
+              <h3 className="text-xl leading-tight font-medium">{item.title}</h3>
+              <p className="mx-auto mt-3 max-w-[34ch] text-sm leading-relaxed text-[#666]">{item.body}</p>
             </div>
-
-          </div>
+          ))}
         </div>
-      </section>
-      <section aria-labelledby="faq-title" className="bg-[#f1f0ec] py-16 md:py-24">
-        <div className="container-page grid gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            <p className="label">{t.faqLabel}</p>
-            <h2 id="faq-title" className="heading-section mt-4 text-navy">{t.faqTitle}</h2>
-          </div>
-          <div className="border-t border-navy/15 lg:col-span-7 lg:col-start-6">
-            {content.faq.map((item) => (
-              <details key={item.q} className="group border-b border-navy/15">
-                <summary className="flex cursor-pointer list-none items-start justify-between gap-5 py-6 text-lg leading-snug text-navy [&::-webkit-details-marker]:hidden">
-                  {item.q}<span aria-hidden className="shrink-0 text-2xl font-light group-open:rotate-45">+</span>
-                </summary>
-                <p className="pb-6 leading-relaxed text-navy/70">{item.a}</p>
-              </details>
-            ))}
-          </div>
+      </Frame>
+      <Frame labelledBy="faq-title" innerClassName="text-[#111]">
+        <FrameHead id="faq-title" title={t.faqTitle} body={t.faqLabel} />
+        <div className={`border-t ${line}`}>
+          {content.faq.map((item) => (
+            <details key={item.q} className={`group border-b px-5 md:px-8 ${line}`}>
+              <summary className="flex cursor-pointer list-none items-start justify-between gap-5 py-6 text-lg leading-snug [&::-webkit-details-marker]:hidden">
+                {item.q}<span aria-hidden className="shrink-0 text-2xl font-light transition-transform group-open:rotate-45">+</span>
+              </summary>
+              <p className="max-w-[60ch] pb-6 text-[0.9375rem] leading-relaxed text-[#666]">{item.a}</p>
+            </details>
+          ))}
         </div>
-      </section>
+      </Frame>
     </>
   );
 }

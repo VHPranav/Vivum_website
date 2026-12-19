@@ -45,8 +45,8 @@ void main(){
   a=mix(a,1.,smoothstep(.72,1.,uProgress));
 
   // Soft blue-grey shading in the hollows, page colour on the crests.
-  vec3 paper=vec3(.984,.980,.965);
-  vec3 shade=vec3(.84,.88,.92);
+  vec3 paper=vec3(1.,1.,1.);
+  vec3 shade=vec3(.91,.93,.96);
   vec3 col=mix(shade,paper,clamp(.35+d1*.9,0.,1.));
   col=mix(col,paper,smoothstep(.6,1.,uProgress));
   gl_FragColor=vec4(col*a,a);

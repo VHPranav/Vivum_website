@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { isLocale, localePath } from "@/i18n/config";
 import { getContent } from "@/content";
 import { type RouteId } from "@/lib/site";
-import { SplitLines } from "@/components/motion/Text";
+import { Frame } from "@/components/home/Frame";
 import { StepForm } from "@/components/forms/StepForm";
 import { catalogueRoutes, formFields, formKinds, type FormKind, type Field } from "@/lib/forms";
 
@@ -53,6 +53,7 @@ export default async function ContactPage({
         image="/images/ayush-montenegro-podgorica.webp"
         ui={c.ui}
         wash
+        short
         hero={{
           h1: "Contact VIVUM Group",
           lede: c.contactPage.lede,
@@ -61,22 +62,14 @@ export default async function ContactPage({
       />
 
       {/* Form */}
-      <section
-        id="contact"
-        aria-labelledby="form-title"
-        className="scroll-mt-20 bg-white px-5 py-[10vw] md:px-6 md:py-[7vw]"
-      >
-        <div className="grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-5">
+      <Frame id="contact" labelledBy="form-title" innerClassName="text-[#111]">
+        <div className="grid lg:grid-cols-12">
+          <div className="px-5 py-12 md:px-8 md:py-16 lg:col-span-5">
             <div className="lg:sticky lg:top-28">
-              <SplitLines
-                as="h2"
-                id="form-title"
-                className="max-w-[12ch] text-[clamp(2.5rem,1rem+3.6vw,4.75rem)] leading-[0.95] font-medium tracking-[-0.03em] text-navy"
-              >
+              <h2 id="form-title" className="heading-hero">
                 Send us a message
-              </SplitLines>
-              <p className="mt-6 max-w-[22rem] text-[1.05rem] leading-[1.35] text-ink/80">
+              </h2>
+              <p className="mt-6 max-w-[24rem] text-[0.9375rem] leading-relaxed text-[#666]">
                 Three short steps: choose an area, tell us who you are, then
                 what you need. Your message goes straight to the right team, and
                 we reply in English or Montenegrin.
@@ -84,7 +77,7 @@ export default async function ContactPage({
               <WhatsAppButton label={c.text.site.chatOnWhatsapp} className="mt-8" />
             </div>
           </div>
-          <div className="min-w-0 lg:col-span-6 lg:col-start-6">
+          <div className="service-page min-w-0 border-t border-[#e8e6e3] px-5 py-12 md:px-8 md:py-16 lg:col-span-7 lg:border-t-0 lg:border-l">
             <StepForm
               locale={lang}
               areas={[
@@ -103,7 +96,7 @@ export default async function ContactPage({
             />
           </div>
         </div>
-      </section>
+      </Frame>
     </>
   );
 }

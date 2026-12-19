@@ -1,5 +1,6 @@
 import type { Content } from "@/content";
 import { Arrow } from "@/components/ui/Kit";
+import { Frame, FrameHead } from "@/components/home/Frame";
 
 // Bento layout on a 4-column grid. Spans add up to full rows: 2+1+1, 1+1+2, 1+2+1, 2+1+1, 4.
 const spans = ["md:col-span-2", "", "", "", "", "md:col-span-2", "", "md:col-span-2", "", "md:col-span-2", "", "", "md:col-span-4"];
@@ -9,17 +10,10 @@ export function ConsultingMatcher({ content }: { content: Content }) {
   const m = content.extras.consultingMatcher;
   const L = content.text.consultingLabels;
   return (
-    <section id="which-solution" aria-labelledby="which-solution-title" className="scroll-mt-24 bg-white py-16 text-navy md:py-24">
-      <div className="container-page">
-        <div className="grid gap-6 lg:grid-cols-12 lg:gap-x-10">
-          <div className="lg:col-span-7">
-            <p className="label flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full bg-green" aria-hidden />{L.matcherLabel}</p>
-            <h2 id="which-solution-title" className="mt-6 text-[clamp(2.5rem,1rem+5vw,5.5rem)] leading-[0.95] font-medium tracking-[-0.045em] text-balance">{m.title}</h2>
-          </div>
-          <p className="max-w-[24rem] self-end text-[1.0625rem] leading-relaxed text-navy/80 lg:col-span-4 lg:col-start-9">{L.matcherLede}</p>
-        </div>
-
-        <ul className="mt-12 grid grid-cols-1 gap-px border-y border-navy bg-line sm:grid-cols-2 md:mt-16 md:grid-cols-4">
+    <Frame id="which-solution" labelledBy="which-solution-title" innerClassName="text-[#111]">
+      <FrameHead id="which-solution-title" title={m.title} body={L.matcherLede} />
+      <div className="px-5 pb-12 md:px-8 md:pb-16">
+        <ul className="grid grid-cols-1 gap-px border border-[#e8e6e3] bg-[#e8e6e3] sm:grid-cols-2 md:grid-cols-4">
           {m.rows.map((row, i) => {
             const wide = spans[i].includes("col-span-2") || spans[i].includes("col-span-4");
             return (
@@ -43,6 +37,6 @@ export function ConsultingMatcher({ content }: { content: Content }) {
           })}
         </ul>
       </div>
-    </section>
+    </Frame>
   );
 }

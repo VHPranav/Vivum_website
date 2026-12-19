@@ -8,6 +8,7 @@ import type { Content } from "@/content";
 import { gsap, prefersReducedMotion, useGSAP } from "@/components/motion/gsap";
 import { Rise } from "@/components/motion/Rise";
 import { FillText } from "@/components/motion/Text";
+import { Frame } from "./Frame";
 
 /**
  * Facts: sticky intro text on the left, two staggered columns of outlined cards on the right,
@@ -51,7 +52,7 @@ export function FactsGrid({ locale, facts, text }: { locale: Locale; facts: Cont
 export function WhyGrid({ label, title, items }: { label: string; title: string; items: { title: string; body: string }[] }) {
   const cards = items.map((it, i) => ({ ...it, icon: whyIcon(it.title, i) }));
   const card = (c: (typeof cards)[number]) => (
-    <li key={c.title} data-rise className="relative -mt-px flex min-h-[11rem] flex-col justify-end gap-8 overflow-hidden border border-line bg-paper p-5 md:min-h-[15rem] md:p-6">
+    <li key={c.title} data-rise className="relative -mt-px flex min-h-[11rem] flex-col justify-end gap-8 overflow-hidden border border-line bg-white p-5 md:min-h-[15rem] md:p-6">
       <Emboss>{c.icon}</Emboss>
       <div className="relative">
         <h3 className="text-base leading-snug font-medium text-ink md:text-lg">{c.title}</h3>
@@ -60,15 +61,15 @@ export function WhyGrid({ label, title, items }: { label: string; title: string;
     </li>
   );
   return (
-    <section aria-labelledby="why-title" className="py-24 md:py-40">
-      <div className="container-page grid gap-14 lg:grid-cols-12">
+    <Frame id="why" labelledBy="why-title">
+      <div className="grid gap-10 px-5 py-14 md:px-8 md:py-20 lg:grid-cols-12 lg:gap-8">
         <div className="lg:col-span-5 lg:col-start-1">
-          <div className="lg:sticky lg:top-[34svh]">
+          <div className="lg:sticky lg:top-[24svh]">
             <p className="label flex items-center gap-2">
               <span className="h-1.5 w-1.5 rounded-full bg-green" aria-hidden />
               {label}
             </p>
-            <h2 id="why-title" className="display-m mt-5 text-balance !font-medium text-navy">{title}</h2>
+            <h2 id="why-title" className="heading-hero mt-5 text-balance text-[#111]">{title}</h2>
           </div>
         </div>
         <Rise className="lg:col-span-6 lg:col-start-7">
@@ -79,7 +80,7 @@ export function WhyGrid({ label, title, items }: { label: string; title: string;
           </div>
         </Rise>
       </div>
-    </section>
+    </Frame>
   );
 }
 
@@ -107,10 +108,12 @@ export function NetworkWheel({ network, text }: { network: Content["home"]["netw
   );
 
   return (
-    <section ref={root} aria-labelledby="network-title" className="relative overflow-hidden bg-white pt-[20vw] pb-[10vw]">
+    <div className="border-b border-[#e8e6e3] bg-white">
+    <div className="mx-auto w-full max-w-[1180px] [container-type:inline-size]">
+    <section ref={root} aria-labelledby="network-title" className="relative overflow-hidden bg-white pt-[20cqw] pb-[10cqw]">
       <div className="container-page text-center">
         <p className="label">{network.label}</p>
-        <h2 id="network-title" className="mx-auto mt-6 max-w-[22ch] font-serif text-[clamp(2rem,1rem+2.9vw,3.6rem)] leading-[1.05] font-light tracking-[-0.02em] text-navy">
+        <h2 id="network-title" className="mx-auto mt-6 max-w-[22ch] heading-hero text-[#111]">
           {network.title[0]}
           <span className="text-green-deep">{network.title[1]}</span>
           {network.title[2]}
@@ -130,28 +133,28 @@ export function NetworkWheel({ network, text }: { network: Content["home"]["netw
         </ul>
         <p className="my-10 text-base leading-relaxed text-ink">{network.body}</p>
       </div>
-      <div data-ring className="relative mx-auto hidden h-[max(44vw,26rem)] w-screen overflow-hidden pt-[12.5vw] md:block">
-        <div data-circle className="relative mx-auto aspect-square w-[max(90vw,44rem)]">
+      <div data-ring className="relative mx-auto hidden h-[max(44cqw,26rem)] w-full overflow-hidden pt-[12.5cqw] md:block">
+        <div data-circle className="relative mx-auto aspect-square w-[max(90cqw,44rem)]">
           {network.items.map((it, i) => (
             <div
               key={it.name}
-              className="absolute top-1/2 left-1/2 w-[max(10vw,6rem)] origin-top-left"
-              style={{ transform: `rotate(${i * step - 96}deg) translate(calc(max(45vw, 22rem) + max(5vw, 3rem))) rotate(96deg)` }}
+              className="absolute top-1/2 left-1/2 w-[max(10cqw,6rem)] origin-top-left"
+              style={{ transform: `rotate(${i * step - 96}deg) translate(calc(max(45cqw, 22rem) + max(5cqw, 3rem))) rotate(96deg)` }}
             >
               <div className="relative aspect-square w-full overflow-hidden bg-mist">
                 <Image src={it.src} alt="" fill sizes="(min-width: 960px) 10vw, 96px" quality={90} className="object-cover" />
               </div>
-              <p data-name className="mt-[1.667vw] text-center text-[clamp(0.875rem,0.5rem+1vw,1.5rem)] font-medium whitespace-nowrap text-ink">
+              <p data-name className="mt-[1.667cqw] text-center text-[clamp(0.875rem,0.5rem+1cqw,1.5rem)] font-medium whitespace-nowrap text-ink">
                 {it.name}
               </p>
             </div>
           ))}
         </div>
-        <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-[-20vw] h-[49vw] bg-[linear-gradient(180deg,rgba(255,255,255,0)_29.56%,#fff_58.5%)]" />
-        <p className="absolute top-[31.25vw] left-1/2 w-[min(40vw,34rem)] min-w-[18rem] -translate-x-1/2 text-center text-[1rem] leading-snug text-ink md:text-[1.25rem]">{network.body}</p>
+        <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-[-20cqw] h-[49cqw] bg-[linear-gradient(180deg,rgba(255,255,255,0)_29.56%,#fff_58.5%)]" />
+        <p className="absolute top-[31.25cqw] left-1/2 w-[min(40cqw,34rem)] min-w-[18rem] -translate-x-1/2 text-center text-[1rem] leading-snug text-ink md:text-[1.25rem]">{network.body}</p>
       </div>
 
-      <div className="relative mx-auto aspect-[2400/1120] w-screen max-w-none">
+      <div className="relative mx-auto aspect-[2400/1120] w-full max-w-none">
         <Image src="/images/europe-dots.svg" alt={text.mapAlt} fill unoptimized className="object-contain" />
         {network.locations.map((loc, i) => (
           <div key={loc.name} className="absolute" style={{ left: loc.left, top: loc.top }}>
@@ -162,13 +165,13 @@ export function NetworkWheel({ network, text }: { network: Content["home"]["netw
               onMouseEnter={() => setOpen(i)}
               onMouseLeave={() => setOpen(null)}
               onClick={() => setOpen(open === i ? null : i)}
-              className="relative -ml-[0.42vw] -mt-[0.42vw] block h-[max(0.833vw,10px)] w-[max(0.833vw,10px)] rounded-full bg-green-deep"
+              className="relative -ml-[0.42cqw] -mt-[0.42cqw] block h-[max(0.833cqw,10px)] w-[max(0.833cqw,10px)] rounded-full bg-green-deep"
             >
-              <span aria-hidden className="absolute top-1/2 left-1/2 h-[max(2.5vw,28px)] w-[max(2.5vw,28px)] -translate-x-1/2 -translate-y-1/2 animate-ping rounded-full bg-green/40" />
+              <span aria-hidden className="absolute top-1/2 left-1/2 h-[max(2.5cqw,28px)] w-[max(2.5cqw,28px)] -translate-x-1/2 -translate-y-1/2 animate-ping rounded-full bg-green/40" />
             </button>
             <div
               role="tooltip"
-              className={`absolute bottom-[calc(100%+1rem)] left-1/2 w-[max(13.3vw,13rem)] -translate-x-1/2 rounded-xl border border-line bg-white p-[max(1.667vw,1rem)] text-left shadow-[0_2.2vw_0.8vw_-1.7vw_rgba(0,0,0,0.04)] transition-all duration-500 ${
+              className={`absolute bottom-[calc(100%+1rem)] left-1/2 w-[max(13.3cqw,13rem)] -translate-x-1/2 rounded-xl border border-line bg-white p-[max(1.667cqw,1rem)] text-left shadow-[0_2.2cqw_0.8cqw_-1.7cqw_rgba(0,0,0,0.04)] transition-all duration-500 ${
                 open === i ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-2 opacity-0"
               }`}
             >
@@ -181,6 +184,8 @@ export function NetworkWheel({ network, text }: { network: Content["home"]["netw
       </div>
 
     </section>
+    </div>
+    </div>
   );
 }
 
@@ -285,7 +290,7 @@ function Emboss({ children }: { children: React.ReactNode }) {
       strokeWidth={1.4}
       strokeLinecap="round"
       strokeLinejoin="round"
-      className="pointer-events-none absolute -top-[2.75rem] -right-[2.75rem] h-[10rem] w-[10rem] text-paper [filter:drop-shadow(-1px_-1px_1px_rgba(255,255,255,0.95))_drop-shadow(2px_2px_2px_rgba(20,32,54,0.2))] md:-top-[3.75rem] md:-right-[3.75rem] md:h-[14rem] md:w-[14rem]"
+      className="pointer-events-none absolute -top-[2.75rem] -right-[2.75rem] h-[10rem] w-[10rem] text-white [filter:drop-shadow(-1px_-1px_1px_rgba(255,255,255,0.95))_drop-shadow(2px_2px_2px_rgba(20,32,54,0.2))] md:-top-[3.75rem] md:-right-[3.75rem] md:h-[14rem] md:w-[14rem]"
     >
       {children}
     </svg>

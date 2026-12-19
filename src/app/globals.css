@@ -53,10 +53,12 @@ body {
 
 /* Service pages use one white surface and the same navy for typography and accents. */
 .service-page {
+  /* Same black-on-white look as the homepage: navy text and buttons become black here. */
+  --color-navy: #111;
   --color-paper: #fff;
-  --color-ink: var(--color-navy);
-  --color-muted: var(--color-navy);
-  --color-line: color-mix(in srgb, var(--color-navy) 15%, white);
+  --color-ink: #111;
+  --color-muted: #555;
+  --color-line: #e8e6e3;
 }
 
 ::selection {
@@ -135,6 +137,16 @@ select:focus-visible,
   font-size: clamp(1.85rem, 1.2rem + 2.1vw, 3.3rem);
   line-height: 1.06;
   letter-spacing: -0.015em;
+}
+/* Same size as the homepage hero headline, used for every section heading below it. */
+@utility heading-hero {
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  font-size: clamp(1.75rem, 7.2cqw, 3rem);
+  @media (width >= 48rem) {
+    font-size: clamp(2.5rem, 4.6cqw, 6rem);
+  }
 }
 /* Small section label, as on the references: quiet, sentence case, with a brand dot. */
 @utility label {

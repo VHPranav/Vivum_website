@@ -1,4 +1,5 @@
 import type { PathwayDetails } from "@/content/en/wellbeing-pathways";
+import { Frame } from "@/components/home/Frame";
 
 type Labels = {
   clinicDetailsTitle: string; addressLabel: string; hoursLabel: string; phoneLabel: string; websiteLabel: string;
@@ -24,15 +25,17 @@ export function ClinicDetails({ details, currency, labels }: { details?: Pathway
   if (!facts.length && !practitioners?.length && !treatments?.length) return null;
 
   return (
-    <section aria-label={labels.clinicDetailsTitle} className="container-page grid gap-10 py-10 text-navy md:grid-cols-2">
+    <Frame labelledBy="clinic-details" innerClassName="text-[#111]">
+    <h2 id="clinic-details" className="sr-only">{labels.clinicDetailsTitle}</h2>
+    <div className="grid gap-10 px-5 py-12 md:grid-cols-2 md:px-8 md:py-16">
       {facts.length > 0 && (
         <div>
-          <h2 className="text-2xl font-medium">{labels.clinicDetailsTitle}</h2>
+          <h3 className="text-2xl font-medium">{labels.clinicDetailsTitle}</h3>
           <dl className="mt-5 space-y-4">
             {facts.map(({ label, node }) => (
               <div key={label}>
                 <dt className="font-medium">{label}</dt>
-                <dd className="text-navy/80">{node}</dd>
+                <dd className="text-[#444]">{node}</dd>
               </div>
             ))}
           </dl>
@@ -40,13 +43,13 @@ export function ClinicDetails({ details, currency, labels }: { details?: Pathway
       )}
       {practitioners && practitioners.length > 0 && (
         <div>
-          <h2 className="text-2xl font-medium">{labels.practitionersTitle}</h2>
+          <h3 className="text-2xl font-medium">{labels.practitionersTitle}</h3>
           <ul className="mt-5 space-y-5">
             {practitioners.map((p) => (
               <li key={p.name}>
                 <p className="font-medium">{p.name}</p>
-                <p className="text-sm text-navy/70">{p.role}</p>
-                {p.bio && <p className="mt-2 text-navy/80">{p.bio}</p>}
+                <p className="text-sm text-[#666]">{p.role}</p>
+                {p.bio && <p className="mt-2 text-[#444]">{p.bio}</p>}
               </li>
             ))}
           </ul>
@@ -54,20 +57,21 @@ export function ClinicDetails({ details, currency, labels }: { details?: Pathway
       )}
       {treatments && treatments.length > 0 && (
         <div className="md:col-span-2">
-          <h2 className="text-2xl font-medium">{labels.treatmentsTitle}</h2>
+          <h3 className="text-2xl font-medium">{labels.treatmentsTitle}</h3>
           <ul className="mt-5 grid gap-6 md:grid-cols-2">
             {treatments.map((t) => (
-              <li key={t.name} className="border-t border-line pt-4">
+              <li key={t.name} className="border-t border-[#e8e6e3] pt-4">
                 <p className="font-medium">{t.name}</p>
-                {t.description && <p className="mt-1 text-navy/80">{t.description}</p>}
+                {t.description && <p className="mt-1 text-[#444]">{t.description}</p>}
                 {(t.duration || t.price !== undefined) && (
-                  <p className="mt-2 text-sm text-navy/70">{[t.duration, t.price !== undefined && price(t.price, currency)].filter(Boolean).join(" · ")}</p>
+                  <p className="mt-2 text-sm text-[#666]">{[t.duration, t.price !== undefined && price(t.price, currency)].filter(Boolean).join(" · ")}</p>
                 )}
               </li>
             ))}
           </ul>
         </div>
       )}
-    </section>
+    </div>
+    </Frame>
   );
 }

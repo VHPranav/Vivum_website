@@ -68,7 +68,7 @@ export function StepForm({
         <span className="h-1 flex-[3] bg-ink/10" />
       </div>
       <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45, ease }}>
-        <h3 className="mt-8 text-[clamp(1.75rem,1rem+2.2vw,3rem)] leading-[1.05] font-medium tracking-[-0.035em] text-navy">{text.talkAbout}</h3>
+        <h3 className="mt-8 text-[clamp(1.5rem,1rem+1.6vw,2.25rem)] leading-[1.1] font-medium tracking-[-0.02em] text-navy">{text.talkAbout}</h3>
       </motion.div>
       <div className="mt-8 grid grid-cols-2 gap-2">
         {all.map((a) => (
@@ -76,7 +76,7 @@ export function StepForm({
             key={a.id}
             type="button"
             onClick={() => setTimeout(() => setArea(a.id), 120)}
-            className="flex min-h-[5.5rem] flex-col justify-center gap-1 bg-[#f1f0ec] px-3.5 py-3 text-left text-navy transition-colors hover:bg-[#e6e4dd] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy sm:min-h-[6.5rem] sm:px-5 sm:py-4"
+            className="flex min-h-[5.5rem] flex-col justify-center gap-1 border border-[#e8e6e3] bg-white px-3.5 py-3 text-left text-navy transition-colors hover:bg-neutral-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy sm:min-h-[6.5rem] sm:px-5 sm:py-4"
           >
             <span className="text-[0.9375rem] leading-snug font-medium md:text-base">{a.name}</span>
             <span className="text-xs leading-snug text-ink/50">{a.description}</span>

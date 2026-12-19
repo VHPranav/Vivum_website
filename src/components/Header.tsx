@@ -98,7 +98,7 @@ export function Header({ locale, nav, ui, divisions, catalogueLabel, catalogueLi
   const solid = scrolled || open || mega;
 
   const linkCls = (active: boolean) =>
-    `relative py-1 text-[0.9rem] font-medium tracking-[-0.006em] text-ink transition-colors after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:bg-current after:transition-transform after:duration-500 after:ease-[var(--ease-calm)] hover:text-navy hover:after:scale-x-100 ${active ? "text-navy after:scale-x-100" : "after:scale-x-0"}`;
+    `relative py-1 text-[0.9rem] font-medium tracking-[-0.006em] text-[#111] transition-colors after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:bg-current after:transition-transform after:duration-500 after:ease-[var(--ease-calm)] hover:text-black hover:after:scale-x-100 ${active ? "text-black after:scale-x-100" : "after:scale-x-0"}`;
 
   return (
     <>
@@ -108,10 +108,10 @@ export function Header({ locale, nav, ui, divisions, catalogueLabel, catalogueLi
       <header
         className={`fixed inset-x-0 top-0 z-50 transition-[transform,background-color,box-shadow] duration-500 ease-[var(--ease-calm)] ${
           hidden && !open && !mega ? "-translate-y-full" : "translate-y-0"
-        } ${solid ? "bg-white" : "bg-white/0"} border-b ${solid ? "border-line" : "border-transparent"}`}
+        } ${solid ? "bg-white" : "bg-white/0"} border-b ${solid ? "border-[#e8e6e3]" : "border-transparent"}`}
         onMouseLeave={closeMegaSoon}
       >
-        <div className="flex h-[4.5rem] items-stretch justify-between pl-5 md:pl-10 lg:h-[4.5rem]">
+        <div className="relative mx-auto flex h-[4.5rem] w-full max-w-[1180px] items-center justify-between px-5 md:px-8">
           <Link href={L("/")} aria-label={ui.homeLabel} className="relative z-10 flex items-center">
             <Wordmark />
           </Link>
@@ -155,14 +155,14 @@ export function Header({ locale, nav, ui, divisions, catalogueLabel, catalogueLi
             </ul>
           </nav>
 
-          <div className="flex items-stretch">
-            <div className="flex items-center border-l border-line px-2 text-navy sm:px-4">
+          <div className="flex items-center gap-1 sm:gap-3">
+            <div className="flex items-center text-[#111]">
               <Search locale={locale} index={searchIndex} text={searchText} />
             </div>
-            <LanguageSwitch locale={locale} pathname={pathname} ui={ui} className="hidden items-center border-l border-line px-9 xl:flex" />
+            <LanguageSwitch locale={locale} pathname={pathname} ui={ui} className="hidden items-center px-3 text-[#111] xl:flex" />
             <Link
               href={L("/contact")}
-              className="group hidden w-[15rem] items-center justify-center gap-2.5 bg-navy text-[0.825rem] font-medium text-white transition-colors hover:bg-navy-ink sm:inline-flex"
+              className="group hidden min-h-10 items-center justify-center gap-2.5 rounded-full bg-black px-5 text-[0.825rem] font-medium text-white transition-colors hover:bg-[#333] sm:inline-flex"
             >
               {ui.contactCta}
               <Arrow />
@@ -172,7 +172,7 @@ export function Header({ locale, nav, ui, divisions, catalogueLabel, catalogueLi
               onClick={() => setOpen((v) => !v)}
               aria-expanded={open}
               aria-controls="mobile-menu"
-              className="relative z-10 flex w-[4.5rem] items-center justify-center border-l border-line text-navy lg:hidden"
+              className="relative z-10 flex h-10 w-10 items-center justify-center text-[#111] lg:hidden"
             >
               <span className="sr-only">{open ? ui.close : ui.menu}</span>
               <span aria-hidden className="relative block h-3 w-5">
@@ -193,12 +193,13 @@ export function Header({ locale, nav, ui, divisions, catalogueLabel, catalogueLi
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.35, ease }}
-              className="absolute inset-x-0 top-full hidden bg-white p-1 lg:block"
+              className="absolute inset-x-0 top-full hidden border-b border-[#e8e6e3] bg-white lg:block"
             >
-              <div className="grid grid-cols-4 gap-1">
+              <div className="mx-auto w-full max-w-[1180px]">
+              <div className="grid grid-cols-4 border-t border-[#e8e6e3]">
                 {divisions.map((d, i) => (
-                  <motion.div key={d.id} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05 * i, duration: 0.5, ease }}>
-                    <Link href={L(d.href)} onClick={closeMenus} className="group relative flex h-[17.25rem] flex-col items-center justify-center overflow-hidden rounded-md bg-[#e5e5e5] px-6 text-center">
+                  <motion.div key={d.id} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05 * i, duration: 0.5, ease }} className="border-l border-[#e8e6e3] last:border-r">
+                    <Link href={L(d.href)} onClick={closeMenus} className="group relative flex h-[14rem] flex-col items-center justify-center overflow-hidden bg-white px-6 text-center">
                       {d.photo && <Image
                         src={d.photo.src}
                         alt=""
@@ -206,33 +207,34 @@ export function Header({ locale, nav, ui, divisions, catalogueLabel, catalogueLi
                         sizes="25vw"
                         className="scale-105 object-cover opacity-0 transition-[opacity,transform] duration-700 ease-[var(--ease-calm)] group-hover:scale-100 group-hover:opacity-100"
                       />}
-                      <span aria-hidden className="absolute inset-0 bg-black/35 opacity-0 transition-opacity duration-700 group-hover:opacity-100" />
-                      <AreaSymbol id={d.id} className="relative h-[3.75rem] w-[3.75rem] text-navy transition-colors duration-500 group-hover:text-white" />
-                      <span className="relative mt-6 max-w-[16rem] text-[1.125rem] leading-snug font-medium text-ink transition-colors duration-500 group-hover:text-white">{d.name}</span>
+                      <span aria-hidden className="absolute inset-0 bg-black/45 opacity-0 transition-opacity duration-700 group-hover:opacity-100" />
+                      <AreaSymbol id={d.id} className="relative h-[3.25rem] w-[3.25rem] text-[#111] transition-colors duration-500 group-hover:text-white" />
+                      <span className="relative mt-5 max-w-[16rem] text-[1.0625rem] leading-snug font-medium text-[#111] transition-colors duration-500 group-hover:text-white">{d.name}</span>
                     </Link>
                   </motion.div>
                 ))}
               </div>
-              <div className="border-t border-line px-5 pt-5 pb-6">
-                <p className="label">{catalogueLabel}</p>
-                <ul className="mt-4 grid grid-cols-[repeat(3,minmax(0,1.3fr))_repeat(2,minmax(0,1fr))] gap-2">
-                  {catalogueLinks.map((l, i) => (
-                    <motion.li key={l.href} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25 + 0.04 * i, duration: 0.45, ease }}>
-                      <Link
-                        href={L(l.href)}
-                        onClick={closeMenus}
-                        className={`group/cat flex h-full min-h-[5.5rem] flex-col justify-between gap-4 rounded-md border p-4 transition-colors duration-300 ${
-                          l.n ? "border-line bg-white hover:border-navy hover:bg-mist" : "border-navy bg-navy text-white hover:bg-navy-deep"
-                        }`}
-                      >
-                        <span className="flex items-start justify-end gap-3">
-                          <Arrow className="h-3 w-4 shrink-0 transition-transform duration-300 group-hover/cat:translate-x-1" />
-                        </span>
-                        <span className={`text-[0.9375rem] leading-snug font-medium ${l.n ? "text-navy" : ""}`}>{l.label}</span>
-                      </Link>
-                    </motion.li>
-                  ))}
-                </ul>
+              <div className="border-x border-t border-[#e8e6e3] px-5 py-5 md:px-8">
+                <p className="text-sm text-[#666]">{catalogueLabel}</p>
+              </div>
+              <ul className="grid grid-cols-[repeat(3,minmax(0,1.3fr))_repeat(2,minmax(0,1fr))] border-t border-[#e8e6e3]">
+                {catalogueLinks.map((l, i) => (
+                  <motion.li key={l.href} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25 + 0.04 * i, duration: 0.45, ease }} className="border-l border-[#e8e6e3] last:border-r">
+                    <Link
+                      href={L(l.href)}
+                      onClick={closeMenus}
+                      className={`group/cat flex h-full min-h-[5.5rem] flex-col justify-between gap-4 p-4 transition-colors duration-300 ${
+                        l.n ? "bg-white text-[#111] hover:bg-neutral-50" : "bg-black text-white hover:bg-[#333]"
+                      }`}
+                    >
+                      <span className="flex items-start justify-end gap-3">
+                        <Arrow className="h-3 w-4 shrink-0 transition-transform duration-300 group-hover/cat:translate-x-1" />
+                      </span>
+                      <span className="text-[0.9375rem] leading-snug font-medium">{l.label}</span>
+                    </Link>
+                  </motion.li>
+                ))}
+              </ul>
               </div>
             </motion.div>
           )}
@@ -260,7 +262,7 @@ export function Header({ locale, nav, ui, divisions, catalogueLabel, catalogueLi
             animate={{ clipPath: "inset(0 0 0% 0)" }}
             exit={{ clipPath: "inset(0 0 100% 0)" }}
             transition={{ duration: 0.6, ease }}
-            className="fixed inset-0 z-40 overflow-y-auto bg-paper pt-24 pb-10 lg:hidden"
+            className="fixed inset-0 z-40 overflow-y-auto bg-white pt-24 pb-10 lg:hidden"
             data-lenis-prevent
           >
             <nav aria-label={ui.mobileNavLabel} className="container-page">
@@ -272,21 +274,21 @@ export function Header({ locale, nav, ui, divisions, catalogueLabel, catalogueLi
                   <MobileItem key={item.href} i={i} href={L(item.href)} label={item.label} active={isActive(item.href)} onSelect={closeMenus} />
                 ))}
               </ul>
-              <p className="label mt-8">{nav.services.label}</p>
-              <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+              <p className="mt-8 text-sm text-[#666]">{nav.services.label}</p>
+              <ul className="mt-3 grid border-t border-l border-[#e8e6e3] sm:grid-cols-2">
                 {divisions.map((d, i) => (
                   <motion.li key={d.id} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.12 + 0.05 * i, duration: 0.5, ease }}>
-                    <Link href={L(d.href)} onClick={closeMenus} className="block rounded-2xl border border-line bg-white px-4 py-3.5">
-                      <span className="block font-serif text-lg leading-snug text-navy">{d.name}</span>
+                    <Link href={L(d.href)} onClick={closeMenus} className="block border-r border-b border-[#e8e6e3] bg-white px-4 py-4">
+                      <span className="block text-lg leading-snug font-medium text-[#111]">{d.name}</span>
                     </Link>
                   </motion.li>
                 ))}
               </ul>
-              <p className="label mt-6">{catalogueLabel}</p>
-              <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+              <p className="mt-6 text-sm text-[#666]">{catalogueLabel}</p>
+              <ul className="mt-3 grid border-t border-l border-[#e8e6e3] sm:grid-cols-2">
                 {catalogueLinks.map((l, i) => (
                   <motion.li key={l.href} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 + 0.04 * i, duration: 0.5, ease }}>
-                    <Link href={L(l.href)} onClick={closeMenus} className={`flex items-center justify-between gap-3 rounded-2xl border px-4 py-3.5 ${l.n ? "border-line bg-white text-navy" : "border-navy bg-navy text-white"}`}>
+                    <Link href={L(l.href)} onClick={closeMenus} className={`flex h-full items-center justify-between gap-3 border-r border-b border-[#e8e6e3] px-4 py-4 ${l.n ? "bg-white text-[#111]" : "bg-black text-white"}`}>
                       <span>
                         <span className="block text-base leading-snug font-medium">{l.label}</span>
                       </span>
@@ -300,7 +302,11 @@ export function Header({ locale, nav, ui, divisions, catalogueLabel, catalogueLi
                   <MobileItem key={item.href} i={i + 4} href={L(item.href)} label={item.label} active={isActive(item.href)} onSelect={closeMenus} />
                 ))}
               </ul>
-              <LanguageSwitch locale={locale} pathname={pathname} ui={ui} onSelect={closeMenus} className="mt-8 flex border-t border-line pt-5" />
+              <Link href={L("/contact")} onClick={closeMenus} className="mt-6 flex min-h-12 items-center justify-between gap-3 rounded-full bg-black px-6 text-[0.9375rem] font-medium text-white">
+                {ui.contactCta}
+                <Arrow className="h-3 w-4 shrink-0" />
+              </Link>
+              <LanguageSwitch locale={locale} pathname={pathname} ui={ui} onSelect={closeMenus} className="mt-8 flex border-t border-[#e8e6e3] pt-5" />
             </nav>
           </motion.div>
         )}
@@ -311,10 +317,10 @@ export function Header({ locale, nav, ui, divisions, catalogueLabel, catalogueLi
 
 function MobileItem({ i, href, label, active, onSelect }: { i: number; href: string; label: string; active: boolean; onSelect: () => void }) {
   return (
-    <motion.li initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05 * i, duration: 0.5, ease }} className="border-b border-line">
-      <Link href={href} onClick={onSelect} aria-current={active ? "page" : undefined} className={`flex items-center justify-between py-4 font-serif text-[2rem] font-light ${active ? "text-navy" : "text-ink"}`}>
+    <motion.li initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05 * i, duration: 0.5, ease }} className="border-b border-[#e8e6e3]">
+      <Link href={href} onClick={onSelect} aria-current={active ? "page" : undefined} className={`flex items-center justify-between py-4 text-[1.75rem] font-medium tracking-[-0.02em] ${active ? "text-black" : "text-[#111]"}`}>
         {label}
-        {active && <span className="h-1.5 w-1.5 rounded-full bg-gold" aria-hidden />}
+        {active && <span className="h-1.5 w-1.5 rounded-full bg-black" aria-hidden />}
       </Link>
     </motion.li>
   );

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import type { Content } from "@/content";
 import { Arrow } from "@/components/ui/Kit";
+import { Frame } from "@/components/home/Frame";
 
 type Labels = Content["text"]["catalogue"];
 type Solution = Content["aiSolutions"]["solutions"][number];
@@ -30,7 +31,7 @@ export function AiSolutionsBrowser({ solutions, areas, groups, labels, enquiryHr
   const filtered = area !== "" || q !== "";
 
   return (
-    <section aria-labelledby="ai-list" className="px-5 pb-14 text-navy md:px-[2.4vw] md:pb-[5vw]">
+    <Frame labelledBy="ai-list" innerClassName="px-5 py-12 text-navy md:px-8 md:py-16">
       <h2 id="ai-list" className="sr-only">{labels.aiSolutions}</h2>
       <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
         <div role="group" aria-label={labels.areaFilter} className="flex flex-wrap gap-2">
@@ -38,7 +39,7 @@ export function AiSolutionsBrowser({ solutions, areas, groups, labels, enquiryHr
             const on = area === a.code;
             const count = a.code ? solutions.filter((s) => s.area === a.code).length : solutions.length;
             return (
-              <button key={a.code} type="button" aria-pressed={on} onClick={() => { setArea(a.code); setOpen(null); }} className={`min-h-11 rounded-full border px-4 text-[0.8125rem] transition-colors ${on ? "border-navy bg-navy text-white" : "border-line bg-white text-ink/75 hover:border-navy/40 hover:text-navy"}`}>
+              <button key={a.code} type="button" aria-pressed={on} onClick={() => { setArea(a.code); setOpen(null); }} className={`min-h-11 rounded-full border px-4 text-[0.8125rem] transition-colors ${on ? "border-black bg-black text-white" : "border-line bg-white text-ink/75 hover:border-navy/40 hover:text-navy"}`}>
                 {a.code ? `${a.code} · ` : ""}{a.name} <span className={on ? "text-white/70" : "text-navy/45"}>{count}</span>
               </button>
             );
@@ -90,7 +91,7 @@ export function AiSolutionsBrowser({ solutions, areas, groups, labels, enquiryHr
                         </Link>
                       </article>
                     ) : (
-                      <button type="button" aria-expanded={false} onClick={() => setOpen(s.code)} aria-label={`${labels.openSolution}: ${s.name}`} className="flex h-full min-h-[14rem] w-full flex-col justify-between gap-6 p-5 text-left transition-colors hover:bg-mist md:p-7">
+                      <button type="button" aria-expanded={false} onClick={() => setOpen(s.code)} aria-label={`${labels.openSolution}: ${s.name}`} className="flex h-full min-h-[14rem] w-full flex-col justify-between gap-6 p-5 text-left transition-colors hover:bg-neutral-50 md:p-7">
                         <span>
                           <span className={`block ${cap} text-green-deep`}>{s.code}</span>
                           <span className="mt-4 block text-[1.375rem] leading-tight tracking-[-0.02em]">{s.name}</span>
@@ -103,10 +104,10 @@ export function AiSolutionsBrowser({ solutions, areas, groups, labels, enquiryHr
                 );
               })}
             </ul>
-            {g.note && !filtered && <p className="mt-4 max-w-3xl border-l-2 border-green-deep pl-4 text-sm text-navy/70">{g.note}</p>}
+            {g.note && !filtered && groups.findIndex((x) => x.note === g.note) === groups.indexOf(g) && <p className="mt-4 max-w-3xl border-l-2 border-green-deep pl-4 text-sm text-navy/70">{g.note}</p>}
           </div>
         );
       })}
-    </section>
+    </Frame>
   );
 }

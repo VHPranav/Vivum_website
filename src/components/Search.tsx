@@ -17,7 +17,7 @@ function find(index: SearchEntry[], query: string) {
   const words = fold(query).split(/\s+/).filter(Boolean);
   if (!words.length) return [];
   const phrase = words.join(" ");
-  return index
+  const scored = index
     .map((e) => {
       const t = fold(e.title), d = fold(e.description), k = fold(e.keywords);
       const all = `${t} ${d} ${k} ${fold(e.section)}`;
@@ -29,7 +29,20 @@ function find(index: SearchEntry[], query: string) {
       return { e, score };
     })
     .filter((x): x is { e: SearchEntry; score: number } => x !== null)
-    .sort((a, b) => b.score - a.score)
+    .sort((a, b) => b.score - a.score);
+
+  // No duplicates: the same page and title only once, and a broad parent page (e.g. the Consulting
+  // area) is dropped when more specific pages under it already match and it matches only by keyword.
+  const seen = new Set<string>();
+  const unique = scored.filter(({ e }) => {
+    const key = `${e.href}|${fold(e.title)}`;
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+  const inTitle = (e: SearchEntry) => words.every((w) => fold(e.title).includes(w));
+  return unique
+    .filter(({ e }) => inTitle(e) || !unique.some((o) => o.e !== e && o.e.href.split("#")[0].startsWith(`${e.href.split("#")[0].replace(/\/$/, "")}/`) && inTitle(o.e)))
     .slice(0, 12)
     .map((x) => x.e);
 }

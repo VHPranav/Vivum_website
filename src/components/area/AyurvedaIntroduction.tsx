@@ -1,47 +1,41 @@
 import Image from "next/image";
 import { Arrow } from "@/components/ui/Kit";
+import { Frame, FrameHead } from "@/components/home/Frame";
 import type { Content } from "@/content";
 
+const line = "border-[#e8e6e3]";
+
+/** "What is Ayurveda?": heading and intro on top, then the photo beside the first-consultation steps. */
 export function AyurvedaIntroduction({ content }: { content: Content }) {
   const t = content.text.ayurveda;
   return (
-    <section id="about-ayurveda" aria-labelledby="about-ayurveda-title" className="scroll-mt-24 bg-cream py-12 text-navy md:py-16">
-      <div className="container-page">
-        <div className="grid overflow-hidden rounded-2xl border border-navy/10 bg-white lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
-          <div className="relative aspect-[16/9] bg-mist lg:aspect-auto">
-            <Image
-              src="/images/ayurveda-introduction.webp"
-              alt={t.imageAlt}
-              fill
-              sizes="(min-width: 1024px) 45vw, 100vw"
-              className="object-cover"
-            />
-          </div>
+    <Frame id="about-ayurveda" labelledBy="about-ayurveda-title" innerClassName="text-[#111]">
+      <FrameHead id="about-ayurveda-title" title={t.title} body={t.intro} />
+      <div className={`grid border-t lg:grid-cols-2 ${line}`}>
+        <div className="relative aspect-[16/10] bg-[#f4f4f4] lg:aspect-auto lg:min-h-[26rem]">
+          <Image src="/images/ayurveda-introduction.webp" alt={t.imageAlt} fill sizes="(min-width: 1180px) 590px, 100vw" quality={90} className="object-cover" />
+        </div>
 
-          <div className="p-6 sm:p-9 xl:p-12">
-            <h2 id="about-ayurveda-title" className="display-m">{t.title}</h2>
-            <p className="mt-4 max-w-xl leading-relaxed">
-              {t.intro}
-            </p>
-
-            <div className="mt-6 border-l-2 border-gold bg-mist p-4 sm:p-5">
-              <h3 className="text-lg font-medium">{t.firstTitle}</h3>
-              <ul className="mt-3 list-disc space-y-1.5 pl-4 text-sm leading-relaxed marker:text-green-deep">
-                {t.firstItems.map((item) => <li key={item}>{item}</li>)}
-              </ul>
-            </div>
-
-            <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm font-medium">
-              <a href="#pathways" className="inline-flex min-h-12 items-center gap-2 bg-navy px-6 py-2 text-white transition-colors hover:bg-navy-deep">
-                {t.clinicsLink} <Arrow className="h-4 w-4 shrink-0" />
-              </a>
-              <a href={t.overviewHref} className="link-u">
-                {t.overviewLink}
-              </a>
-            </div>
+        <div className={`flex flex-col ${line} max-lg:border-t lg:border-l`}>
+          <h3 className="px-5 pt-8 pb-5 text-xl font-medium md:px-8 md:pt-10">{t.firstTitle}</h3>
+          <ol className={`border-t ${line}`}>
+            {t.firstItems.map((item, i) => (
+              <li key={item} className={`grid grid-cols-[2rem_1fr] gap-3 border-b px-5 py-5 text-[0.9375rem] leading-snug md:px-8 ${line}`}>
+                <span aria-hidden className="text-sm text-[#666] tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ol>
+          <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-3 px-5 py-8 text-sm font-medium md:px-8">
+            <a href="#pathways" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-black px-6 py-2 text-white transition-colors hover:bg-[#333]">
+              {t.clinicsLink} <Arrow className="h-4 w-4 shrink-0" />
+            </a>
+            <a href={t.overviewHref} className="link-u">
+              {t.overviewLink}
+            </a>
           </div>
         </div>
       </div>
-    </section>
+    </Frame>
   );
 }

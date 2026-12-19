@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import type { Content } from "@/content";
-import { SplitLines } from "@/components/motion/Text";
+import { Frame, FrameHead } from "@/components/home/Frame";
 import { Arrow } from "@/components/ui/Kit";
 
 type Example = Content["extras"]["consultingExamples"][number];
@@ -39,16 +39,10 @@ export function ExamplesGrid({ items, labels }: { items: readonly Example[]; lab
   };
 
   return (
-    <section id="in-practice" aria-labelledby="in-practice-title" className="scroll-mt-24 px-5 py-16 text-navy md:px-[2.4vw] md:py-[6vw]">
-      <div className="grid gap-6 lg:grid-cols-12 lg:gap-x-10">
-        <div className="lg:col-span-6">
-          <p className="label flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full bg-green" aria-hidden />{labels.label}</p>
-          <SplitLines as="h2" id="in-practice-title" className="mt-6 text-[clamp(2.5rem,1rem+5vw,5.5rem)] leading-[0.95] font-medium tracking-[-0.045em]">{labels.title}</SplitLines>
-        </div>
-        <p className="max-w-[26rem] self-end text-[1.0625rem] leading-relaxed text-navy/80 lg:col-span-4 lg:col-start-9">{labels.lede}</p>
-      </div>
-
-      <div role="group" aria-label={labels.filter} className="mt-12 flex flex-wrap gap-2 md:mt-16">
+    <Frame id="in-practice" labelledBy="in-practice-title" innerClassName="text-[#111]">
+      <FrameHead id="in-practice-title" title={labels.title} body={labels.lede} />
+      <div className="px-5 pb-12 md:px-8 md:pb-16">
+      <div role="group" aria-label={labels.filter} className="flex flex-wrap gap-2">
         {["", ...sectors].map((s) => {
           const on = sector === s;
           const count = s ? items.filter((x) => sectorOf(x) === s).length : items.length;
@@ -104,6 +98,7 @@ export function ExamplesGrid({ items, labels }: { items: readonly Example[]; lab
           );
         })}
       </ol>
-    </section>
+      </div>
+    </Frame>
   );
 }

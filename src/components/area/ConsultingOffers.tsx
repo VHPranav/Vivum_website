@@ -3,7 +3,7 @@ import { ConsultingMatcher } from "./ConsultingMatcher";
 import { ConsultingDetail } from "./ConsultingDetail";
 import { ConsultingTraining } from "./ConsultingTraining";
 import { ConsultingExamples } from "./ConsultingExamples";
-import { SplitLines } from "@/components/motion/Text";
+import { Frame } from "@/components/home/Frame";
 import Image from "next/image";
 import type { Content } from "@/content";
 import { reviewMode } from "@/lib/site";
@@ -38,15 +38,15 @@ export function ConsultingOffers({ content }: { content: Content }) {
   const { outRiftMediaPartner, featuredConsultingOffers, fractionalLeadershipOffer, processLedAiOffer } = content.extras;
   return (
     <>
-    <section id="services" aria-labelledby="consulting-offers" className="service-overview service-overview--orange scroll-mt-24 space-y-[8vw] px-5 py-[8vw] text-navy md:space-y-[6vw] md:px-[2.4vw] md:py-[7vw]">
-      <header className="grid gap-10 md:grid-cols-2">
-        <SplitLines as="p" className="max-w-[30rem] text-[1.25rem] leading-[1.3] font-medium md:text-[1.6rem]">
-          Five service areas, one consistent way of working. Each can be contracted on its own; most clients start with a short, well-defined engagement. We confirm whether we can proceed and agree the scope before work begins.
-        </SplitLines>
-        <h2 id="consulting-offers" className="min-w-0 text-[clamp(2rem,9vw,3rem)] leading-[1.02] font-medium tracking-[-0.035em] md:text-[clamp(2rem,4.5vw,6.5rem)]">
-          <SplitLines as="span" className="block">{L.serviceLine1}</SplitLines>
-          <SplitLines as="span" className="block">{L.serviceLine2}</SplitLines>
+    <section id="services" aria-labelledby="consulting-offers" className="scroll-mt-20 border-b border-[#e8e6e3] bg-white text-[#111]">
+     <div className="mx-auto w-full max-w-[1180px] space-y-12 px-5 py-12 [container-type:inline-size] md:px-8 md:py-16">
+      <header className="grid gap-6 md:grid-cols-2 md:gap-10">
+        <h2 id="consulting-offers" className="heading-hero text-[#111]">
+          {L.serviceLine1} {L.serviceLine2}
         </h2>
+        <p className="max-w-[34rem] text-[0.9375rem] leading-relaxed text-[#111] md:pt-1">
+          Five service areas, one consistent way of working. Each can be contracted on its own; most clients start with a short, well-defined engagement. We confirm whether we can proceed and agree the scope before work begins.
+        </p>
       </header>
 
       <div>
@@ -179,8 +179,9 @@ export function ConsultingOffers({ content }: { content: Content }) {
       </div>
 
       <div className="flex justify-end">
-        <a href="#enquiry" className="inline-flex min-h-12 items-center bg-navy px-7 text-[0.825rem] font-medium text-white transition-colors hover:bg-navy/90">{L.discuss}</a>
+        <a href="#enquiry" className="inline-flex min-h-11 items-center rounded-full bg-black px-7 text-[0.825rem] font-medium text-white transition-colors hover:bg-[#333]">{L.discuss}</a>
       </div>
+     </div>
     </section>
 
     <ConsultingTraining content={content} />
@@ -188,9 +189,9 @@ export function ConsultingOffers({ content }: { content: Content }) {
     <ConsultingExamples content={content} />
 
     {reviewMode && (
-      <section id="lead-consultant" aria-labelledby="lead-consultant-title" className="container-page scroll-mt-24 py-12 text-navy md:py-16">
+      <Frame id="lead-consultant" labelledBy="lead-consultant-title" innerClassName="px-5 py-12 text-navy md:px-8 md:py-16">
         {/* Compact profile (16 Dec review 2.9): portrait and text side by side, stacked on mobile. */}
-        <div className="grid items-start gap-6 border-t border-navy pt-10 sm:grid-cols-[11rem_1fr] sm:gap-8 lg:grid-cols-[13rem_1fr]">
+        <div className="grid items-start gap-6 sm:grid-cols-[11rem_1fr] sm:gap-8 lg:grid-cols-[13rem_1fr]">
           <div className="relative aspect-[4/5] w-36 overflow-hidden bg-cream sm:w-full">
             <Image src="/images/team-sandra-studio-hq.webp" alt={`Portrait of ${consulting.people.name}`} fill sizes="(min-width: 1024px) 208px, (min-width: 640px) 176px, 144px" className="object-cover object-[50%_20%]" />
           </div>
@@ -202,7 +203,7 @@ export function ConsultingOffers({ content }: { content: Content }) {
             <p className="mt-3 text-[0.9375rem] leading-relaxed text-navy/70">{consulting.people.advisory}</p>
           </div>
         </div>
-      </section>
+      </Frame>
     )}
     <ConsultingMatcher content={content} />
 

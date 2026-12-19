@@ -2,27 +2,23 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useRef, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
 import { localePath, type Locale } from "@/i18n/config";
 import type { AreaPage } from "@/content/en/areas";
-import { EnquiryAnchor } from "@/components/forms/EnquiryAnchor";
-import { AreaSymbol } from "@/components/AreaSymbol";
-import { Clouds } from "@/components/home/Clouds";
-import { FillText, SplitLines } from "@/components/motion/Text";
-import { gsap, prefersReducedMotion, useGSAP } from "@/components/motion/gsap";
+import { Hero } from "@/components/home/Hero";
+import type { Content } from "@/content";
+import { Frame, FrameHead } from "@/components/home/Frame";
 
 type Other = { id: string; href: string; title: [string, string]; lede: string; facts: AreaPage["facts"] };
-const ease = [0.22, 1, 0.36, 1] as const;
+const line = "border-[#e8e6e3]";
 
 /**
  * Area page after the Tresmares Capital solution pages:
  * Hero → audience gallery → service details → other areas.
  */
-export function AreaDetail({ page, others, locale, audienceLabel, otherLabel, afterHero, children }: { page: AreaPage; others: Other[]; locale: Locale; audienceLabel: string; otherLabel: string; afterHero?: React.ReactNode; children?: React.ReactNode }) {
+export function AreaDetail({ page, others, locale, audienceLabel, otherLabel, ui, afterHero, children }: { page: AreaPage; others: Other[]; locale: Locale; ui: Content["ui"]; audienceLabel: string; otherLabel: string; afterHero?: React.ReactNode; children?: React.ReactNode }) {
   return (
     <>
-      <AreaHero page={page} image={page.gallery.images[0]} />
+      <AreaHero page={page} image={page.gallery.images[0]} locale={locale} ui={ui} />
       <Gallery images={page.gallery.images} heading={audienceLabel} text={page.intro.audience} />
       {afterHero}
       {page.table && <Table table={page.table} cta={page.cta} locale={locale} />}
@@ -32,139 +28,75 @@ export function AreaDetail({ page, others, locale, audienceLabel, otherLabel, af
   );
 }
 
-function Facts({ facts, className = "", spread = false }: { facts: AreaPage["facts"]; className?: string; spread?: boolean }) {
+function Facts({ facts }: { facts: AreaPage["facts"] }) {
   return (
-    <dl className={spread ? `grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-3 md:flex md:justify-between md:gap-x-8 ${className}` : `grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-3 lg:grid-cols-6 ${className}`}>
+    <dl className={`grid grid-cols-2 border-t sm:grid-cols-3 lg:flex ${line}`}>
       {facts.map((f) => (
-        <div key={f.k}>
-          <dt className="text-[0.675rem] font-medium tracking-[0.02em] text-navy uppercase">{f.k}</dt>
-          <dd className="mt-1 text-[0.675rem] font-bold text-navy">{f.v}</dd>
+        <div key={f.k} className={`flex flex-col items-center justify-center px-4 py-8 text-center ${line} border-b border-l last:border-r max-lg:nth-[2n]:border-r lg:flex-1 lg:border-b-0 max-lg:last:odd:col-span-2`}>
+          <dt className="text-[0.75rem] font-medium text-[#666]">{f.k}</dt>
+          <dd className="mt-1.5 max-w-[18ch] text-sm leading-snug font-medium text-[#111]">{f.v}</dd>
         </div>
       ))}
     </dl>
   );
 }
 
-function AreaHero({ page, image }: { page: AreaPage; image: string }) {
-  const progress = useRef(0);
+/** Opening: the same landscape-and-clouds hero as the homepage and About, at 75% of the screen height. */
+function AreaHero({ page, image, locale, ui }: { page: AreaPage; image: string; locale: Locale; ui: Content["ui"] }) {
   return (
-    <section aria-labelledby="area-title" className="flex min-h-screen flex-col bg-white supports-[height:100svh]:min-h-[100svh]">
-      <div className="relative isolate flex min-h-[14rem] flex-1 items-center justify-center overflow-hidden px-5 pt-20 pb-6 sm:min-h-[17rem] lg:min-h-[21rem]">
-        <div aria-hidden className="absolute inset-0">
-          <Image src={image} alt="" fill preload sizes="100vw" quality={90} className="object-cover" />
-          <Clouds progressRef={progress} className="absolute inset-0 [&[data-fallback]]:hidden" />
-          <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-white to-transparent" />
-        </div>
-        <div className="relative">
-          {/* Soft cloud banks behind the title so it stays readable over any photo. */}
-          <div aria-hidden className="pointer-events-none absolute top-1/2 left-1/2 h-[150%] w-[115%] max-w-none -translate-x-1/2 -translate-y-1/2">
-            <div className="absolute top-[18%] left-[12%] h-[62%] w-[52%] rounded-[50%] bg-[radial-gradient(closest-side,rgba(255,255,255,0.9),rgba(255,255,255,0.55)_55%,rgba(255,255,255,0)_100%)] blur-2xl" />
-            <div className="absolute top-[8%] right-[10%] h-[58%] w-[48%] rounded-[50%] bg-[radial-gradient(closest-side,rgba(255,255,255,0.85),rgba(255,255,255,0.5)_55%,rgba(255,255,255,0)_100%)] blur-2xl" />
-            <div className="absolute bottom-[6%] left-[28%] h-[56%] w-[56%] rounded-[50%] bg-[radial-gradient(closest-side,rgba(255,255,255,0.9),rgba(255,255,255,0.55)_55%,rgba(255,255,255,0)_100%)] blur-2xl" />
-            <div className="absolute top-[30%] left-[30%] h-[44%] w-[42%] rounded-[50%] bg-[radial-gradient(closest-side,rgba(255,255,255,0.8),rgba(255,255,255,0)_100%)] blur-xl" />
-          </div>
-          <h1
-            id="area-title"
-            className="relative mx-auto max-w-full text-center text-[clamp(2.5rem,1rem+5.4vw,6rem)] leading-[0.95] font-medium tracking-[-0.04em] text-navy"
-          >
-            <SplitLines as="span" on="load" delay={0.1} className="block">
-              {page.title[0]}
-            </SplitLines>
-            <SplitLines as="span" on="load" delay={0.2} className="block">
-              {page.title[1]}
-            </SplitLines>
-          </h1>
-        </div>
-      </div>
-      <div className="container-page w-full pt-5 pb-6 sm:pt-7">
-        <div className="flex flex-col items-start gap-5 md:flex-row md:items-center md:justify-between md:gap-12">
-          <div className="max-w-[40rem]">
-            <p className="text-lg leading-snug font-medium tracking-[-0.02em] text-navy lg:text-2xl">{page.intro.offer}</p>
-            {/* Who it is for, on the first screen (16 Dec review, item 1.3). */}
-            <p className="mt-3 text-[0.9375rem] leading-relaxed text-navy/70 lg:text-base">{page.intro.audience}</p>
-          </div>
-          <EnquiryAnchor className="inline-flex min-h-12 w-fit shrink-0 items-center bg-navy px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-green-deep focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-navy">
-            {page.intro.enquiryLabel}
-          </EnquiryAnchor>
-        </div>
-        <Facts facts={page.facts.filter(({ k }) => k !== "For")} spread className="mt-7 md:mt-8" />
-      </div>
-    </section>
+    <>
+      <Hero
+        locale={locale}
+        hero={{ h1: page.title.join(" "), lines: page.title.map((text) => ({ text })), lede: page.intro.offer, primary: { label: page.intro.enquiryLabel, href: "#enquiry" } }}
+        ui={ui}
+        image={image}
+        wash
+        short
+        wideLede
+      />
+      <Frame labelledBy="hero-title">
+        <p className="mx-auto max-w-[44rem] px-5 py-12 text-center text-base leading-relaxed text-[#111] md:px-8 md:py-16 lg:text-lg">{page.intro.audience}</p>
+        <Facts facts={page.facts.filter(({ k }) => k !== "For")} />
+      </Frame>
+    </>
   );
 }
 
-/**
- * Four large photos scattered around the heading (Tresmares gallery). Laid out in rows with clear
- * gaps so text never sits on a photo; each photo drifts only slightly on scroll.
- */
+/** Audience: heading and text, then two large photos side by side. */
 function Gallery({ images, heading, text }: { images: AreaPage["gallery"]["images"]; heading: string; text: string }) {
-  const root = useRef<HTMLElement>(null);
-  useGSAP(
-    () => {
-      if (prefersReducedMotion()) return;
-      root.current!.querySelectorAll<HTMLElement>("[data-speed]").forEach((el) => {
-        const d = Number(el.dataset.speed);
-        gsap.fromTo(el, { yPercent: d }, { yPercent: -d, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: true } });
-      });
-    },
-    { scope: root },
-  );
-  const [a, b, c, d] = images;
-  const img = (src: string, cls: string, speed: number, sizes: string) => (
-    <div className={`overflow-hidden bg-white ${cls}`}>
-      <div data-speed={speed} className="relative h-[112%] -translate-y-[6%]">
-        <Image src={src} alt="" fill loading="eager" sizes={sizes} quality={90} className="object-cover" />
-      </div>
-    </div>
-  );
   return (
-    <section ref={root} aria-labelledby="area-audience-title" className="bg-white py-[6vw]">
-      <div className="grid grid-cols-2 items-start gap-x-5 gap-y-10 px-5 lg:grid-cols-12 lg:gap-x-6 lg:gap-y-0 lg:px-0">
-        {img(a, "aspect-square w-full lg:col-span-2 lg:col-start-1 lg:row-start-1", 5, "(min-width: 1024px) 17vw, 45vw")}
-        {img(b, "mt-10 aspect-[4/5] w-full lg:col-span-3 lg:col-start-10 lg:row-span-3 lg:row-start-1 lg:mt-[10vw]", 5, "(min-width: 1024px) 25vw, 45vw")}
-        <FillText as="h2" id="area-audience-title" className="col-span-2 text-[clamp(2rem,3.6vw,4.5rem)] leading-[1.05] font-medium tracking-[-0.04em] text-navy lg:col-span-5 lg:col-start-4 lg:row-start-2 lg:mt-[5vw]">
-          {heading}
-        </FillText>
-        <p className="col-span-2 max-w-[24rem] text-lg leading-[1.35] text-navy lg:col-span-3 lg:col-start-6 lg:row-start-3 lg:mt-8 lg:text-xl">
-          {text}
-        </p>
-      </div>
-      {/* row 3: two photos */}
-      <div className="mt-12 flex items-start justify-between gap-5 pr-5 md:mt-[4vw] md:pr-[6vw]">
-        {img(c, "aspect-[3/2] w-[54vw] md:w-[38vw]", 5, "(min-width: 768px) 38vw, 54vw")}
-        {img(d, "mt-[20vw] aspect-[4/5] w-[30vw] md:mt-[10vw] md:w-[24vw]", 5, "(min-width: 768px) 24vw, 30vw")}
-      </div>
-    </section>
+    <Frame labelledBy="area-audience-title">
+      <FrameHead id="area-audience-title" title={heading} body={text} />
+      <ul className={`grid border-t sm:grid-cols-2 ${line}`}>
+        {images.slice(1, 3).map((src, i) => (
+          <li key={src} className={`relative aspect-[4/3] w-full overflow-hidden ${line} max-sm:border-b ${i ? "sm:border-l" : ""}`}>
+            <Image src={src} alt="" fill sizes="(min-width: 1180px) 590px, (min-width: 640px) 50vw, 100vw" quality={90} className="object-cover" />
+          </li>
+        ))}
+      </ul>
+    </Frame>
   );
 }
 
 function Table({ table, cta, locale }: { table: NonNullable<AreaPage["table"]>; cta: AreaPage["cta"]; locale: Locale }) {
   return (
-    <section aria-label={table.columns[0]} className="service-overview px-5 py-[8vw] md:px-[2.4vw] md:py-[7vw]">
-      <div className="grid gap-10 md:grid-cols-2">
-        <SplitLines as="p" className="max-w-[30rem] text-[1.25rem] leading-[1.3] font-medium text-navy md:text-[1.6rem]">
-          {table.intro}
-        </SplitLines>
-        <h2 className="min-w-0 text-[clamp(2rem,9vw,3rem)] leading-[1.02] font-medium tracking-[-0.035em] text-navy md:text-[clamp(2rem,4.5vw,6.5rem)]">
-          <SplitLines as="span" className="block">{table.heading[0]}</SplitLines>
-          <SplitLines as="span" className="block">{table.heading[1]}</SplitLines>
-        </h2>
-      </div>
-      <div className="mt-[6vw]">
-        <div className="hidden grid-cols-12 border-b border-navy/15 pb-3 text-[0.675rem] text-navy/50 md:grid">
+    <Frame labelledBy="area-table-title">
+      <FrameHead id="area-table-title" title={`${table.heading[0]} ${table.heading[1]}`} body={table.intro} />
+      <div className={`border-t ${line}`}>
+        <div className={`hidden grid-cols-12 border-b px-8 py-3 text-[0.75rem] text-[#666] md:grid ${line}`}>
           <span className="col-span-5">{table.columns[0]}</span>
           <span className="col-span-3">{table.columns[1]}</span>
           <span className="col-span-2">{table.columns[2]}</span>
           <span className="col-span-2 text-right">{table.columns[3]}</span>
         </div>
         {table.groups.map((g) => (
-          <div key={g.name} className="grid grid-cols-1 gap-4 border-b border-navy/15 py-8 md:grid-cols-12 md:py-10">
-            <h3 className="text-[1.75rem] leading-[1.05] font-medium tracking-[-0.015em] text-navy md:col-span-5 md:max-w-[14ch] md:text-[clamp(1.5rem,0.6rem+1.6vw,2.25rem)]">{g.name}</h3>
+          <div key={g.name} className={`grid grid-cols-1 gap-4 border-b px-5 py-8 md:grid-cols-12 md:px-8 md:py-10 ${line}`}>
+            <h3 className="text-xl leading-tight font-medium text-[#111] md:col-span-5 md:max-w-[16ch]">{g.name}</h3>
             <ul className="space-y-3 md:col-span-7">
               {g.rows.map((r, i) => (
-                <li key={i} className="grid grid-cols-7 gap-4 text-[0.75rem] leading-snug text-navy">
+                <li key={i} className="grid grid-cols-7 gap-4 text-[0.8125rem] leading-snug text-[#111]">
                   <span className="col-span-4 md:col-span-3">{r[0]}</span>
-                  <span className="hidden md:col-span-2 md:block">{r[1]}</span>
+                  <span className="hidden text-[#666] md:col-span-2 md:block">{r[1]}</span>
                   <span className="col-span-3 text-right md:col-span-2">{r[2]}</span>
                 </li>
               ))}
@@ -172,86 +104,32 @@ function Table({ table, cta, locale }: { table: NonNullable<AreaPage["table"]>; 
           </div>
         ))}
       </div>
-      <div className="mt-10 flex flex-wrap items-center justify-between gap-6">
-        {table.note ? <p className="max-w-md text-[0.75rem] text-navy/60">{table.note}</p> : <span />}
-        <Link href={cta.href.startsWith("#") ? cta.href : localePath(locale, cta.href)} className="inline-flex min-h-12 items-center bg-navy px-7 text-[0.825rem] font-medium text-white transition-colors hover:bg-navy/90">
+      <div className="flex flex-wrap items-center justify-between gap-6 px-5 py-8 md:px-8">
+        {table.note ? <p className="max-w-md text-[0.75rem] text-[#666]">{table.note}</p> : <span />}
+        <Link href={cta.href.startsWith("#") ? cta.href : localePath(locale, cta.href)} className="inline-flex min-h-11 items-center rounded-full bg-black px-7 text-[0.825rem] font-medium text-white transition-colors hover:bg-[#333]">
           {cta.label}
         </Link>
       </div>
-
-    </section>
+    </Frame>
   );
 }
 
-/** "Other solutions": big two-line names that open to show facts over an embossed (raised, colourless) symbol. */
+/** The other business areas: one framed cell each with its name, a line about it and its key facts. */
 function OtherAreas({ others, locale, label }: { others: Other[]; locale: Locale; label: string }) {
-  const [open, setOpen] = useState(0);
   return (
-    <section aria-labelledby="other-areas" className="bg-white px-5 py-[8vw] md:px-[2.4vw]">
-      <p id="other-areas" className="border-b border-navy/15 pb-3 text-[0.675rem] text-navy/50">
-        {label}
-      </p>
-      <ul>
-        {others.map((o, i) => {
-          const isOpen = open === i;
-          return (
-            <li key={o.id} onMouseEnter={() => setOpen(i)} className="relative border-b border-navy/15">
-              <div className="relative overflow-hidden">
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div
-                      aria-hidden
-                      initial={{ opacity: 0, scale: 0.94 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      exit={{ opacity: 0, scale: 0.94 }}
-                      transition={{ duration: 0.8, ease }}
-                      className="pointer-events-none absolute inset-y-[8%] left-[30%] hidden w-[34%] md:block"
-                    >
-                      <AreaSymbol id={o.id} mono className="h-full w-full text-white [filter:drop-shadow(-2px_-2px_2px_rgba(255,255,255,1))_drop-shadow(4px_5px_7px_rgba(20,32,54,0.13))]" />
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-                <div className="relative grid grid-cols-1 gap-6 md:grid-cols-12">
-                  <button type="button" aria-expanded={isOpen} onClick={() => setOpen(i)} className="py-8 text-left md:col-span-8">
-                    <span className="block text-[clamp(2rem,1rem+3vw,3.75rem)] leading-[0.98] font-medium tracking-[-0.02em] text-navy">
-                      {o.title[0]}
-                      <br />
-                      {o.title[1]}
-                    </span>
-                  </button>
-                  <div className="flex items-start justify-end gap-6 pt-8 md:col-span-4">
-                    <AnimatePresence initial={false}>
-                      {isOpen && (
-                        <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.6, ease, delay: 0.1 }} className="hidden max-w-[17rem] md:block">
-                          <p className="text-[0.8rem] leading-snug text-navy/80">{o.lede}</p>
-                          <Link href={localePath(locale, o.href)} className="link-u mt-4 inline-block text-[0.8rem] font-medium text-navy">
-                            Explore
-                          </Link>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
-                    <span aria-hidden className="mt-1 flex h-6 w-6 shrink-0 items-center justify-center border border-navy/20 text-[0.8rem] text-navy">
-                      {isOpen ? "−" : "+"}
-                    </span>
-                  </div>
-                </div>
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div initial={{ height: 0 }} animate={{ height: "auto" }} exit={{ height: 0 }} transition={{ duration: 0.8, ease }} className="overflow-hidden">
-                      <div className="relative flex min-h-[14rem] flex-col justify-end gap-6 pb-8 md:min-h-[17rem]">
-                        <Facts facts={o.facts.slice(0, 4)} className="lg:!grid-cols-4" />
-                        <Link href={localePath(locale, o.href)} className="link-u self-start text-[0.8rem] font-medium text-navy md:hidden">
-                          Explore
-                        </Link>
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
-            </li>
-          );
-        })}
+    <Frame labelledBy="other-areas">
+      <FrameHead id="other-areas" title={label} />
+      <ul className={`grid border-t md:grid-cols-3 ${line}`}>
+        {others.map((o) => (
+          <li key={o.id} className={`flex ${line} max-md:border-b md:border-l md:first:border-l-0`}>
+            <Link href={localePath(locale, o.href)} className="group flex w-full flex-col px-5 py-8 transition-colors duration-300 hover:bg-neutral-50 md:px-6 md:py-10">
+              <h3 className="text-xl leading-tight font-medium text-[#111]">{o.title[0]} {o.title[1]}</h3>
+              <p className="mt-3 max-w-[38ch] text-sm leading-relaxed text-[#666]">{o.lede}</p>
+              <span className="link-u mt-auto inline-block self-start pt-6 text-sm font-medium text-[#111]">Explore</span>
+            </Link>
+          </li>
+        ))}
       </ul>
-    </section>
+    </Frame>
   );
 }

@@ -1,5 +1,5 @@
 import type { Content } from "@/content";
-import { SplitLines } from "@/components/motion/Text";
+import { Frame, FrameHead } from "@/components/home/Frame";
 import { TrainingExplorer } from "./TrainingExplorer";
 
 /** Seven trainings as a ruled grid that opens each course in place. Content from the Problems We Solve document. */
@@ -7,19 +7,10 @@ export function ConsultingTraining({ content }: { content: Content }) {
   const t = content.extras.consultingTraining;
   const L = content.text.consultingLabels;
   return (
-    <section id="training" aria-labelledby="training-title" className="scroll-mt-24 px-5 py-16 text-navy md:px-[2.4vw] md:py-[6vw]">
-      <div className="grid gap-6 lg:grid-cols-12 lg:gap-x-10">
-        <div className="lg:col-span-6">
-          <p className="label flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full bg-green" aria-hidden />{t.label}</p>
-          <SplitLines as="h2" id="training-title" className="mt-6 text-[clamp(2.5rem,1rem+5vw,5.5rem)] leading-[0.95] font-medium tracking-[-0.045em]">{t.title}</SplitLines>
-        </div>
-        <div className="self-end lg:col-span-5 lg:col-start-8">
-          <p className="text-[1.0625rem] leading-relaxed text-navy/80">{t.intro}</p>
-          <p className="mt-3 text-[0.75rem] leading-relaxed text-navy/65">{t.termsNote}</p>
-        </div>
-      </div>
-
-      <TrainingExplorer
+    <Frame id="training" labelledBy="training-title" innerClassName="text-[#111]">
+      <FrameHead id="training-title" title={t.title} body={<>{t.intro}<span className="mt-3 block text-[0.75rem] text-[#666]">{t.termsNote}</span></>} />
+      <div className="px-5 pb-12 md:px-8 md:pb-16">
+        <TrainingExplorer
         courses={t.courses}
         terms={t.terms}
         labels={{
@@ -37,6 +28,7 @@ export function ConsultingTraining({ content }: { content: Content }) {
           terms: L.trainingTerms,
         }}
       />
-    </section>
+      </div>
+    </Frame>
   );
 }

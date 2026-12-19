@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { isLocale, localePath } from "@/i18n/config";
 import { getContent } from "@/content";
+import { Frame } from "@/components/home/Frame";
 
 const slugs = ["privacy", "terms", "cookies"] as const;
 type Slug = (typeof slugs)[number];
@@ -27,28 +28,27 @@ export default async function LegalPage({ params }: PageProps<"/[lang]/[legal]">
   const text = content.text;
   const page = content.legalPages[legal];
   return (
-    <section className="container-page pt-36 pb-24 text-navy md:pt-48 md:pb-32">
-      <div className="grid gap-10 lg:grid-cols-12 lg:gap-x-10">
-        <div className="lg:col-span-5">
-          <p className="label flex items-center gap-2">
-            <span className="h-1.5 w-1.5 rounded-full bg-green" aria-hidden />
-            {text.legal.legal}
-          </p>
-          <h1 className="mt-6 text-[clamp(2.5rem,1rem+5.4vw,6rem)] leading-[0.95] font-medium tracking-[-0.045em] text-balance">{page.title}</h1>
-          <p className="mt-8 max-w-[28rem] text-[1.0625rem] leading-relaxed text-navy/80">{page.body}</p>
-          <Link href={localePath(lang, "/contact")} className="link-u mt-8 inline-block text-sm font-medium">{text.legal.contactLink}</Link>
+    <div className="service-page bg-white pt-16 md:pt-20">
+      <Frame labelledBy="legal-title" innerClassName="text-[#111]">
+        <div className="grid gap-6 px-5 py-12 md:grid-cols-2 md:gap-10 md:px-8 md:py-20">
+          <div>
+            <p className="mb-5 text-sm text-[#666]">{text.legal.legal}</p>
+            <h1 id="legal-title" className="heading-hero">{page.title}</h1>
+          </div>
+          <div className="md:pt-12">
+            <p className="max-w-[34rem] text-[0.9375rem] leading-relaxed text-[#444]">{page.body}</p>
+            <Link href={localePath(lang, "/contact")} className="link-u mt-6 inline-block text-sm font-medium">{text.legal.contactLink}</Link>
+          </div>
         </div>
-        <ol className="border-t border-navy lg:col-span-6 lg:col-start-7">
+        <ol className="border-t border-[#e8e6e3]">
           {page.sections.map(({ title, body }) => (
-            <li key={title} className="grid gap-2 border-b border-line py-6 ">
-              <section>
-                <h2 className="text-[1.125rem] leading-tight font-medium tracking-[-0.01em]">{title}</h2>
-                <p className="mt-3 text-[0.9375rem] leading-relaxed text-navy/80">{body}</p>
-              </section>
+            <li key={title} className="grid gap-3 border-b border-[#e8e6e3] px-5 py-8 md:grid-cols-2 md:gap-10 md:px-8 md:py-10">
+              <h2 className="text-xl leading-tight font-medium">{title}</h2>
+              <p className="max-w-[40rem] text-[0.9375rem] leading-relaxed text-[#444]">{body}</p>
             </li>
           ))}
         </ol>
-      </div>
-    </section>
+      </Frame>
+    </div>
   );
 }

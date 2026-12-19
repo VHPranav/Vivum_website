@@ -2,6 +2,8 @@ import type { NextConfig } from "next";
 import { defaultLocale } from "./src/i18n/config";
 
 const nextConfig: NextConfig = {
+  // Branded 404 for URLs outside the [lang] layout (src/app/global-not-found.tsx).
+  experimental: { globalNotFound: true },
   images: {
     // All photography will be self-hosted in /public/images. Only 90 is allowed, so every image (even without a quality prop) is served at 90.
     qualities: [90],

@@ -1,6 +1,5 @@
 import Image from "next/image";
 import { whatsappNumber } from "@/lib/site";
-import { Orb } from "./Orb";
 import { orbButton, orbLabel } from "./orb-style";
 
 /**
@@ -13,9 +12,8 @@ export function FloatingOrbs({ text }: { text: { chatOnWhatsapp: string; chatWit
     <div className="pointer-events-none fixed right-[max(1rem,env(safe-area-inset-right))] bottom-[max(1rem,env(safe-area-inset-bottom))] z-40 flex flex-col items-end gap-3 sm:right-[max(1.5rem,env(safe-area-inset-right))] sm:bottom-[max(1.5rem,env(safe-area-inset-bottom))]">
         <a href={`https://wa.me/${whatsappNumber.slice(1)}`} aria-label={text.chatWithVivum} title={text.chatWithVivum} className={`group ${orbButton}`}>
           <span aria-hidden className={orbLabel}>{text.chatOnWhatsapp}</span>
-          <span aria-hidden className="relative grid h-11 w-11 shrink-0 place-items-center">
-            <Orb size={40} color="#1f9d55" />
-            <WhatsAppIcon className="absolute h-4 w-4" />
+          <span aria-hidden className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[#25d366]">
+            <Image src="/brand/whatsapp-white.svg" alt="" width={24} height={24} className="h-6 w-6" unoptimized />
           </span>
         </a>
     </div>

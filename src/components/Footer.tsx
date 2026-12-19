@@ -38,7 +38,7 @@ export function Footer({
   const email = displayEmail("general", text.contactDetails.email);
   return (
     <footer className="bg-[#f1f0ec] text-ink">
-      <div className="container-page pt-16 md:pt-24">
+      <div className="mx-auto w-full max-w-[1180px] [container-type:inline-size] px-5 md:px-8 pt-16 md:pt-24">
         <div className="text-center">
           <Link
             href={L("/")}
@@ -49,7 +49,7 @@ export function Footer({
           </Link>
           <FillText
             as="p"
-            className="mx-auto max-w-[20ch] font-serif text-[clamp(2rem,1rem+2.9vw,3.6rem)] leading-[1.05] font-light tracking-[-0.02em] text-navy"
+            className="mx-auto max-w-[20ch] heading-hero text-[#111]"
           >
             {footer.statement}
           </FillText>
@@ -63,14 +63,14 @@ export function Footer({
       </div>
 
       {/* Full-width image carousel, as in the Tresmares footer. */}
-      <div className="mt-12 md:mt-16">
+      <div className="mx-auto mt-12 w-full max-w-[1180px] overflow-hidden md:mt-16">
         <FooterCarousel
           items={carousel.map((it) => ({ ...it, href: L(it.href) }))}
         />
       </div>
 
       {/* Link columns: small bold headings, light links, one list per group (service names match the menu). */}
-      <div className="container-page">
+      <div className="mx-auto w-full max-w-[1180px] px-5 md:px-8">
         <nav
           aria-label={footer.groups[0]?.title ?? "Footer"}
           className="mx-auto mt-12 grid max-w-7xl grid-cols-2 gap-x-8 gap-y-8 md:mt-16 md:grid-cols-3 lg:grid-cols-[repeat(5,auto)] lg:justify-between lg:gap-x-12"
@@ -135,7 +135,7 @@ export function Footer({
       </div>
 
       {/* Bottom row: wordmark, languages, copyright. */}
-      <div className="container-page">
+      <div className="mx-auto w-full max-w-[1180px] px-5 md:px-8">
         <div className="mx-auto mt-12 flex max-w-7xl flex-col gap-4 border-t border-ink/10 py-6 text-xs text-ink/50 md:mt-16 md:flex-row md:items-center md:justify-between">
           <Link
             href={L("/")}

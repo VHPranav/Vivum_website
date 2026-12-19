@@ -3,6 +3,7 @@ import { EnquiryAnchor } from "@/components/forms/EnquiryAnchor";
 import { Arrow } from "@/components/ui/Kit";
 import { reviewMode } from "@/lib/site";
 import type { Content } from "@/content";
+import { Frame, FrameHead } from "@/components/home/Frame";
 
 export function EducationProgrammes({ content }: { content: Content }) {
   const studyProgrammes = content.extras.studyProgrammes;
@@ -10,33 +11,20 @@ export function EducationProgrammes({ content }: { content: Content }) {
   const programmes = reviewMode ? studyProgrammes : [];
 
   return (
-    <section id="programmes" aria-labelledby="programmes-title" className="scroll-mt-24 bg-white text-navy">
+    <div id="programmes" className="scroll-mt-20 bg-white text-[#111]">
       <div aria-hidden className="relative h-[clamp(16rem,52svh,34rem)] w-full overflow-hidden bg-navy-deep">
         <Image src="/images/education-courtyard.webp" alt="" fill sizes="100vw" quality={90} className="object-cover object-[45%_55%]" />
       </div>
 
-      <div className="container-page py-16 md:py-24">
-        <div className="grid gap-10 lg:grid-cols-12 lg:gap-x-10">
-          <div className="lg:col-span-7">
-            <p className="label flex items-center gap-2">
-              <span className="h-1.5 w-1.5 rounded-full bg-green" aria-hidden />
-              {t.label}
-            </p>
-            <h2 id="programmes-title" className="mt-6 text-[clamp(2.75rem,1rem+6vw,7rem)] leading-[0.92] font-medium tracking-[-0.045em]">
-              {t.titleTop}<br />{t.titleBottom}
-            </h2>
-          </div>
-          <div className="flex flex-col justify-end gap-6 lg:col-span-4 lg:col-start-9">
-            <p className="max-w-[24rem] text-[1.375rem] leading-[1.25] font-medium tracking-[-0.015em]">{t.lede}</p>
-          </div>
-        </div>
-
+      <Frame labelledBy="programmes-title">
+        <FrameHead id="programmes-title" title={<>{t.titleTop} {t.titleBottom}</>} body={t.lede} />
+        <div className="px-5 pb-12 md:px-8 md:pb-16">
         {programmes.length === 0 && (
-          <p className="mt-14 border-t border-navy pt-6 text-sm leading-relaxed text-navy/75">{t.pending}</p>
+          <p className="border-t border-[#e8e6e3] pt-6 text-sm leading-relaxed text-[#666]">{t.pending}</p>
         )}
 
         {programmes.length > 0 && (
-          <ol className="mt-16 border-t border-navy md:mt-24">
+          <ol className="border-t border-[#e8e6e3]">
             {programmes.map((programme) => {
               const facts = Object.entries({
                 [t.facts.level]: programme.level,
@@ -107,21 +95,22 @@ export function EducationProgrammes({ content }: { content: Content }) {
             )}
           </ol>
         )}
-      </div>
+        </div>
+      </Frame>
 
-      <div className="container-page pb-12 md:pb-16">
-        <section id="student-life" aria-labelledby="student-life-title" className="mt-5 scroll-mt-24 rounded-2xl bg-mist p-6 sm:p-8 lg:p-10">
+      <Frame id="student-life" labelledBy="student-life-title">
+        <div className="px-5 py-12 md:px-8 md:py-16">
           <h3 id="student-life-title" className="text-2xl font-medium tracking-tight sm:text-3xl">{t.studentLifeTitle}</h3>
-          <dl className="mt-6 grid gap-5 md:grid-cols-3">
+          <dl className="mt-8 grid gap-6 md:grid-cols-3">
             {t.studentLife.map((item) => (
-              <div key={item.title} className="border-t border-navy/15 pt-4">
-                <dt className="font-semibold">{item.title}</dt>
-                <dd className="mt-2 text-sm leading-relaxed">{item.body}</dd>
+              <div key={item.title} className="border-t border-[#e8e6e3] pt-4">
+                <dt className="font-medium">{item.title}</dt>
+                <dd className="mt-2 text-sm leading-relaxed text-[#666]">{item.body}</dd>
               </div>
             ))}
           </dl>
-        </section>
-      </div>
-    </section>
+        </div>
+      </Frame>
+    </div>
   );
 }

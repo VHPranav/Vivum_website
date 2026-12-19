@@ -4,6 +4,8 @@ import type { Content } from "@/content";
 import { Arrow } from "@/components/ui/Kit";
 import { ContactSection } from "@/components/forms/ContactSection";
 import { Blocks } from "./Blocks";
+import { Frame, FrameHead } from "@/components/home/Frame";
+import { CatalogueHero } from "./CatalogueHero";
 import { pagesOf, type CataloguePage } from "@/lib/catalogue";
 
 /** Category switcher shown on every catalogue page. */
@@ -31,6 +33,7 @@ export function CategoryNav({ c, locale, current }: { c: Content; locale: Locale
 /** Enquiry block at the foot of a catalogue page. Categories 02-04 use the general form with the area preselected. */
 export function CatalogueEnquiry({ c, locale, interest, label, consulting = false }: { c: Content; locale: Locale; interest: string; label: string; consulting?: boolean }) {
   return (
+    <Frame id="enquiry-frame">
     <ContactSection
       c={c}
       locale={locale}
@@ -40,10 +43,11 @@ export function CatalogueEnquiry({ c, locale, interest, label, consulting = fals
       head={{ label, title: c.text.catalogue.enquiryTitle, lede: c.text.catalogue.enquiryLede }}
       submitLabel={c.text.catalogue.enquirySubmit}
     />
+    </Frame>
   );
 }
 
-/** A catalogue content page: header, content blocks, sibling pages and the enquiry link. */
+/** A catalogue content page: hero, category strip, content blocks, sibling pages and the enquiry form. */
 export function CataloguePageView({
   c, locale, page, categoryId, currentNav, enquiry,
 }: { c: Content; locale: Locale; page: CataloguePage; categoryId: string; currentNav: string; enquiry: React.ReactNode }) {
@@ -52,33 +56,28 @@ export function CataloguePageView({
   const category = c.catalogue.categories.find((x) => x.id === categoryId);
   const siblings = category ? pagesOf(c, category.id).filter((p) => p.slug !== page.slug) : [];
   return (
-    <div className="bg-white">
-      <header className="bg-cream pt-[calc(4.5rem+8vw)] pb-12 md:pb-16">
-        <div className="container-page">
-          {kicker && <p className="label">{kicker}</p>}
-          <h1 className="display-l mt-4 max-w-4xl text-navy">{page.title}</h1>
-          {lead && <p className="mt-6 max-w-3xl text-lg leading-relaxed text-ink/80">{lead}</p>}
+    <div className="service-page bg-white">
+      <CatalogueHero c={c} locale={locale} kicker={kicker} title={page.title} lead={lead} current={currentNav} />
+      <Frame>
+        <div className="px-5 py-12 md:px-8 md:py-16">
+          <Blocks blocks={page.blocks} c={c} />
         </div>
-      </header>
-      <CategoryNav c={c} locale={locale} current={currentNav} />
-      <div className="container-page py-14 md:py-20">
-        <Blocks blocks={page.blocks} c={c} />
-        {siblings.length > 0 && (
-          <section aria-labelledby="more" className="mt-20">
-            <h2 id="more" className="display-m text-navy">{c.text.catalogue.moreIn} {category?.name}</h2>
-            <ul className="mt-8 grid gap-3 sm:grid-cols-2">
-              {siblings.map((p) => (
-                <li key={p.slug}>
-                  <Link href={localePath(locale, p.slug === category?.id ? category.path : `${category?.path}/${p.slug}`)} className="group flex items-center justify-between gap-4 rounded-xl border border-line p-5 text-navy hover:border-navy">
-                    <span className="font-medium">{p.title}</span>
-                    <Arrow className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-1" />
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
-      </div>
+      </Frame>
+      {siblings.length > 0 && (
+        <Frame labelledBy="more">
+          <FrameHead id="more" title={`${c.text.catalogue.moreIn} ${category?.name ?? ""}`} />
+          <ul className="grid border-t border-[#e8e6e3] sm:grid-cols-2">
+            {siblings.map((p, i) => (
+              <li key={p.slug} className={`border-[#e8e6e3] max-sm:border-b ${i % 2 === 1 ? "sm:border-l" : ""}`}>
+                <Link href={localePath(locale, p.slug === category?.id ? category.path : `${category?.path}/${p.slug}`)} className="group flex min-h-[8rem] items-end justify-between gap-6 px-5 py-8 transition-colors hover:bg-neutral-50 md:px-8">
+                  <span className="block text-xl leading-tight font-medium">{p.title}</span>
+                  <Arrow className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-1" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Frame>
+      )}
       {enquiry}
     </div>
   );

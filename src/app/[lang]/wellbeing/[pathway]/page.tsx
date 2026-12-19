@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Hero } from "@/components/home/Hero";
 import { notFound } from "next/navigation";
+import { Frame } from "@/components/home/Frame";
 import { ContactSection } from "@/components/forms/ContactSection";
 import { getContent } from "@/content";
 import { currencyFor, programmeCatalogue, wellbeingPathways as staticPathways, type PathwayDetails } from "@/content/en/wellbeing-pathways";
@@ -55,25 +57,26 @@ export default async function Page({ params, searchParams }: Props) {
           lede: entry.description,
           primary: { label: appointmentRequest, href: "#enquiry" },
         }}
-        about={{
-          label: entry.name,
-          statement: entry.slug === "programmes"
-            ? c.text.wellbeingPage.programmesIntro
-            : c.text.wellbeingPage.clinicIntro,
-          link: { label: c.text.wellbeingPage.exploreAll, href: "/wellbeing#pathways" },
-        }}
         ui={c.ui}
-        statementId="location-intro"
         wash
-        compactIntro
+        short
         wideLede
       />
+      <Frame id="location-intro">
+        <div className="mx-auto max-w-[44rem] px-5 py-12 text-center md:px-8 md:py-16">
+          <p className="text-base leading-relaxed text-[#111] lg:text-lg">
+            {entry.slug === "programmes" ? c.text.wellbeingPage.programmesIntro : c.text.wellbeingPage.clinicIntro}
+          </p>
+          <Link href={localePath(lang, "/wellbeing#pathways")} className="link-u mt-5 inline-block text-sm font-medium">{c.text.wellbeingPage.exploreAll}</Link>
+        </div>
+      </Frame>
       <ClinicDetails details={(entry as { details?: PathwayDetails }).details} currency={currencyFor(entry.kind)} labels={c.text.wellbeingPage} />
       {entry.slug === "programmes" && <WellnessExperience w={c.wellness} t={c.text.wellness} locale={lang} />}
       {entry.slug === "programmes" && catalogue.length > 0 && (
-        <section className="container-page grid gap-8 py-10 md:grid-cols-2" aria-label="Catalogue">
+        <Frame innerClassName="text-[#111]">
+        <section className="grid gap-8 px-5 py-12 md:grid-cols-2 md:px-8 md:py-16" aria-label="Catalogue">
           {catalogue.map((item) => (
-            <article key={item.name} className="border-t border-line pt-6">
+            <article key={item.name} className="border-t border-[#e8e6e3] pt-6">
               <h2 className="text-2xl font-medium text-navy">{item.name}</h2>
               <p className="mt-3">{item.intro}</p>
               <dl className="my-5 space-y-3">
@@ -88,11 +91,14 @@ export default async function Page({ params, searchParams }: Props) {
             </article>
           ))}
         </section>
+        </Frame>
       )}
+      <Frame id="enquiry-frame">
       <ContactSection c={c} locale={lang} kind={entry.kind} defaultCategory={asked} defaultDuration={askedDuration ? String(askedDuration) : undefined}
         submitLabel={appointmentRequest}
         head={{ label: entry.name, title: appointmentRequest, lede: appointmentAvailability }}
       />
+      </Frame>
     </div>
   );
 }

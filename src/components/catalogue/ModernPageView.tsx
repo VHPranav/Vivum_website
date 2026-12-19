@@ -3,7 +3,8 @@ import { localePath, type Locale } from "@/i18n/config";
 import type { Content } from "@/content";
 import { Arrow } from "@/components/ui/Kit";
 import { pagesOf, withPrices, type CataloguePage } from "@/lib/catalogue";
-import { CatalogueHero, CatalogueTabs } from "./CatalogueHero";
+import { CatalogueHero } from "./CatalogueHero";
+import { Frame, FrameHead } from "@/components/home/Frame";
 import { Inline } from "./Inline";
 import { ModernBlocks, ModernBlock } from "./ModernBlocks";
 import { ServiceExplorer, type ServiceItem } from "./ServiceExplorer";
@@ -31,18 +32,17 @@ export function ModernPageView({ c, locale, page, categoryId, currentNav, enquir
     : [];
   const asides = asExplorer ? sections.flatMap((s) => s.blocks.filter((b) => b.type === "callout" || b.type === "note")) : [];
   return (
-    <div className="bg-white">
+    <div className="service-page bg-white">
       <CatalogueHero c={c} locale={locale} kicker={kicker} title={page.title} lead={serviceIntro?.offer ?? lead} current={currentNav} enquiryLabel={serviceIntro?.enquiryLabel} />
       {serviceIntro && (
-        <section aria-labelledby="catalogue-audience-title" className="grid gap-3 bg-mist px-5 py-5 text-navy md:grid-cols-12 md:gap-8 md:px-[2.4vw] md:py-8">
-          <h2 id="catalogue-audience-title" className="text-2xl tracking-[-0.025em] md:col-span-4 md:text-3xl">{c.text.areaEnquiry.audience}</h2>
-          <p className="max-w-xl self-center text-base leading-relaxed text-navy/80 md:col-span-8 md:text-lg">{serviceIntro.audience}</p>
-        </section>
+        <Frame labelledBy="catalogue-audience-title">
+          <FrameHead id="catalogue-audience-title" title={c.text.areaEnquiry.audience} body={serviceIntro.audience} />
+        </Frame>
       )}
-      <div className="px-5 pb-14 md:px-[2.4vw] md:pb-[5vw]">
-        {serviceIntro && <div className="py-8 md:py-12"><CatalogueTabs c={c} locale={locale} current={currentNav} /></div>}
+      <Frame>
+        <div className="px-5 py-12 md:px-8 md:py-16">
         {serviceIntro && categoryId === "data-protection" && lead && (
-          <p className="mb-8 max-w-3xl text-base leading-relaxed text-navy/80"><Inline text={lead} /></p>
+          <p className="mb-8 max-w-3xl text-base leading-relaxed text-[#444]"><Inline text={lead} /></p>
         )}
         {asExplorer ? (
           <>
@@ -53,24 +53,23 @@ export function ModernPageView({ c, locale, page, categoryId, currentNav, enquir
         ) : (
           <ModernBlocks blocks={page.blocks} c={c} />
         )}
-        {siblings.length > 0 && (
-          <section aria-labelledby="more" className="mt-16 md:mt-24">
-            <h2 id="more" className="text-[0.675rem] font-medium tracking-[0.02em] text-navy/50 uppercase">{c.text.catalogue.moreIn} {category?.name}</h2>
-            <ul className="mt-5 grid gap-px border border-line bg-line sm:grid-cols-2">
-              {siblings.map((p) => (
-                <li key={p.slug} className="bg-white">
-                  <Link href={localePath(locale, p.slug === category?.id ? category.path : `${category?.path}/${p.slug}`)} className="group flex min-h-[9rem] items-end justify-between gap-6 p-6 text-navy transition-colors hover:bg-navy hover:text-white md:p-8">
-                    <span>
-                      <span className="block text-[1.375rem] leading-tight tracking-[-0.02em]">{p.title}</span>
-                    </span>
-                    <Arrow className="h-3 w-5 shrink-0 transition-transform group-hover:translate-x-1" />
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
-      </div>
+        </div>
+      </Frame>
+      {siblings.length > 0 && (
+        <Frame labelledBy="more">
+          <FrameHead id="more" title={`${c.text.catalogue.moreIn} ${category?.name ?? ""}`} />
+          <ul className="grid border-t border-[#e8e6e3] sm:grid-cols-2">
+            {siblings.map((p, i) => (
+              <li key={p.slug} className={`border-[#e8e6e3] max-sm:border-b ${i % 2 === 1 ? "sm:border-l" : ""}`}>
+                <Link href={localePath(locale, p.slug === category?.id ? category.path : `${category?.path}/${p.slug}`)} className="group flex min-h-[8rem] items-end justify-between gap-6 px-5 py-8 transition-colors hover:bg-neutral-50 md:px-8">
+                  <span className="block text-xl leading-tight font-medium">{p.title}</span>
+                  <Arrow className="h-3 w-5 shrink-0 transition-transform group-hover:translate-x-1" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Frame>
+      )}
       {after}
       {enquiry}
     </div>

@@ -14,6 +14,7 @@ import type { DivisionId } from "@/content/en/common";
 import { AreaDetail } from "./AreaDetail";
 import { LandingSections } from "./LandingSections";
 import { PartnerFeature } from "./PartnerFeature";
+import { Frame, FrameHead } from "@/components/home/Frame";
 import { ContactSection } from "@/components/forms/ContactSection";
 import { CatalogueIndex } from "@/components/catalogue/CatalogueIndex";
 
@@ -40,22 +41,21 @@ export async function AreaRoute({ lang, id, enquiryCategory, solution }: { lang:
   const partner = reviewMode && id !== "consulting" ? c.partnersPage.items.find((item) => item.area === id) : undefined;
   return (
     <div className="service-page bg-white">
-    <AreaDetail page={page} others={others} locale={lang} audienceLabel={c.text.areaEnquiry.audience} otherLabel={c.text.wellbeingPage.otherAreas} afterHero={id === "consulting" ? <><ConsultingOffers content={c} /><CatalogueIndex c={c} locale={lang} /></> : id === "wellbeing" && (
-      <section id="pathways" aria-labelledby="pathways-title" className="container-page scroll-mt-24 py-16 md:py-24">
-        <h2 id="pathways-title" className="display-m text-navy">{c.text.wellbeingPage.pathwaysTitle}</h2>
-        {/* 16 Dec review: VIVUM programmes first, with a short intro and a primary button. */}
-        <p className="mt-4 max-w-[40rem] text-base leading-relaxed text-navy/75">{c.text.wellbeingPage.programmesLede}</p>
+    <AreaDetail page={page} others={others} locale={lang} ui={c.ui} audienceLabel={c.text.areaEnquiry.audience} otherLabel={c.text.wellbeingPage.otherAreas} afterHero={id === "consulting" ? <><ConsultingOffers content={c} /><CatalogueIndex c={c} locale={lang} /></> : id === "wellbeing" && (
+      <Frame id="pathways" labelledBy="pathways-title" innerClassName="text-[#111]">
+        <FrameHead id="pathways-title" title={c.text.wellbeingPage.pathwaysTitle} body={c.text.wellbeingPage.programmesLede} />
+        <div className="border-t border-[#e8e6e3] px-5 py-10 md:px-8 md:py-12">
         {wellbeingPathways.filter((entry) => entry.slug === "programmes").map((entry) => (
-          <div key={entry.slug} className="mx-auto mt-8 grid max-w-4xl overflow-hidden rounded-xl border border-line bg-white text-navy shadow-sm sm:grid-cols-[18rem_1fr]">
+          <div key={entry.slug} className="grid overflow-hidden border border-[#e8e6e3] bg-white sm:grid-cols-[18rem_1fr]">
             <span className="relative block aspect-[16/9] sm:aspect-auto sm:min-h-[15rem]">
               <Image src={entry.image} alt="" fill sizes="(max-width: 639px) 100vw, 288px" className="object-cover" />
             </span>
             <div className="flex flex-col justify-center gap-6 p-6 md:p-8">
               <div>
                 <h3 className="text-2xl leading-tight">{entry.name}</h3>
-                <p className="mt-2 text-base leading-relaxed text-navy/75">{entry.description}</p>
+                <p className="mt-2 text-base leading-relaxed text-[#666]">{entry.description}</p>
               </div>
-              <Link href={localePath(lang, `/wellbeing/${entry.slug}`)} className="inline-flex min-h-12 items-center gap-3 self-start bg-navy px-6 text-sm font-medium text-white transition-colors hover:bg-navy-deep">
+              <Link href={localePath(lang, `/wellbeing/${entry.slug}`)} className="inline-flex min-h-11 items-center gap-3 self-start rounded-full bg-black px-6 text-sm font-medium text-white transition-colors hover:bg-[#333]">
                 {c.text.wellbeingPage.exploreProgrammes}
                 <Arrow className="h-3 w-4" />
               </Link>
@@ -63,8 +63,8 @@ export async function AreaRoute({ lang, id, enquiryCategory, solution }: { lang:
           </div>
         ))}
         {/* AYUSH, a partner company: its clinics follow, with the map below the programmes. */}
-        <h3 className="mt-16 text-xl font-medium text-navy">{c.text.wellbeingPage.clinicsTitle}</h3>
-        <p className="mt-2 max-w-[40rem] text-base leading-relaxed text-navy/75">{c.text.wellbeingPage.clinicsLede}</p>
+        <h3 className="mt-14 text-xl font-medium">{c.text.wellbeingPage.clinicsTitle}</h3>
+        <p className="mt-2 max-w-[40rem] text-base leading-relaxed text-[#666]">{c.text.wellbeingPage.clinicsLede}</p>
         <div className="relative mx-auto mt-6 max-w-6xl pt-32 pb-40 min-[900px]:py-0">
           <div className="relative aspect-[2400/1120]">
           <Image src="/images/europe-dots.svg" alt="" fill unoptimized className="pointer-events-none object-contain brightness-[.62] saturate-125" />
@@ -99,12 +99,14 @@ export async function AreaRoute({ lang, id, enquiryCategory, solution }: { lang:
           </ul>
           </div>
         </div>
-      </section>
+        </div>
+      </Frame>
     )}>
       {id === "wellbeing" && <AyurvedaIntroduction content={c} />}
       {id === "education" && <EducationProgrammes content={c} />}
       {partner && <PartnerFeature partner={partner} id={id === "education" ? "academic-partner" : undefined} />}
       <LandingSections content={landingContent[id]} workforce={id === "workforce"} text={c.text.landing} />
+      <Frame id="enquiry-frame">
       <ContactSection
         c={c}
         locale={lang}
@@ -128,6 +130,7 @@ export async function AreaRoute({ lang, id, enquiryCategory, solution }: { lang:
         defaultCategory={consultingSelection}
         defaultMessage={askedSolution && `${askedSolution.code} ${askedSolution.name}: `}
       />
+      </Frame>
     </AreaDetail>
     </div>
   );

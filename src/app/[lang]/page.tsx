@@ -6,6 +6,8 @@ import { isLocale, localePath } from "@/i18n/config";
 import { getContent } from "@/content";
 import { Hero } from "@/components/home/Hero";
 import { NetworkWheel, WhyGrid } from "@/components/home/Tresmares";
+import { AboutBlock } from "@/components/home/AboutBlock";
+import { Frame } from "@/components/home/Frame";
 import { AreaCards } from "@/components/home/AreaCards";
 import { ContactSection } from "@/components/forms/ContactSection";
 
@@ -26,12 +28,15 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
 
   return (
     <>
-      <Hero locale={lang} hero={h.hero} about={h.about} ui={c.ui} compactIntro wideLede />
+      <Hero locale={lang} hero={h.hero} ui={c.ui} compactIntro wideLede />
       <AreaCards locale={lang} divisions={c.divisions} label={h.services.label} lede={h.services.statement} audience={c.text.home.audience} />
+      <AboutBlock locale={lang} label={h.about.label} statement={h.about.statement} body={h.facts.body} link={h.about.link} />
       <WhyGrid label={h.why.label} title={h.why.title} items={h.why.items} />
       <NetworkWheel network={h.network} text={c.text.home} />
       <UpcomingEvents events={events} title={c.text.home.eventsTitle} />
-      <ContactSection c={c} locale={lang} medium head={{ label: c.text.home.contactLabel, title: c.text.home.contactTitle, lede: c.text.home.contactLede }} />
+      <Frame id="enquiry-frame">
+        <ContactSection c={c} locale={lang} medium head={{ label: c.text.home.contactLabel, title: c.text.home.contactTitle, lede: c.text.home.contactLede }} />
+      </Frame>
     </>
   );
 }

@@ -5,6 +5,7 @@ import { isLocale, localePath } from "@/i18n/config";
 import { CatalogueHero } from "@/components/catalogue/CatalogueHero";
 import { ModernBlocks } from "@/components/catalogue/ModernBlocks";
 import { AiSolutionsBrowser } from "@/components/catalogue/AiSolutionsBrowser";
+import { Frame } from "@/components/home/Frame";
 import { CatalogueEnquiry } from "@/components/catalogue/CatalogueShell";
 
 type Props = { params: Promise<{ lang: string }> };
@@ -22,10 +23,10 @@ export default async function Page({ params }: Props) {
   const c = await getContent(lang);
   const ai = c.aiSolutions;
   return (
-    <div className="bg-white">
+    <div className="service-page bg-white">
       <CatalogueHero c={c} locale={lang} kicker={c.text.catalogue.aiSolutions} title={ai.title} lead={ai.lead} current="ai-solutions" />
       <AiSolutionsBrowser solutions={ai.solutions} areas={ai.areas} groups={ai.groups} labels={c.text.catalogue} enquiryHref={localePath(lang, "/consulting?interest=ai")} />
-      <div className="px-5 pb-14 md:px-[2.4vw]"><ModernBlocks blocks={ai.intro} c={c} /></div>
+      <Frame><div className="px-5 py-12 md:px-8 md:py-16"><ModernBlocks blocks={ai.intro} c={c} /></div></Frame>
       <CatalogueEnquiry c={c} locale={lang} label={c.text.catalogue.aiSolutions} interest="ai" consulting />
     </div>
   );

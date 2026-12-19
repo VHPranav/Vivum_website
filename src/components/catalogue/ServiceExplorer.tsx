@@ -30,7 +30,7 @@ export function ServiceExplorer({ items, labels }: { items: ServiceItem[]; label
                 aria-expanded={on}
                 aria-controls="service-detail"
                 onClick={() => setI(k)}
-                className={`flex h-full min-h-[11rem] w-full flex-col justify-between gap-6 p-5 text-left transition-colors md:p-7 ${on ? "bg-navy text-white" : "text-navy hover:bg-mist"}`}
+                className={`flex h-full min-h-[11rem] w-full flex-col justify-between gap-6 p-5 text-left transition-colors md:p-7 ${on ? "bg-navy text-white" : "text-navy hover:bg-neutral-50"}`}
               >
                 <span>
                   <span className="block text-[clamp(1.25rem,1rem+0.8vw,1.75rem)] leading-tight tracking-[-0.02em]">{it.title}</span>
@@ -67,7 +67,7 @@ export function ServiceExplorer({ items, labels }: { items: ServiceItem[]; label
                 {labels.next} <Arrow className="h-3 w-4 transition-transform group-hover:translate-x-1" />
               </button>
             )}
-            <Link href="#contact" className="inline-flex min-h-12 items-center bg-navy px-6 text-[0.8125rem] font-medium text-white transition-colors hover:bg-navy-ink">{labels.enquire}</Link>
+            <Link href="#contact" className="inline-flex min-h-11 items-center rounded-full bg-black px-6 text-[0.8125rem] font-medium text-white transition-colors hover:bg-[#333]">{labels.enquire}</Link>
           </div>
         </div>
       </article>

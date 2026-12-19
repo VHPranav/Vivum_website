@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRef } from "react";
 import { localePath, type Locale } from "@/i18n/config";
 import type { Content } from "@/content";
-import { gsap, prefersReducedMotion, ScrollTrigger, useGSAP } from "@/components/motion/gsap";
+import { gsap, prefersReducedMotion, useGSAP } from "@/components/motion/gsap";
 import { FillText, SplitLines } from "@/components/motion/Text";
 import Image from "next/image";
 import { Clouds } from "./Clouds";
@@ -35,6 +35,7 @@ export function Hero({
   wash = false,
   compactIntro = false,
   wideLede = false,
+  short = false,
 }: {
   locale: Locale;
   hero: HeroCopy;
@@ -49,22 +50,36 @@ export function Hero({
   /** Shorter introduction for pages that continue directly into the service sections. */
   compactIntro?: boolean;
   wideLede?: boolean;
+  /** Opening is 75% of the screen height instead of a full screen (service pages). */
+  short?: boolean;
 }) {
   const wrap = useRef<HTMLDivElement>(null);
   const progress = useRef(0);
 
   useGSAP(
     () => {
-      ScrollTrigger.create({
-        trigger: wrap.current,
-        start: "top top",
-        end: "bottom bottom",
-        onUpdate: (self) => (progress.current = self.progress),
-      });
-      if (prefersReducedMotion()) return;
-      gsap.to("[data-ridges]", { scale: 1.16, yPercent: -4, ease: "none", scrollTrigger: { trigger: wrap.current, start: "top top", end: "bottom bottom", scrub: true } });
+      // Cloud progress (0-1) straight from scroll position. Without the About statement below, the
+      // hero is exactly one screen tall: the clouds rise while it scrolls out of view.
+      const sync = () => {
+        const el = wrap.current;
+        if (!el) return;
+        const r = el.getBoundingClientRect();
+        const range = about ? r.height - window.innerHeight : r.height;
+        progress.current = range > 0 ? Math.min(1, Math.max(0, -r.top / range)) : 0;
+      };
+      // Read every frame: smooth-scroll and scroll restoration can move the page without a scroll event.
+      let raf = 0;
+      const loop = () => {
+        sync();
+        raf = requestAnimationFrame(loop);
+      };
+      loop();
+      const stop = () => cancelAnimationFrame(raf);
+      if (prefersReducedMotion()) return stop;
+      gsap.to("[data-ridges]", { scale: 1.16, yPercent: -4, ease: "none", scrollTrigger: { trigger: wrap.current, start: "top top", end: about ? "bottom bottom" : "bottom top", scrub: true } });
       gsap.to("[data-hero-copy]", { yPercent: -18, opacity: 0, ease: "none", scrollTrigger: { trigger: "[data-hero]", start: "top top", end: "bottom 15%", scrub: true } });
       gsap.fromTo("[data-cue]", { scaleY: 0, transformOrigin: "top" }, { scaleY: 1, duration: 1.2, ease: "expo.inOut", repeat: -1, repeatDelay: 0.6, yoyo: true });
+      return stop;
     },
     { scope: wrap },
   );
@@ -72,21 +87,21 @@ export function Hero({
   return (
     <div ref={wrap} className="relative overflow-x-clip">
       {/* Pinned background: landscape (photo stand-in) + clouds */}
-      <div aria-hidden className="sticky top-0 h-svh overflow-hidden bg-paper">
+      <div aria-hidden className={`sticky top-0 overflow-hidden bg-white ${short ? "h-[75svh]" : "h-svh"}`}>
         <div data-ridges className="absolute inset-0 origin-[50%_80%]">
           {/* AI-generated in Google Flow (client approval required); full-bleed crop. */}
           <Image src={image} alt="" fill preload quality={90} sizes="100vw" className="object-cover object-[60%_center]" />
         </div>
-        {wash && <div className="absolute inset-y-0 left-0 w-[70%] bg-gradient-to-r from-paper/85 via-paper/55 to-transparent" />}
+        {wash && <div className="absolute inset-y-0 left-0 w-[70%] bg-gradient-to-r from-white/85 via-white/55 to-transparent" />}
         <Clouds progressRef={progress} className="peer absolute inset-0 [&[data-fallback]]:hidden" />
         {/* No WebGL: a soft static cloud bank instead. */}
-        <div className="absolute inset-x-0 bottom-0 hidden h-1/2 bg-gradient-to-t from-paper via-paper/80 to-transparent peer-data-[fallback]:block" />
+        <div className="absolute inset-x-0 bottom-0 hidden h-1/2 bg-gradient-to-t from-white via-white/80 to-transparent peer-data-[fallback]:block" />
       </div>
 
       {/* Opening */}
-      <section data-hero aria-labelledby="hero-title" className="relative z-10 -mt-[100svh] min-h-[max(100svh,40rem)] md:h-svh md:min-h-0">
-        <div data-hero-copy className="container-page relative flex min-h-[inherit] flex-col justify-between gap-10 pt-[max(7rem,19svh)] pb-[8svh] md:block md:h-full md:min-h-0 md:py-0">
-          <h1 id="hero-title" className="font-sans text-[clamp(1.75rem,7.2vw,3rem)] leading-[1.15] font-medium tracking-[-0.025em] text-navy md:absolute md:top-[19svh] md:left-10 md:max-w-[60vw] md:text-[clamp(2.5rem,4.6vw,6rem)] lg:top-[22svh] lg:left-[8.3%]">
+      <section data-hero aria-labelledby="hero-title" className={`relative z-10 ${short ? "-mt-[75svh] min-h-[max(75svh,34rem)] md:h-[75svh]" : "-mt-[100svh] min-h-[max(100svh,40rem)] md:h-svh"} md:min-h-0`}>
+        <div data-hero-copy className="relative mx-auto w-full max-w-[1180px] px-5 [container-type:inline-size] md:px-0 flex min-h-[inherit] flex-col justify-between gap-10 pt-[max(7rem,19svh)] pb-[8svh] md:block md:h-full md:min-h-0 md:py-0">
+          <h1 id="hero-title" className="font-sans text-[clamp(1.75rem,7.2cqw,3rem)] leading-[1.15] font-medium tracking-[-0.025em] text-[#111] md:absolute md:top-[19svh] md:left-10 md:max-w-[60cqw] md:text-[clamp(2.5rem,4.6cqw,6rem)] lg:top-[22svh] lg:left-[8.3%]">
             {hero.lines ? hero.lines.map((line, index) => (
               <SplitLines key={line.text} as="span" on="load" delay={0.15 + index * 0.08} className="block whitespace-nowrap font-sans">
                 {line.text}
@@ -101,8 +116,8 @@ export function Hero({
             }`}
           >
             {/* soft cloud bank behind the lede so it always reads over the ridge */}
-            <div aria-hidden className="pointer-events-none absolute -inset-x-[45%] -inset-y-[70%] -z-10 rounded-[50%] bg-[radial-gradient(closest-side,rgba(251,250,246,0.95),rgba(251,250,246,0.75)_45%,rgba(251,250,246,0)_100%)] blur-2xl" />
-            <SplitLines as="p" on="load" delay={0.5} stagger={0.05} className="text-[1.25rem] leading-[1.25] font-medium tracking-[-0.01em] text-navy-ink md:text-[1.5rem]">
+            <div aria-hidden className="pointer-events-none absolute -inset-x-[45%] -inset-y-[70%] -z-10 rounded-[50%] bg-[radial-gradient(closest-side,rgba(255,255,255,0.95),rgba(255,255,255,0.75)_45%,rgba(255,255,255,0)_100%)] blur-2xl" />
+            <SplitLines as="p" on="load" delay={0.5} stagger={0.05} className="text-[1.25rem] leading-[1.25] font-medium tracking-[-0.01em] text-[#111] md:text-[1.5rem]">
               {hero.lede}
             </SplitLines>
             <div className="fade-rise mt-6 flex flex-wrap items-center gap-x-4 gap-y-3" style={{ animationDelay: "1s" }}>
@@ -114,9 +129,11 @@ export function Hero({
                   </svg>
                 </a>
               )}
-              <a href={hero.primary.href} className="link-u inline-block text-[0.875rem] font-medium text-navy-ink">
-                {hero.primary.label}
-              </a>
+              {hero.primary.label && (
+                <a href={hero.primary.href} className="link-u inline-block text-[0.875rem] font-medium text-[#111]">
+                  {hero.primary.label}
+                </a>
+              )}
             </div>
           </div>
           <span className="label absolute bottom-[12svh] left-5 hidden items-center gap-3 md:left-10 md:flex">
@@ -135,7 +152,7 @@ export function Hero({
           <h2 id={`${statementId}-label`} className="label">
             {about.label}
           </h2>
-          <FillText className="mx-auto mt-6 max-w-[22ch] font-serif text-[clamp(2rem,1rem+2.9vw,3.6rem)] leading-[1.05] font-light tracking-[-0.02em] text-navy">
+          <FillText className="mx-auto mt-6 max-w-[22ch] font-serif text-[clamp(2rem,1rem+2.9cqw,3.6rem)] leading-[1.05] font-light tracking-[-0.02em] text-navy">
             {about.statement}
           </FillText>
           <Link href={localePath(locale, about.link.href)} className="link-u mt-10 inline-block text-[0.875rem] font-medium text-navy-ink">

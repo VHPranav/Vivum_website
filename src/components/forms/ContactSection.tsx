@@ -58,7 +58,7 @@ export function ContactSection({
             <span className="h-1.5 w-1.5 rounded-full bg-navy" aria-hidden />
             {head.label}
           </p>
-          <SplitLines as={as} id={titleId} tabIndex={-1} className={`${as === "h1" ? "display-l" : "display-m"} mt-5 text-navy ${medium ? "!font-medium" : ""}`}>
+          <SplitLines as={as} id={titleId} tabIndex={-1} className={`${as === "h1" ? "display-l" : medium ? "heading-hero" : "display-m"} mt-5 ${medium && as !== "h1" ? "text-[#111]" : "text-navy"} ${medium && as === "h1" ? "!font-medium" : ""}`}>
             {head.title}
           </SplitLines>
           <p className="mt-5 text-base leading-relaxed text-muted">{head.lede}</p>
